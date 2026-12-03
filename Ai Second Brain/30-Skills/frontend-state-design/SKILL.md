@@ -36,7 +36,7 @@ Do not put every kind of state in one store. Split by kind, with one owner per k
 - **Form state** — inputs plus validation: React Hook Form with Zod schemas.
 - **URL state** — filters, pagination, and shareable views: URL search parameters, which can also serve as cache keys for server state.
 
-Start with built-in framework primitives plus TanStack Query and Zustand; add Redux Toolkit only when team size and domain complexity justify its ceremony. Never duplicate the same fact in two stores.
+Start with built-in framework primitives plus TanStack Query and Zustand; add Redux Toolkit only when team size and domain complexity justify its ceremony. When that bar is met, use [Redux State Design](../redux-state-design/SKILL.md) for the RTK setup, RTK Query, DevTools, middleware, and migration guidance. Never duplicate the same fact in two stores.
 
 **Recoil:** the Recoil repository was archived in 2025. Do not choose it for new work; Jotai offers a similar atom model and is actively maintained.
 
