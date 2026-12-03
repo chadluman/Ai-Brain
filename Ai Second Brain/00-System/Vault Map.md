@@ -68,7 +68,7 @@ Review a note when its `review_by` date arrives or when a security, compatibilit
 | Vault map and glossary | Approved |
 | Starter templates | Core templates approved for first use; interface design brief is draft pending representative project use |
 | Architecture Selection | Draft pending realistic project validation |
-| Research waves | Focused skills drafted or maintained; all 138 currently present skill formats and local links validated on 2026-10-31, including 11 reviewed Bootstrap 6 prerelease skills |
+| Research waves | Focused skills drafted or maintained; 192 skills currently present. Full format and link validation last completed 2026-10-31 for 138 skills; a partial audit on 2026-11-09 confirmed naming 192/192 and Catalog 14/14, with full re-validation still to run |
 | Technology catalog | Source registry, design-reference catalog, and six-service backend/database shortlist reviewed; exact provider/plan/asset decisions remain project-driven |
 | End-to-end web application playbook | Drafted and link-validated; pending representative project exercise |
 | Intentional interface design playbook | Drafted and link-validated; pending representative design-to-implementation exercise |

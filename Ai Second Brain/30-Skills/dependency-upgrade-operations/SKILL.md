@@ -43,7 +43,7 @@ Use [Software Supply Chain Review](../software-supply-chain-review/SKILL.md) for
 ## End-of-Life Calendar Discipline
 
 - Keep an end-of-life calendar for every runtime and platform in the inventory, reviewed on a fixed cadence, and treat an approaching EOL date as a scheduled migration, not a surprise. Use endoflife.date as a reference for published support windows, and confirm each date against the vendor's own lifecycle page before committing to it.
-- As of this refresh, the runtimes to watch are Node 20 and 22, Python 3.10 and 3.11, .NET 8 and 9, and PHP 8.2 — each with a published support window that will end. Re-check the current EOL dates when planning; version numbers and windows move.
+- As of 2026-12-03, the runtimes to watch are Node 20 (EOL 30 Apr 2026 — already past; migrate), Python 3.10 (EOL 1 Oct 2026 — already past; migrate), .NET 8 and 9 (end of support 10 Nov 2026 — already past; migrate), PHP 8.2 (security support ends 31 Dec 2026 — imminent), Node 22 (EOL 30 Apr 2027), and Python 3.11 (EOL Oct 2027). Re-check the current EOL dates on endoflife.date and each vendor's own lifecycle page when planning; version numbers and windows move.
 - Upgrade the runtime and its container base image together: a new runtime on an old base image, or a new base image carrying an old runtime, leaves the graph half-upgraded and the support window unclear. Record both versions in the inventory as one change.
 
 ## Required Output
