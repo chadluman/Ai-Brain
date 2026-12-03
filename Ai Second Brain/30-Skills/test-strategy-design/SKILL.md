@@ -51,6 +51,7 @@ Record the framework defaults the strategy assumes, and re-check current release
 - Set a flakiness budget per suite and enforce it: a cited 2026 figure treats under 5% flaky tests as the budget to stay within, with quarantine only under a named owner and deadline. Treat the figure as a cited budget, not a measured property of any project.
 - Define entry and exit criteria for each test level: what must be true before the level runs (environment, data, dependencies ready) and what must be true before its evidence counts (pass threshold, flake budget met, failures owned). A level with no exit criteria cannot block a release.
 - Link load and performance evidence to [Load Testing Design](../load-testing-design/SKILL.md) where load risk requires it.
+- Use [Postman API Workflow Design](../postman-api-workflow-design/SKILL.md) for API collection, mock-server, and CLI/CI run evidence where contract or integration risk requires it.
 
 ## Required Output
 
