@@ -25,7 +25,7 @@ Identify consumers and owners, trust boundaries, operations and invariants, data
 6. For every mutation define atomicity, idempotency, duplicate and replay behavior, concurrency conflicts, timeouts, cancellation, and reconciliation. Do not retry a non-idempotent operation blindly.
 7. Define cacheability, validators, privacy boundaries, rate and quota behavior, and client backoff. Shared caches must not mix users or tenants.
 8. Specify evolution rules: additive changes, deprecation notice, version negotiation, compatibility window, schema migration, consumer inventory, and removal evidence.
-9. Verify examples and schemas, run provider and consumer contract tests, and test malformed, unauthorized, oversized, duplicated, reordered, slow, and failed requests.
+9. Verify examples and schemas, run provider and consumer contract tests, and test malformed, unauthorized, oversized, duplicated, reordered, slow, and failed requests. Execute the provider and consumer contract tests with [Postman API Workflow Design](../postman-api-workflow-design/SKILL.md) where a collection, mock server, or CLI/Newman run is the evidence vehicle, importing the OpenAPI 3.1 specification rather than re-typing the contract.
 
 ## Protocol, Specification, and Versioning
 
