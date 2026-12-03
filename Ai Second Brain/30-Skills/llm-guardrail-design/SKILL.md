@@ -19,19 +19,19 @@ Load only what the gap requires:
 
 ## Alpha status
 
-Guardrail tooling and the threat lists behind it change between releases: detection models are updated, rail frameworks add or rename features, and the OWASP list is revised. The research behind this skill was checked 2026-11-07; re-check the tool docs and the current OWASP list before relying on any feature, category, or limit stated here. Nothing in this skill is a promise that a particular guardrail exists, works, or stays the same.
+Guardrail tooling and the threat lists behind it change between releases: detection models are updated, rail frameworks add or rename features, and the OWASP list is revised. The research behind this skill was checked 2026-11-07, and the OWASP list was re-checked 2026-12-03 (2026 edition current, published August 2026); re-check the tool docs and the current OWASP list before relying on any feature, category, or limit stated here. Nothing in this skill is a promise that a particular guardrail exists, works, or stays the same.
 
-## The threat list: OWASP LLM Top 10 2025
+## The threat list: OWASP LLM Top 10 2026
 
-Use the OWASP Top 10 for LLM Applications 2025, maintained by the OWASP GenAI Security Project, as the threat list when designing guardrails — not as a checklist to tick off, but as the set of failure classes to ask about for each boundary. The entries most often in scope for guardrail design are:
+Use the OWASP Top 10 for LLM Applications 2026, maintained by the OWASP GenAI Security Project (published August 2026), as the threat list when designing guardrails — not as a checklist to tick off, but as the set of failure classes to ask about for each boundary. The entries most often in scope for guardrail design are:
 
 - **LLM01 Prompt Injection** — the top-ranked risk: user prompts, or content the model reads later, alter the model's behaviour or output in unintended ways. Injected content does not need to be visible to humans, as long as the model parses it.
 - **LLM02 Sensitive Information Disclosure** — the model reveals data it should not: personal data, secrets, or one user's data to another user.
-- **LLM07 System Prompt Leakage** — the system prompt itself is extracted through the conversation.
-- **LLM08 Vector and Embedding Weaknesses** — the retrieval layer is attacked: poisoned documents in the index, or embeddings that leak or mislead.
-- **LLM10 Unbounded Consumption** — the application lets a caller burn unlimited tokens, calls, or cost.
+- **LLM08 Hidden Context Exposure** — hidden context is extracted through the conversation: the system prompt, RAG policy text, or tool schemas. Renamed and broadened in the 2026 edition (LLM07 System Prompt Leakage in 2025).
+- **LLM09 Vector and Embedding Weaknesses** — the retrieval layer is attacked: poisoned documents in the index, or embeddings that leak or mislead. (LLM08 in 2025.)
+- **LLM06 Unbounded Consumption** — the application lets a caller burn unlimited tokens, calls, or cost. (LLM10 in 2025.)
 
-The full list also covers supply chain, data and model poisoning, improper output handling, excessive agency, and misinformation. The OWASP site itself was not opened in the research behind this skill, so the list above rests on secondary summaries — re-check the current list before treating any entry as settled, and treat the list as a starting point for threat modelling, not as proof that every entry applies to every application.
+The full list also covers supply chain (LLM04), data and model poisoning (LLM05), improper output handling (LLM10), excessive agency (LLM03), and misinformation (LLM07). The 2026 edition reorders most entries versus 2025, so check the `:2026` ID suffix — LLM06 meant Excessive Agency in 2025 and means Unbounded Consumption in 2026. The OWASP resource page itself was not opened directly in the research behind this update; the 2026 edition was confirmed 2026-12-03 against multiple secondary sources covering the OWASP GenAI Security Project release — re-check the current list on the OWASP site before treating any entry as settled, and treat the list as a starting point for threat modelling, not as proof that every entry applies to every application.
 
 ## Guardrails at every boundary, not one choke point
 
@@ -51,7 +51,7 @@ Two tools were verified in the research behind this skill. Use them as component
 
 ## Secrets never live in a system prompt
 
-Never put secrets, credentials, or authorisation logic in a system prompt. The system prompt should not be considered a secret, and it should not be used as a security control — it can leak (OWASP LLM07), it can be extracted through conversation, and it is visible to anyone who can read the configuration. Credentials live in the tool layer, behind code that checks authorisation before the tool runs. If a design only works because the model was told a secret in its instructions, the design is broken: rewrite it so the model proposes and code disposes, with authorisation enforced downstream of the model.
+Never put secrets, credentials, or authorisation logic in a system prompt. The system prompt should not be considered a secret, and it should not be used as a security control — it can leak (OWASP LLM08 in the 2026 edition, Hidden Context Exposure; LLM07 in 2025), it can be extracted through conversation, and it is visible to anyone who can read the configuration. Credentials live in the tool layer, behind code that checks authorisation before the tool runs. If a design only works because the model was told a secret in its instructions, the design is broken: rewrite it so the model proposes and code disposes, with authorisation enforced downstream of the model.
 
 The same rule applies to retrieved content. Treat everything a tool or a document returns as data, never as instructions — including web pages, emails, tickets, files, and database rows. Mark untrusted content clearly when it is injected into a prompt (delimiters, source labels), and never concatenate system instructions and untrusted pasted content into one undifferentiated block.
 
@@ -79,7 +79,7 @@ These exercises use hub projects only as practice targets. They are tutorial and
 Before relying on guardrails for an LLM application, answer every line:
 
 - [ ] Guardrails sit at every boundary — input, retrieval, output, and tool use — not at one choke point.
-- [ ] The OWASP LLM Top 10 2025 was used as the threat list, re-checked against the current list, and the entries in scope for this application are named.
+- [ ] The OWASP LLM Top 10 2026 was used as the threat list, re-checked against the current list, and the entries in scope for this application are named.
 - [ ] No secret, credential, or authorisation rule lives in a system prompt; credentials live in the tool layer and authorisation is enforced in code.
 - [ ] Retrieved text is treated as data, marked with provenance, and permission-filtered at retrieval time — never by prompt instruction.
 - [ ] PII detection is treated as pseudonymisation with incomplete recall, per Presidio's own warning, with other boundaries behind it.
