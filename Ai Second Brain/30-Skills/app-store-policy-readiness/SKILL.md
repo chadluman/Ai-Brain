@@ -45,9 +45,12 @@ Store rules move faster than this skill. Re-check every figure below on the offi
 
 - Apple rejects roughly one in four submissions (2025 figures). Plan review time and a rejection-response round into the release schedule rather than treating first submission as the release date.
 - New Google Play personal developer accounts must run a closed test with at least 12 testers for 14 days before applying for production access. Budget that test window into the first-release plan.
-- Google Play requires targeting API level 36 from 31 August 2026. Confirm the target SDK in the build before submission.
-- Apple requires building with Xcode 26 and the iOS 26 SDK. [unverified — the iOS 26 SDK requirement detail after 9 September 2026 was not confirmed against developer.apple.com; verify before relying on it.]
-- The date of Apple's most recent guideline update is also unverified in this research (16 October 2026 and 8 June 2026 appear in different secondary sources). Confirm the current guideline version on developer.apple.com.
+- Google Play requires new apps and updates to target Android 16 (API level 36) or higher from 31 August 2026 (Wear OS and Automotive OS apps: API level 35; Android TV and XR apps: API level 34). Existing apps must target API level 35 or higher to stay available to new users on newer Android versions. The optional extension ran to 1 November 2026 and has now passed. Verified 2026-12-10 on the [Android Developers target API page](https://developer.android.com/google/play/requirements/target-sdk); confirm the target SDK in the build before submission.
+- Apple requires apps uploaded to App Store Connect to be built with Xcode 26 or later using the iOS 26, iPadOS 26, tvOS 26, visionOS 26, or watchOS 26 SDK, in effect since 28 April 2026. Since 9 September 2026, iOS and iPadOS uploads must also target iOS 13 or later. Verified 2026-12-10 on Apple's [Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/).
+- Apple's App Review Guidelines page showed "Last Updated: October 16, 2026" when checked on 2026-12-10. The guidelines page is the authority; confirm the current version at submission.
+- Apple replaced its age-rating system in 2026. Responses to the updated age-rating questions were due by 31 January 2026 to avoid interrupting app-update submissions, and ratings now follow the new system on iOS 26 and later. Check App Store Connect for the current questions before submission.
+- Apps distributed in the EU need DSA trader status verified in App Store Connect; Apple removes apps without it from the EU storefront.
+- Billing, payment, and external-purchase rules are in [Mobile In-App Purchase Design](../mobile-in-app-purchase-design/SKILL.md); load it whenever the product sells digital goods or subscriptions.
 
 ## Required Output
 

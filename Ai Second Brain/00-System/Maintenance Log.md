@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [system, maintenance, research]
@@ -903,3 +903,28 @@ Record material vault changes, the evidence actually checked, limitations, and t
 
 - The suite is structurally reviewed documentation, not a tested Bootstrap integration. No clean install, compilation, component interaction, supported-browser run, accessibility test, application migration, production build, dependency audit, or rollback was performed.
 - Re-review after any Bootstrap release or upstream skill change; a peer, bundler, compiler, loader, CDN, license, browser-floor, security, or package-metadata change; first representative or production use; failed migration; or demonstrated routing, accessibility, compatibility, security, performance, or rollback failure.
+
+## 2026-12-10 - Brain Researcher Batch 1: Store Billing, EU Regulation, Registry Hardening, and Store Deadline Currency
+
+### Outcome
+
+- Added two draft R0 skills: [Mobile In-App Purchase Design](../30-Skills/mobile-in-app-purchase-design/Mobile%20In-App%20Purchase%20Design.md) (Apple In-App Purchase and Google Play Billing, previously uncovered) and [EU Product Regulation Readiness](../30-Skills/eu-product-regulation-readiness/EU%20Product%20Regulation%20Readiness.md) (Cyber Resilience Act and AI Act triage, previously uncovered). Each has an evidence note with dated official sources.
+- Resolved the `[unverified]` Apple items in [App Store Policy Readiness](../30-Skills/app-store-policy-readiness/SKILL.md) and [Mobile Release Operations](../30-Skills/mobile-release-operations/SKILL.md): Apple's Upcoming Requirements page states the Xcode 26 / iOS 26 SDK requirement has applied since 2026-04-28 (not "after 9 September 2026", which is the iOS 13 minimum deployment-target date), and the App Review Guidelines page showed "Last Updated: October 16, 2026". Refreshed the Google Play target API 36 entry with form-factor exceptions and the passed 2026-11-01 extension, and added the age-rating and DSA trader-status items.
+- Added install-time controls to [Build and Package Toolchain](../30-Skills/build-package-toolchain/SKILL.md) (npm v12 script, git, and remote-URL defaults; `min-release-age`; pnpm `allowBuilds` and `minimumReleaseAge`) and publisher-side hardening and the 2025 npm worm incident to [Software Supply Chain Review](../30-Skills/software-supply-chain-review/SKILL.md) (classic-token revocation, trusted publishing, 2FA-bypass token deprecation).
+- Added cross-pointers from Subscription Entitlement Design, AI Runtime Governance, and Vulnerability Management Operations; added 19 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md) and updated the existing Apple guidelines row rather than duplicating it; updated the Skills Map, Research Queue, README, and Vault Map counts (192 to 196 skills).
+
+### Safety and Review Boundary
+
+- All additions are Markdown only (R0). No package, store account, registry token, regulator platform, or external system was installed, accessed, or changed. Store configuration, billing launches, regulator submissions, CE marking, and publishing steps stay R3 in the new skills.
+- New skills are `draft` in the Skills Map. Sources are official Apple, Google, European Commission, EUR-Lex, ENISA, CISA, GitHub/npm, and pnpm pages read on 2026-12-10; vendor pages are labeled as vendor sources.
+
+### Verification
+
+- Read each cited page on 2026-12-10. Where a secondary article conflicted with the official source (the npm script-approval command name), the official GitHub changelog was used.
+- Scripted check across all skills: frontmatter keys are exactly `name` and `description`, `name` matches the folder, each folder has one Title Case embed note, and all relative Markdown links resolve. Source Registry URLs remain unique.
+
+### Limitations and Re-Review Triggers
+
+- Not verified: Apple and Google fee levels, StoreKit external-purchase reporting details, individual API symbol names, the "closed test with 12 testers for 14 days" and "one in four rejections" claims, and Yarn cooldown settings. The skills mark these as unverified or omit them.
+- The EU skill triages scope and dates only; classification and any conformity claim need qualified review. High-risk AI dates were already moved once and may move again.
+- Re-review after a Play Billing Library, StoreKit, or App Review Guidelines change; the CRA 2027-12-11 milestone or new Commission guidance; any AI Act amendment; and an npm or pnpm major release or registry policy change (2FA-bypass token publishing change expected around January 2027).

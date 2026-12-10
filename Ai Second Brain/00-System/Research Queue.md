@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [system, research, roadmap]
@@ -132,6 +132,7 @@ Specialized exploratory-test execution and defect-causal-analysis skills remain 
 - Verified app links, safe route handling, OAuth redirects, navigation recovery, and web fallback - [Mobile Deep Link Navigation](../30-Skills/mobile-deep-link-navigation/Mobile%20Deep%20Link%20Navigation.md) drafted 2026-10-21
 - Native accessibility semantics, adaptive settings, assistive-technology testing, and quality evidence - [Mobile Accessibility Quality](../30-Skills/mobile-accessibility-quality/Mobile%20Accessibility%20Quality.md) drafted 2026-10-21
 - Mobile storage, network, platform interaction, permissions, SDKs, resilience, and privacy - [Mobile Security and Privacy](../30-Skills/mobile-security-privacy/Mobile%20Security%20and%20Privacy.md) drafted 2026-10-21
+- Apple In-App Purchase and Google Play Billing: server verification, notifications, restore, refunds, entitlement sync, and storefront-specific external-purchase and billing-choice rules - [Mobile In-App Purchase Design](../30-Skills/mobile-in-app-purchase-design/Mobile%20In-App%20Purchase%20Design.md) drafted 2026-12-10; store fee levels, StoreKit external-purchase reporting details, and non-US regional programs remain
 - Risk-based native and cross-platform test layers, lifecycle cases, device coverage, cadence, data, and flake controls - [Mobile Test Strategy](../30-Skills/mobile-test-strategy/Mobile%20Test%20Strategy.md) drafted 2026-10-22
 - Local physical, virtual, remote, store, and beta device-lab selection with privacy, provider-lifecycle, fallback, and exit controls - [Mobile Device Lab Selection](../30-Skills/mobile-device-lab-selection/Mobile%20Device%20Lab%20Selection.md) drafted 2026-10-22
 - Launch, responsiveness, frame, memory, storage, network, background, energy, crash, hang, and field quality - [Mobile Performance and Energy Quality](../30-Skills/mobile-performance-energy-quality/Mobile%20Performance%20and%20Energy%20Quality.md) drafted 2026-10-22
@@ -163,6 +164,7 @@ Specialized exploratory-test execution and defect-causal-analysis skills remain 
 - Feature flags, canaries, kill switches, exposure gates, and cleanup - [Feature Flag and Rollout Design](../30-Skills/feature-flag-rollout-design/Feature%20Flag%20and%20Rollout%20Design.md) drafted 2026-10-21
 - User-generated and AI-assisted content policy, reporting, blocking, review, enforcement, reasons, appeals, restoration, and moderator safety - [Content Moderation Operations](../30-Skills/content-moderation-operations/Content%20Moderation%20Operations.md) drafted 2026-10-22
 - System, trust-boundary, business-logic, privacy, and operational threat analysis - [Application Threat Modeling](../30-Skills/application-threat-modeling/Application%20Threat%20Modeling.md) drafted 2026-10-21
+- EU Cyber Resilience Act and AI Act applicability triage, dated obligations, reporting clocks, and routing to evidence skills - [EU Product Regulation Readiness](../30-Skills/eu-product-regulation-readiness/EU%20Product%20Regulation%20Readiness.md) drafted 2026-12-10; European Accessibility Act, Digital Services Act, NIS2, Data Act, and age-assurance rules remain
 - Tested technical documentation, operational ownership, onboarding, maintenance, and retirement handoff - [Documentation and Handoff](../30-Skills/documentation-handoff/Documentation%20and%20Handoff.md) drafted 2026-10-21
 
 ## Prioritization Rule
