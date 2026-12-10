@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-11-02
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [skills, map]
@@ -212,5 +212,7 @@ sources: []
 | [Deprecation and Sunset Design](deprecation-and-sunset-design/Deprecation%20and%20Sunset%20Design.md) | Design API deprecation and product sunsetting with two published dates, standard deprecation and sunset headers, a 410 Gone successor response, and a responsible shutdown sequence with a working export. Use when retiring an API, a feature, or a product | Draft pending representative validation |
 | [Redux State Design](redux-state-design/Redux%20State%20Design.md) | Define Redux state with Redux Toolkit — slices, RTK Query, DevTools, middleware, normalization, and migration — and decide when Redux earns its ceremony. Use when shared client state is large, frequently changing, and needs an audit trail. | Draft pending representative validation |
 | [Postman API Workflow Design](postman-api-workflow-design/Postman%20API%20Workflow%20Design.md) | Use Postman to explore, save, test, mock, monitor, and share APIs — collections, environments and Vault secrets, pre-request and post-response scripts, data-driven runs, the Postman CLI and Newman, mock servers, documentation, workspaces, Flows, and OpenAPI import. Use when an API needs hands-on exploration, collection-based contract evidence, or a shared, repeatable request record. | Draft pending representative validation |
+| [Mobile In-App Purchase Design](mobile-in-app-purchase-design/Mobile%20In-App%20Purchase%20Design.md) | Design digital-goods and subscription billing for iOS and Android apps with Apple In-App Purchase (StoreKit 2, App Store Server API and Notifications V2) and Google Play Billing, including server-side verification, entitlement sync, restore, refunds, and the current external-purchase and billing-choice rules by storefront. Use when a mobile app sells digital content, features, or subscriptions; for web-only billing use Payments and Ledger Design. | Draft pending sandbox purchase, restore, refund, and reconciliation exercise |
+| [EU Product Regulation Readiness](eu-product-regulation-readiness/EU%20Product%20Regulation%20Readiness.md) | Triage whether a web, mobile, or AI product made available in the EU falls under the Cyber Resilience Act or the AI Act, map the dated obligations that apply (CRA vulnerability and incident reporting since 2026-09-11, AI Act transparency and prohibitions, delayed high-risk dates), and route to the skills that produce the evidence. Use before an EU launch, when adding AI features, or when an EU customer asks about CE marking, SBOMs, or AI compliance; not legal advice. | Draft pending qualified EU regulatory review and a representative product triage |
 
 Draft skills may guide work, but their outputs must be reviewed and the skill must be revised from observed failures before it is marked approved. The COITB GPT package has an [R0 safety review](../20-Catalog/Reviews/COITB%20Certified%20GPT%20Professional%20Teaching%20Skill%20Review.md). The initial account-management, user-administration, and management-dashboard packages share an [R0 safety review](../20-Catalog/Reviews/Account%20and%20Administration%20Interface%20Skills%20Review.md).

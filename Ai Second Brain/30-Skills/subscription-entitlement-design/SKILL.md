@@ -11,6 +11,8 @@ Produce an entitlement record the application actually checks at request time, k
 
 Use [Payments and Ledger Design](../payments-ledger-design/SKILL.md) for money movement and ledger integrity. Use this skill for the next step: what that money buys, who holds it, and when it ends.
 
+For purchases made through Apple In-App Purchase or Google Play Billing, use [Mobile In-App Purchase Design](../mobile-in-app-purchase-design/SKILL.md) for store verification, notifications, restore, and storefront rules; its events feed the entitlement record described here.
+
 ## Required Inputs
 
 - The feature catalogue: every gated feature, named once, independent of any plan name or price.
