@@ -34,7 +34,7 @@ Choose the smallest channel set and build an auditable notification pipeline tha
 5. Render versioned localized templates with escaped untrusted values, safe links, plain-text alternatives where applicable, and no secret-bearing URLs or unnecessary personal data.
 6. Queue asynchronously with bounded retries, jitter, provider-specific idempotency, expiry, circuit breaking, backpressure, and dead-letter inspection. Do not retry permanent failures.
 7. For email, establish aligned SPF, DKIM, current DMARC policy, one-click unsubscribe where applicable, bounce and complaint processing, and separate sending identities by risk.
-8. For push, handle token rotation, revoked permission, priority, time-to-live, collapse, platform-specific limits, foreground behavior, and server reconciliation after missed messages.
+8. For push, handle token rotation, revoked permission, priority, time-to-live, collapse, platform-specific limits, foreground behavior, and server reconciliation after missed messages. Use short-lived provider credentials (APNs token-based JWTs, FCM HTTP v1 OAuth tokens) held as secrets, prune invalid and stale device tokens, and for web push plan for Home Screen-only delivery on iOS and Safari's always-visible rule.
 9. Monitor requested, suppressed, accepted, delivered where observable, bounced, complained, opened only with justified analytics, latency, cost, and provider health. Do not mislabel acceptance as delivery.
 10. Test duplicates, reordering, expiry, revoked consent, invalid addresses and tokens, provider outage, template injection, link safety, localization, accessibility, account deletion, and failover.
 
@@ -53,4 +53,4 @@ Do not call notifications ready until preference and suppression rules are enfor
 
 ## Conditional Reference
 
-Read [Notification Evidence](references/notification-evidence.md) when choosing email or push behavior, authentication, delivery semantics, or unsubscribe controls.
+Read [Notification Evidence](references/notification-evidence.md) when choosing email or push behavior, authentication, delivery semantics, or unsubscribe controls, and its push platform and Web Push sections before wiring APNs, FCM, or browser push.

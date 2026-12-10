@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-11-02
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [skills, map]
@@ -70,6 +70,7 @@ sources: []
 | [Managed Backend Integration](managed-backend-integration/Managed%20Backend%20Integration.md) | Implementing schema, permissions, tenant enforcement, provider connection code, tests, recovery, and exit for a selected managed backend or database | Draft pending isolated provider integration and restore validation |
 | [Relational Data Modeling](relational-data-modeling/Relational%20Data%20Modeling.md) | Modeling identities, relationships, constraints, indexes, history, tenancy, and schema evolution | Draft pending integrity, query-plan, migration, and restore validation |
 | [Identity and Authentication Selection](identity-auth-selection/Identity%20and%20Authentication%20Selection.md) | Selecting identity, sign-in, sessions, federation, passkeys, MFA, and recovery | Draft pending threat-flow validation |
+| [Passkey and WebAuthn Implementation](passkey-webauthn-implementation/Passkey%20and%20WebAuthn%20Implementation.md) | Implementing passkey registration, sign-in, autofill, upgrade, management, Signal API sync, and Android and Apple native support after passkeys are chosen | Draft pending isolated multi-browser, multi-platform, and recovery validation |
 | [OAuth and OpenID Connect Integration Security](oauth-oidc-integration-security/OAuth%20and%20OpenID%20Connect%20Integration%20Security.md) | Implementing secure OAuth and OIDC clients, redirects, token validation, sender constraints, logout, and provider migration | Draft pending isolated conformance, adversarial, key-rotation, and provider-outage validation |
 | [Account Recovery Security](account-recovery-security/Account%20Recovery%20Security.md) | Designing secure authenticator recovery, password reset, support-assisted restoration, and post-compromise containment | Draft pending representative accessibility, takeover, support, and appeal validation |
 | [User Account Lifecycle](user-account-lifecycle/User%20Account%20Lifecycle.md) | Operating individual account creation, identity binding, sensitive changes, suspension, reactivation, closure, and re-registration | Draft pending representative transition, takeover, deprovisioning, closure, and re-registration validation |
