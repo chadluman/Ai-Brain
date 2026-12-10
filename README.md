@@ -31,7 +31,7 @@ For a new product idea, in order:
 | System | Rules, navigation, vocabulary, research standard and queue, maintenance log | [Vault Map](Ai%20Second%20Brain/00-System/Vault%20Map.md) |
 | Architecture | Cross-cutting patterns and architecture decisions (see note below) | [Architecture Map](Ai%20Second%20Brain/10-Architecture/Architecture%20Map.md) |
 | Catalog | Qualified sources and evaluated technologies | [Backend and Database Services](Ai%20Second%20Brain/20-Catalog/Backend%20and%20Database%20Services.md), [Design Reference Catalog](Ai%20Second%20Brain/20-Catalog/Design/Design%20Reference%20Catalog.md) |
-| Skills | 192 focused AI operating instructions | [Skills Map](Ai%20Second%20Brain/30-Skills/Skills%20Map.md) |
+| Skills | 195 focused AI operating instructions | [Skills Map](Ai%20Second%20Brain/30-Skills/Skills%20Map.md) |
 | Playbooks | Ordered, end-to-end delivery procedures | [Playbooks Map](Ai%20Second%20Brain/40-Playbooks/Playbooks%20Map.md) |
 | Projects | Project briefs, ADRs, plans, and project-specific notes only | [Projects Map](Ai%20Second%20Brain/50-Projects/Projects%20Map.md) |
 | Templates | Repeatable project and review records | [Templates Map](Ai%20Second%20Brain/60-Templates/Templates%20Map.md) |

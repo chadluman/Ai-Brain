@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [system, maintenance, research]
@@ -903,3 +903,31 @@ Record material vault changes, the evidence actually checked, limitations, and t
 
 - The suite is structurally reviewed documentation, not a tested Bootstrap integration. No clean install, compilation, component interaction, supported-browser run, accessibility test, application migration, production build, dependency audit, or rollback was performed.
 - Re-review after any Bootstrap release or upstream skill change; a peer, bundler, compiler, loader, CDN, license, browser-floor, security, or package-metadata change; first representative or production use; failed migration; or demonstrated routing, accessibility, compatibility, security, performance, or rollback failure.
+
+## 2026-12-10 - Brain Researcher Batch 2: Passkey Implementation, OAuth 2.1 Status, and Push Platform Currency
+
+### Outcome
+
+- Added the draft R0 skill [Passkey and WebAuthn Implementation](../30-Skills/passkey-webauthn-implementation/Passkey%20and%20WebAuthn%20Implementation.md) with an evidence note. The vault already chose passkeys as the preferred login in [Identity and Authentication Selection](../30-Skills/identity-auth-selection/SKILL.md) but had no implementation guidance for relying-party IDs, ceremonies, server verification, autofill, upgrade, credential management, the Signal API, or Android and Apple native association.
+- Resolved the `[Unverified]` OAuth 2.1 status in Identity and Authentication Selection and [OAuth and OpenID Connect Integration Security](../30-Skills/oauth-oidc-integration-security/SKILL.md): on 2026-12-10 the IETF Datatracker showed `draft-ietf-oauth-v2-1-17` (updated 2026-10-30) as an active working-group Internet-Draft with no RFC. Both skills keep RFC 6749 and RFC 9700 as the normative baseline, consistent with the 2026-10-22 decision recorded above. Added the draft to [Identity Standards](../30-Skills/identity-auth-selection/references/identity-standards.md).
+- Extended [Notification Delivery Design](../30-Skills/notification-delivery-design/SKILL.md) evidence with APNs token-based authentication (20 to 60 minute token refresh, environment- and topic-scoped keys, key revocation), FCM HTTP v1 OAuth authorization (legacy send APIs shut down from 2024-07-22; device groups removed 2027-09-29), FCM token hygiene (270-day Android expiry, `UNREGISTERED` pruning), and Web Push (RFC 8030, 8291, 8292; Home Screen-only Web Push on iOS 16.4+; Declarative Web Push). Workflow step 8 now names short-lived provider credentials and token pruning.
+- Added cross-pointers between the identity, OAuth, and passkey skills; added 19 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md); updated the Skills Map, Research Queue, README, and Vault Map counts (194 skill folders on `main` to 195; the README's stale 192 corrected).
+
+### Safety and Review Boundary
+
+- All changes are R0 Markdown. No package, library, SDK, script, or external asset was installed, executed, or approved. Libraries named as examples in sources (for example SimpleWebAuthn) are not approved and need a version-specific security review before use.
+- No account, credential, key, or real user data was used. The skill records secret names and storage expectations only.
+
+### Verification
+
+- Checked the official pages cited in each evidence note on 2026-12-10 and confirmed the WebAuthn Level 3 Recommendation text contains the related-origin, JSON helper, client-capability, hints, signature-counter, and Signal API definitions the skill relies on.
+- Scripted check on this branch: 195 skill folders, each with exactly `name` and `description` frontmatter, name matching the folder, and one embed note; zero broken relative Markdown links across the vault; Source Registry URLs unique (536 links).
+
+### Limitations
+
+- The passkey skill has not been exercised on a project; browser support for conditional create and the Signal API comes from Chrome pages last updated 2025-12-22 and 2024-11-29 and needs re-checking. Related-origin browser support and NIST assurance classification of synced passkeys were not verified.
+- Push guidance was not tested against live APNs, FCM, or browser push services.
+
+### Re-Review Triggers
+
+- OAuth 2.1 publication as an RFC; a WebAuthn Level 4 or Signal API support change; Android Credential Manager or Apple AuthenticationServices passkey changes; APNs authentication or FCM API changes, including the 2027-09-29 device-group removal; Push API or Declarative Web Push standardization; first project use of passkeys or push.

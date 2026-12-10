@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [system, research, roadmap]
@@ -91,6 +91,7 @@ Specialized exploratory-test execution and defect-causal-analysis skills remain 
 - Transactions, isolation, constraints, locks, races, retries, and cross-system effects - [Transaction and Concurrency Design](../30-Skills/transaction-concurrency-design/Transaction%20and%20Concurrency%20Design.md) drafted 2026-10-21
 - Cross-provider and high-volume migration playbooks remain; provider integration notes now define export, migration, and restore gates for the initial shortlist
 - Identity, authentication, assurance, provider selection, federation architecture, recovery strategy, and sessions - [Identity and Authentication Selection](../30-Skills/identity-auth-selection/Identity%20and%20Authentication%20Selection.md) drafted 2026-10-21
+- Passkey relying-party ID, ceremonies, server verification, autofill and upgrade, credential management, Signal API, and Android and Apple native association - [Passkey and WebAuthn Implementation](../30-Skills/passkey-webauthn-implementation/Passkey%20and%20WebAuthn%20Implementation.md) drafted 2026-12-10
 - OAuth 2.0 and OpenID Connect client profiles, redirect and issuer trust, token validation, browser exposure, sender constraints, logout, key rotation, outage, and provider migration - [OAuth and OpenID Connect Integration Security](../30-Skills/oauth-oidc-integration-security/OAuth%20and%20OpenID%20Connect%20Integration%20Security.md) drafted 2026-10-22
 - Authenticator loss, password reset, recovery codes and contacts, support-assisted recovery, channel changes, post-compromise restoration, notification, and appeal - [Account Recovery Security](../30-Skills/account-recovery-security/Account%20Recovery%20Security.md) drafted 2026-10-22
 - Individual account creation, stable identity, external identity binding, sensitive identifier changes, restriction, suspension, reactivation, closure, deprovisioning, and re-registration - [User Account Lifecycle](../30-Skills/user-account-lifecycle/User%20Account%20Lifecycle.md) drafted 2026-10-25
