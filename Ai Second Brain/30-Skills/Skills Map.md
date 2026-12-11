@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-11-02
+last_verified: 2026-12-11
 review_by: 2027-01-21
 risk: R0
 tags: [skills, map]
@@ -107,6 +107,7 @@ sources: []
 | [Secrets and Configuration Management](secrets-config-management/Secrets%20and%20Configuration%20Management.md) | Managing typed configuration and credential identity, storage, injection, rotation, and recovery | Draft pending safe rotation and outage validation |
 | [Cryptography and Key Management](cryptography-key-management/Cryptography%20and%20Key%20Management.md) | Designing threat-driven cryptography, key hierarchy, storage, access, rotation, recovery, compromise, destruction, agility, and post-quantum transition | Draft pending isolated rotation, restore, compromise, and migration validation |
 | [Privacy and Data Governance](privacy-data-governance/Privacy%20and%20Data%20Governance.md) | Mapping and minimizing personal-data flows, controls, retention, vendors, export, and deletion | Draft pending realistic data-flow validation and qualified review |
+| [Age Assurance and Minor Protection](age-assurance-minor-protection/Age%20Assurance%20and%20Minor%20Protection.md) | Choosing age signals per journey (Apple Declared Age Range, Google Play Age Signals, web age assurance), minor defaults, parental consent, significant-change approval, and revocation | Draft pending sandbox and fake-manager tests on both stores and qualified legal review |
 | [SOC 2 Trust Services Criteria Design](soc2-trust-services-criteria-design/SOC%202%20Trust%20Services%20Criteria%20Design.md) | Designing a SOC 2 scope from the AICPA Trust Services Criteria, with Security mandatory and other categories elected only by commitment, Type I versus Type II, and common misconceptions | Draft pending representative validation |
 | [SOC 2 Control Matrix and System Description Design](soc2-control-matrix-and-system-description-design/SOC%202%20Control%20Matrix%20and%20System%20Description%20Design.md) | Building a criterion-by-criterion SOC 2 control matrix and a truthful system description, with carve-out for hosted vendors and complementary controls | Draft pending representative validation |
 | [SOC 2 Evidence Operations Design](soc2-evidence-operations-design/SOC%202%20Evidence%20Operations%20Design.md) | Operating timestamped, indexed, never-backdated SOC 2 evidence on a calendar cadence, with a prepared-by-client index an auditor can sample from | Draft pending representative validation |

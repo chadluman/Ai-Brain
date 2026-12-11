@@ -33,6 +33,7 @@ Use [Frontend Rendering Selection](../frontend-rendering-selection/SKILL.md) to 
 - Never return another user's or tenant's data through a loader, even if the client route is not supposed to request it. Authorization is a server property, not a UI property.
 - Server actions that change data, send messages, charge money, or delete records are R2/R3 actions. They require the authorization and rollback planning that applies to that action, not just a UI button.
 - Do not expose database errors, internal ids, or secret values in loader or action responses.
+- Treat every server action, Server Function, and route action endpoint as a public, unauthenticated HTTP endpoint that attackers can call directly with crafted payloads, whatever the UI exposes. Framework deserialization at these endpoints has had critical remote-code-execution and denial-of-service advisories (React Server Components since 2025-12-03; Next.js `use cache` and Server Actions in 2026-10). Keep the framework and `react-server-dom-*` packages at or above the minimum patched versions in [Frontend Framework Evidence](../frontend-framework-selection/references/framework-evidence.md), add request size, rate, and timeout limits in front of them per [API Abuse and Resource Controls](../api-abuse-resource-controls/SKILL.md), and do not rely on hosting-provider mitigations in place of upgrading.
 
 ## Outputs and Evidence
 

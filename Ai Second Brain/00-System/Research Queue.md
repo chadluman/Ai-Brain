@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-11
 review_by: 2027-01-21
 risk: R0
 tags: [system, research, roadmap]
@@ -103,6 +103,7 @@ Specialized exploratory-test execution and defect-causal-analysis skills remain 
 - Administrative and support identity, just-in-time elevation, approval, impersonation, audit, entitlement review, break-glass, and revocation - [Privileged Access Operations](../30-Skills/privileged-access-operations/Privileged%20Access%20Operations.md) drafted 2026-10-22
 - Staff and tenant-admin user discovery, inspection, role and access changes, exact selection scope, high-impact confirmation, and recoverable bulk operations - [User Administration Console](../30-Skills/user-administration-console/User%20Administration%20Console.md) drafted 2026-10-25
 - Personal-data purpose, minimization, retention, user controls, vendors, export, and deletion - [Privacy and Data Governance](../30-Skills/privacy-data-governance/Privacy%20and%20Data%20Governance.md) drafted 2026-10-21
+- Age signals, app-store age laws, minor protective defaults, parental consent, significant-change approval, and revocation - [Age Assurance and Minor Protection](../30-Skills/age-assurance-minor-protection/Age%20Assurance%20and%20Minor%20Protection.md) drafted 2026-12-11; Louisiana, Australia, and Brazil obligations and Ofcom's highly-effective criteria text remain to verify from primary sources
 - Operational retention schedules, holds, expiry, primary and derived deletion, vendor propagation, backup residual windows, restore anti-resurrection, media sanitization, reconciliation, and safe evidence - [Data Retention and Deletion Operations](../30-Skills/data-retention-deletion-operations/Data%20Retention%20and%20Deletion%20Operations.md) drafted 2026-10-22
 
 ## Wave 4 — Delivery and Operations

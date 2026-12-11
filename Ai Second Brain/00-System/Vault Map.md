@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-11-02
+last_verified: 2026-12-11
 review_by: 2027-01-21
 risk: R0
 tags: [system, map]
@@ -68,7 +68,7 @@ Review a note when its `review_by` date arrives or when a security, compatibilit
 | Vault map and glossary | Approved |
 | Starter templates | Core templates approved for first use; interface design brief is draft pending representative project use |
 | Architecture Selection | Draft pending realistic project validation |
-| Research waves | Focused skills drafted or maintained; 192 skills currently present. Full format and link validation last completed 2026-10-31 for 138 skills; a partial audit on 2026-11-09 confirmed naming 192/192 and Catalog 14/14, with full re-validation still to run |
+| Research waves | Focused skills drafted or maintained; 195 skills currently present. Full format and link validation last completed 2026-10-31 for 138 skills; a partial audit on 2026-11-09 confirmed naming 192/192 and Catalog 14/14. On 2026-12-11 a scripted check of all 195 skills on this branch confirmed name/description frontmatter, folder-name match, one embed note each, and zero broken relative Markdown links; full content re-validation is still to run |
 | Technology catalog | Source registry, design-reference catalog, and six-service backend/database shortlist reviewed; exact provider/plan/asset decisions remain project-driven |
 | End-to-end web application playbook | Drafted and link-validated; pending representative project exercise |
 | Intentional interface design playbook | Drafted and link-validated; pending representative design-to-implementation exercise |
