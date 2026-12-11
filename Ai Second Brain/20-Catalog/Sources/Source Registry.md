@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-11
 review_by: 2027-01-21
 risk: R0
 tags: [catalog, sources, research]
@@ -669,6 +669,24 @@ These sources qualify documentation for comparison and implementation guidance. 
 | [WCAG 2.2 Understanding 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | W3C explanatory guidance for WCAG 2.2 status messages | Programmatically determinable progress, result, warning, and error status | Understanding material is informative and does not prescribe one live-region solution for every case | 2026-10-22 |
 | [Immutable HTTP Responses, RFC 8246](https://www.rfc-editor.org/rfc/rfc8246.html) | IETF Proposed Standard | `immutable` cache-control semantics for content-addressed resources | Use only when a URL truly never changes representation and retention covers supported clients | 2026-10-22 |
 | [The service worker lifecycle](https://web.dev/articles/service-worker-lifecycle) | Google-authored browser operations guidance | Install, waiting, activation, client control, cache naming, update, and mixed-version reasoning | Informative guidance does not replace the W3C specification or multi-browser product tests | 2026-10-22 |
+
+## Age Assurance and Framework Advisory Sources
+
+| Source | Authority and scope | Appropriate use | Important boundary | Verified |
+|---|---|---|---|---|
+| [Apple age assurance developer Q&A](https://developer.apple.com/support/age-assurance/) | Apple official developer support | Declared Age Range, PermissionKit significant-update, and SDK requirements by OS version | Primary for Apple APIs and App Store behavior; not an interpretation of any law | 2026-12-11 |
+| [Apple: Update for Apps Distributed in Texas](https://developer.apple.com/news/?id=sg176nne) | Apple Developer News, 2026-06-03 | Texas SB 2420 timing and the APIs Apple expects developers to adopt | Apple's account of a court-dependent timeline; re-check after any further ruling | 2026-12-11 |
+| [Play Age Signals overview and terms](https://developer.android.com/google/play/age-signals/overview) | Google official developer documentation | API workflow, permitted use, and data-safety facts | Beta API; terms can change with notice | 2026-12-11 |
+| [Play Age Signals responses](https://developer.android.com/google/play/age-signals/understand-age-signals-responses) | Google official developer documentation | Age bands, custom ranges, source tiers, significant-change and revocation fields | Field meanings tied to the beta library version | 2026-12-11 |
+| [Regional age-related protections on Play](https://developer.android.com/distribute/age-appropriate-experiences/regional-protections) | Google official developer documentation | Which regions get mandatory or verified age signals and when | Google's implementation timeline, not the legal obligation itself | 2026-12-11 |
+| [COPPA Rule amendments, 90 FR 16918](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule) | US Federal Register final rule | Effective and compliance dates and amended COPPA requirements | Legal interpretation requires qualified counsel | 2026-12-11 |
+| [California AB 1043](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1043) | California Legislature official text | Operating-system age-signal duties and developer request duties from 2027-01-01 | Statute text; implementation by stores is reported separately | 2026-12-11 |
+| [Utah Code 13-76 Part 2](https://le.utah.gov/xcode/Title13/Chapter76/C13-76-P2_2026050620250507.pdf) | Utah Legislature official code text | App store and developer duties beginning 2027-05-06 | Version-dated code PDF; check for later amendments | 2026-12-11 |
+| [Ofcom: Online age checks now in force](https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow) | UK online-safety regulator | Scope and date of highly effective age assurance duties | News summary; the detailed guidance PDF could not be retrieved on 2026-12-11 | 2026-12-11 |
+| [EU guidelines on the protection of minors under the DSA](https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors) | European Commission publication, 2025-07-14 | Recommended minor protections and age assurance approach for online platforms | Voluntary guidelines; following them does not guarantee compliance | 2026-12-11 |
+| [React: Critical Security Vulnerability in React Server Components](https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components) | React maintainer security post, updated 2026-01-26 | CVE-2025-55182 scope, affected packages and frameworks, and patched versions | Later advisories supersede its minimum versions | 2026-12-11 |
+| [GitHub Advisory Database: GHSA-xqc2-xf4c-x3h3](https://github.com/advisories/GHSA-xqc2-xf4c-x3h3) | Reviewed advisory mirroring the React maintainer advisory | November 2026 RSC remote-code-execution scope and fixed versions | Query the database for newer advisories before any release | 2026-12-11 |
+| [GitHub Advisory Database: GHSA-673q-mjm6-r5xr](https://github.com/advisories/GHSA-673q-mjm6-r5xr) | Reviewed advisory mirroring the Next.js maintainer advisory | October 2026 Next.js `use cache` remote-code-execution scope and fixed version | One of several Next.js advisories; see Frontend Framework Evidence for the set | 2026-12-11 |
 
 ## Academic Sources
 

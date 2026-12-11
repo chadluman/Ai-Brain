@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-11
 review_by: 2027-01-21
 risk: R0
 tags: [system, maintenance, research]
@@ -903,3 +903,32 @@ Record material vault changes, the evidence actually checked, limitations, and t
 
 - The suite is structurally reviewed documentation, not a tested Bootstrap integration. No clean install, compilation, component interaction, supported-browser run, accessibility test, application migration, production build, dependency audit, or rollback was performed.
 - Re-review after any Bootstrap release or upstream skill change; a peer, bundler, compiler, loader, CDN, license, browser-floor, security, or package-metadata change; first representative or production use; failed migration; or demonstrated routing, accessibility, compatibility, security, performance, or rollback failure.
+
+## 2026-12-11 - Brain Researcher Batch 3: Age Assurance and React Server Components Advisory Currency
+
+### Outcome
+
+- Added the draft R0 skill [Age Assurance and Minor Protection](../30-Skills/age-assurance-minor-protection/Age%20Assurance%20and%20Minor%20Protection.md) with an evidence note. The vault had no guidance on users under 18: no coverage of Apple's Declared Age Range API and PermissionKit significant-update flow, Google Play Age Signals API, US app-store age laws (Texas SB 2420 in force for new Apple Accounts from 2026-06-04; California AB 1043 from 2027-01-01; Utah from 2027-05-06), the amended COPPA Rule (full compliance from 2026-04-22), Ofcom's age checks, or the EU DSA Article 28 guidelines on minors.
+- Added a security-advisory currency bullet to [Frontend Framework Selection](../30-Skills/frontend-framework-selection/SKILL.md) and an advisory section to [Frontend Framework Evidence](../30-Skills/frontend-framework-selection/references/framework-evidence.md): React Server Components advisories from CVE-2025-55182 (2025-12-03) through GHSA-xqc2-xf4c-x3h3 (critical remote code execution, 2026-11-10), and Next.js advisories from 2026-10-22 and 2026-11-16 to 2026-11-19. Minimum patched versions at this date: `react-server-dom-*` 19.0.9, 19.1.10, 19.2.9, 19.3.1; Next.js 16.4.5 (16.x) and 15.5.29 (15.x).
+- Added a boundary to [Full Stack Server Data Design](../30-Skills/full-stack-server-data-design/SKILL.md): server action and Server Function endpoints are public, attacker-callable deserialization surfaces that need patch currency and abuse limits, not just authorization.
+- Added a pointer from [Privacy and Data Governance](../30-Skills/privacy-data-governance/SKILL.md) to the new skill; added 13 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md); updated the Skills Map, Research Queue, README, and Vault Map counts (194 skill folders on `main` to 195; the README's stale 192 corrected).
+
+### Safety and Review Boundary
+
+- All changes are R0 Markdown. No package, SDK, script, or external asset was installed, executed, or approved. The Play Age Signals library and any age-verification provider named or implied need a version-specific review before use.
+- No account, credential, or real user data was used. The age-assurance skill is not legal advice and requires qualified counsel per jurisdiction.
+
+### Verification
+
+- Read the cited Apple, Google, FTC Federal Register, California and Utah legislature, Ofcom, European Commission, and React pages on 2026-12-11. Queried the GitHub Advisory Database for `react-server-dom-webpack` and `next` and the npm registry for current release dates.
+- Scripted check on this branch: 195 skill folders, each with exactly `name` and `description` frontmatter, name matching the folder, and one embed note; zero broken relative Markdown links across the vault; Source Registry URLs unique.
+
+### Limitations
+
+- Ofcom's highly-effective age assurance guidance PDF returned a bot challenge, so its criteria are recorded as reported, not read. Louisiana Act 185 is from a secondary source only. Australia, Brazil (beyond Google's statement), and other US states were not verified.
+- Advisory minimum versions are a snapshot; a newer advisory may already supersede them.
+- Neither skill change was exercised on a project or tested against live store sandboxes.
+
+### Re-Review Triggers
+
+- Any new React Server Components or Next.js advisory; a Play Age Signals library or terms change; Apple age assurance API changes; a court ruling or amendment affecting Texas, Utah, Louisiana, California, or Alabama laws; Alabama Attorney General rules; FTC COPPA guidance or enforcement changes; Ofcom or EU guideline revisions; first project with users under 18.
