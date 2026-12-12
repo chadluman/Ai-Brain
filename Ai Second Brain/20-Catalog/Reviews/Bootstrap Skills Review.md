@@ -2,8 +2,8 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-31
-last_verified: 2026-10-31
-review_by: 2026-11-30
+last_verified: 2026-12-12
+review_by: 2027-01-12
 risk: R0
 tags: [catalog, security-review, skills, bootstrap, frontend, prerelease]
 sources:
@@ -27,7 +27,8 @@ sources:
 - Decision: `approved-with-conditions` for documentation and discovery at this exact commit
 - Conditions: use the [Bootstrap 6 Prerelease Skill Boundary](../Bootstrap%206%20Prerelease%20Skill%20Boundary.md); do not treat this review as dependency approval; recheck the exact Bootstrap release and official docs; preserve the stable/prerelease distinction; review packages, lockfiles, install hooks, and network destinations before execution
 - Reviewer: Codex for vault-owner review
-- Next review: 2026-11-30 or earlier on an upstream skill or Bootstrap release change, dependency or CDN change, security advisory, browser-policy change, first production v6 use, or a failed invocation
+- Currency check 2026-12-12: the snapshot targets a superseded prerelease with two published advisories; see the finding below and the boundary's Release Currency Warning. The decision above still applies to the documentation at the pinned commit. It does not approve installing `6.0.0-alpha.1`.
+- Next review: 2027-01-12 (re-import against a current upstream commit), or earlier on an upstream skill or Bootstrap release change, dependency or CDN change, security advisory, browser-policy change, first production v6 use, or a failed invocation
 
 ## License and Attribution
 
@@ -79,11 +80,11 @@ No hidden files, binaries, generated assets, scripts, packages, lockfiles, insta
 
 ## Complete Local Adaptation Inventory
 
-The review note excludes itself to avoid a self-referential checksum. Each human-facing note contains only an alias and an Obsidian embed of its canonical `SKILL.md`.
+The review note excludes itself to avoid a self-referential checksum. The boundary row was updated on 2026-12-12 after the Release Currency Warning was added; the 2026-10-31 value was 5,637 bytes, `CFDB56EE38241518C0F9EC6A3B56C45B3065DC3B5367D3A1845F0CD9CD194838`. All other rows are unchanged. Each human-facing note contains only an alias and an Obsidian embed of its canonical `SKILL.md`.
 
 | Local path | Bytes | SHA-256 |
 |---|---:|---|
-| `20-Catalog/Bootstrap 6 Prerelease Skill Boundary.md` | 5,637 | `CFDB56EE38241518C0F9EC6A3B56C45B3065DC3B5367D3A1845F0CD9CD194838` |
+| `20-Catalog/Bootstrap 6 Prerelease Skill Boundary.md` | 8,307 | `E02BE51E576B3BB841C1CA7541F0A71020260F1F7C0BE4BB1878636D2DAAB869` |
 | `30-Skills/bootstrap-color-system/Bootstrap Color System.md` | 59 | `8256455FDE037AD8D1B25C4C36982F8B31A5351EADC01760F9FDA46B9A19CC5B` |
 | `30-Skills/bootstrap-color-system/SKILL.md` | 13,268 | `87CC54CCCBC22B0A7CBD21D73E4CAAE9E0926B8AB96111C13FFACC0C678C9002` |
 | `30-Skills/bootstrap-component-js/Bootstrap Component JavaScript.md` | 59 | `72D073A94B5954E02EDC2039E2E562A57698AEB3D9100ADA614D6AA4EBC7AB60` |
@@ -131,6 +132,7 @@ Minimum future permissions are target-project reads for planning and narrowly sc
 | Medium | Parcel may auto-install its Sass transformer | Shared boundary treats auto-install as an install and prefers explicit reviewed pinning | Mitigated |
 | Medium | CDN examples introduce a third-party availability, privacy, CSP, and supply-chain boundary | Versioned URLs, matching SRI, `crossorigin`, CSP review, destination disclosure, and release-doc verification are required | Mitigated by condition |
 | Medium | Migration renames and structural rewrites can silently break semantics, JavaScript, accessibility, or custom CSS | Inventory, staged v4-to-v5-to-v6 checkpoints, representative interaction/accessibility tests, legacy-pattern searches, and rollback are required | Mitigated by condition |
+| High (added 2026-12-12) | The pinned target `6.0.0-alpha.1` is affected by GHSA-hhp5-vh47-5858 and GHSA-pj28-6c95-2682 (medium XSS, fixed in `6.0.0-alpha.2`, released 2026-11-23); alpha 2 also raised the browser floor, replaced Chip input with Combobox, changed grid gutters, and moved the Floating UI peer to `^1.8.0`; upstream `skills/` changed in six commits after the pin | The shared boundary now carries a Release Currency Warning that forbids installing alpha.1 as written and routes to a current release after exact-version review; skill files and hashes left unchanged so the recorded inventory stays accurate | Open: re-import and re-review required |
 | Low | One upstream v5-to-v6 verification list had a merged bullet | Corrected locally without changing the technical meaning | Resolved |
 
 No obfuscation, encoded payload, dynamic downloader, `eval`-style behavior, shell construction, privilege escalation, persistence, credential access, destructive command, telemetry, or instruction attempting to override the root contract was found in the upstream skill package. The repository's public security-advisories endpoint returned no published repository advisories on 2026-10-31; this does not cover future issues or the unreviewed transitive dependencies named by examples.

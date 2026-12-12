@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-12
 review_by: 2027-01-21
 risk: R0
 tags: [system, maintenance, research]
@@ -903,3 +903,31 @@ Record material vault changes, the evidence actually checked, limitations, and t
 
 - The suite is structurally reviewed documentation, not a tested Bootstrap integration. No clean install, compilation, component interaction, supported-browser run, accessibility test, application migration, production build, dependency audit, or rollback was performed.
 - Re-review after any Bootstrap release or upstream skill change; a peer, bundler, compiler, loader, CDN, license, browser-floor, security, or package-metadata change; first representative or production use; failed migration; or demonstrated routing, accessibility, compatibility, security, performance, or rollback failure.
+
+## 2026-12-12 - Brain Researcher Batch 4: Certificate Lifetimes, Cross-Site Cookies, Android Developer Verification, and Bootstrap 6 Currency
+
+### Outcome
+
+- [Domain, DNS, and TLS Operations](../30-Skills/domain-dns-tls-operations/SKILL.md) and its [evidence](../30-Skills/domain-dns-tls-operations/references/domain-certificate-evidence.md): added the CA/Browser Forum SC-081 schedule for public TLS certificates (at most 200 days from 2026-03-15, 100 days from 2027-03-15, 47 days from 2029-03-15; domain-validation reuse down to 10 days by 2029), the Let's Encrypt profile timeline (45-day opt-in `tlsserver` since 2026-05-13; default `classic` to 64 days on 2027-02-10 and 45 days on 2028-02-16), ARI (RFC 9773), Let's Encrypt's end of OCSP (2025-08-06) and of TLS client-auth certificates, and renewal-design effects. The evidence note had none of these.
+- [Session and Cookie Security](../30-Skills/session-cookie-security/SKILL.md) and its [evidence](../30-Skills/session-cookie-security/references/session-cookie-evidence.md): added a boundary against designs that need unpartitioned third-party cookies, plus current status: Chrome keeps user choice and has dropped its phase-out plan (2025-04-22), Safari and Firefox block or partition by default, CHIPS (`Partitioned`) is in Chrome 114+, Firefox 141+, and Safari 26.2+, the Storage Access API, FedCM is Chromium-only, Related Website Sets are removed, and RFC 6265bis is approved as RFC-to-be 10025 but not yet published.
+- [Mobile Release Operations](../30-Skills/mobile-release-operations/SKILL.md) and its [evidence](../30-Skills/mobile-release-operations/references/mobile-release-evidence.md): added Android developer verification (enforced since 2026-09-30 for installs from seven participating stores in Brazil, Indonesia, Singapore, and Thailand; global on certified devices in 2027 per Google), the account paths, and the effect on signing-key custody. The vault had no coverage.
+- [Bootstrap 6 Prerelease Skill Boundary](../20-Catalog/Bootstrap%206%20Prerelease%20Skill%20Boundary.md) (review overdue since 2026-11-30): added a Release Currency Warning. The pinned `6.0.0-alpha.1` has two medium XSS advisories (GHSA-hhp5-vh47-5858, GHSA-pj28-6c95-2682) fixed in `6.0.0-alpha.2` (2026-11-23). Alpha 2 also raised the browser floor to Chrome/Edge 138, Firefox 147, Safari 26, replaced Chip input with Combobox, moved grid gutters to native `gap`, and moved the Floating UI peer to `^1.8.0`. Upstream `skills/` has changed in six commits since the pin. Updated the [Bootstrap Skills Review](../20-Catalog/Reviews/Bootstrap%20Skills%20Review.md) with a currency check, an open High finding, and the boundary note's new checksum (all other inventory checksums re-verified unchanged), and set both review dates to 2027-01-12.
+- Added 24 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md) in a new section and updated the Bootstrap line in the [Research Queue](Research%20Queue.md). No skill was added or removed, so the skill count is unchanged (194 skill folders on `main`).
+
+### Safety and Review Boundary
+
+- All changes are R0 Markdown. Nothing was installed, executed, or approved: no package, ACME client, certificate, browser feature, Android SDK, or Bootstrap release. Re-importing the Bootstrap skills from a newer upstream commit needs the full asset review and was not attempted.
+- No account, credential, private data, or external system was used or changed. Android identity verification and package registration are R3 account actions.
+
+### Verification
+
+- On 2026-12-12 read the CA/B Forum Baseline Requirements page (version 2.3.2) and section 6.3.2 text, Let's Encrypt's blog posts, profiles page, and community announcement, RFC 9773, Google's Privacy Sandbox blog and status page, the MDN third-party cookie, CHIPS, and Storage Access pages, the MDN browser-compat-data JSON for `Set-Cookie: Partitioned` and `IdentityCredential`, the WebKit Safari 26.2 post, the RFC Production Center final-review message (and confirmed `rfc-editor.org/info/rfc10025` returned 404), the Android developer verification guide, FAQ, and help page, the Bootstrap Alpha 2 blog, v6 docs (install, migration, browsers), the npm registry (`bootstrap` dist-tags and `6.0.0-alpha.2` metadata), the GitHub Advisory Database, and the `twbs/bootstrap` commit history for `skills/`.
+- Scripted check on this branch: 194 skill folders, each with exactly `name` and `description` frontmatter, name matching the folder, and one embed note. No broken relative Markdown links or wikilinks (the one hit is an upstream Bootstrap `docsref:` shortcode inside a code example, unchanged and not a vault link). Source Registry body URLs are unique. All Bootstrap Skills Review inventory checksums match the files.
+
+### Limitations
+
+- Other CAs' lifetime timelines, `dns-persist-01` production availability, and each ACME client's ARI support were not verified. Browser cookie behavior was checked from documentation, not by testing. The Android rollout details beyond the four countries depend on future Google announcements. The 11 Bootstrap skill bodies still describe alpha 1; only the shared boundary warns about it.
+
+### Re-Review Triggers
+
+- A CA/B Forum ballot changing validity or reuse periods; Let's Encrypt profile date changes; a Chrome change to third-party cookie defaults; RFC 10025 publication; Safari or Firefox partitioning changes; Google changes to Android developer verification scope, regions, or dates; any new Bootstrap release, advisory, or upstream `skills/` change; the 2027-01-12 Bootstrap review date.

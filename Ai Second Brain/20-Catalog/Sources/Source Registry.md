@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-12
 review_by: 2027-01-21
 risk: R0
 tags: [catalog, sources, research]
@@ -483,6 +483,35 @@ These sources qualify documentation for comparison and implementation guidance. 
 | [RFC 6265: HTTP State Management](https://www.rfc-editor.org/rfc/rfc6265.html) | IETF Proposed Standard | Baseline cookie and user-agent behavior | Modern attributes and defaults require current browser verification | 2026-10-21 |
 | [RFC 10017: OAuth for Browser-Based Apps](https://www.rfc-editor.org/rfc/rfc10017.html) | IETF Best Current Practice published August 2026 | Browser OAuth architectures, malicious JavaScript, and token exposure | Architecture choice still depends on product threats and operations | 2026-10-22 |
 
+## Certificate Lifetime, Cross-Site Cookie, Android Distribution, and Bootstrap Currency Sources
+
+| Source | Authority and scope | Appropriate use | Important boundary | Verified |
+|---|---|---|---|---|
+| [CA/Browser Forum TLS Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/) | Normative industry requirements for publicly trusted TLS certificates; version 2.3.2 dated 2026-12-03 | Maximum certificate validity and validation-reuse schedule (sections 1.2.2, 4.2.1, 6.3.2) | Applies to publicly trusted CAs, not private PKI; later ballots can amend the schedule | 2026-12-12 |
+| [CA/B Forum Ballot SC-081](https://github.com/cabforum/servercert/pull/553) | Canonical CA/B Forum server-certificate repository, merged ballot | Provenance and rationale of the 200/100/47-day schedule | The Baseline Requirements text is the operative source | 2026-12-12 |
+| [Let's Encrypt: Decreasing Certificate Lifetimes to 45 Days](https://letsencrypt.org/2025/12/02/from-90-to-45.html) | Official CA announcement, 2025-12-02 | Profile-by-profile lifetime and authorization-reuse timeline; ARI recommendation | One CA's plan; dates may move, so check the profiles page and API announcements | 2026-12-12 |
+| [Let's Encrypt profiles](https://letsencrypt.org/docs/profiles/) | Official CA documentation, updated 2026-10-04 | Current `classic`, `tlsserver`, and `shortlived` properties | The ACME directory endpoint is the canonical profile list | 2026-12-12 |
+| [Let's Encrypt profile changes, May 2026](https://community.letsencrypt.org/t/upcoming-let-s-encrypt-profile-changes-on-may-13-20th-and-27th/247049) | Official Let's Encrypt staff announcement on its community forum | Deployment confirmation for 45-day `tlsserver` certificates and the end of the `tlsclient` profile | Forum thread; prefer the blog and docs for durable facts | 2026-12-12 |
+| [RFC 9773: ACME Renewal Information](https://www.rfc-editor.org/info/rfc9773/) | IETF Standards Track, June 2025 | CA-suggested renewal windows for ACME clients | Client and CA support must be confirmed per version | 2026-12-12 |
+| [Let's Encrypt: OCSP Service Has Reached End of Life](https://letsencrypt.org/2025/08/06/ocsp-service-has-reached-end-of-life) | Official CA announcement, 2025-08-06 | Revocation through CRLs only for Let's Encrypt certificates | Other CAs may still run OCSP | 2026-12-12 |
+| [Google: Next steps for Privacy Sandbox and tracking protections](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps) | Official Google Chrome announcement, 2025-04-22 | Chrome's decision to keep user choice for third-party cookies, with no standalone prompt | Vendor policy; can change, so check the status page | 2026-12-12 |
+| [Privacy Sandbox feature status](https://privacysandbox.google.com/overview/status) | Official Google status page, updated 2026-11-20 | Which Chrome APIs remain (CHIPS, Storage Access, FedCM, partitioning) and which are removed | Chrome only; other browsers differ | 2026-12-12 |
+| [MDN: Third-party cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies) | Mozilla-maintained web platform documentation | Cross-browser third-party cookie blocking and partitioning defaults | Secondary to each browser vendor's own documentation for edge cases | 2026-12-12 |
+| [MDN: CHIPS partitioned cookies](https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Third-party_cookies/Partitioned_cookies) | Mozilla-maintained web platform documentation | `Partitioned` attribute semantics and Baseline status | Check browser-compat-data for exact versions | 2026-12-12 |
+| [MDN browser-compat-data: `Set-Cookie`](https://github.com/mdn/browser-compat-data/blob/main/http/headers/Set-Cookie.json) | Canonical MDN compatibility data repository | Exact browser versions for cookie attributes such as `Partitioned` | Community-maintained data; confirm critical behavior by testing | 2026-12-12 |
+| [MDN browser-compat-data: `IdentityCredential`](https://github.com/mdn/browser-compat-data/blob/main/api/IdentityCredential.json) | Canonical MDN compatibility data repository | Browser support for FedCM's `IdentityCredential` | Data can lag a browser release; recheck before relying on FedCM | 2026-12-12 |
+| [WebKit Features for Safari 26.2](https://webkit.org/blog/17640/webkit-features-for-safari-26-2/) | Official WebKit release post, 2025-12-12 | Safari's return of CHIPS support | Release-specific; later Safari releases may change behavior | 2026-12-12 |
+| [MDN: Storage Access API](https://developer.mozilla.org/en-US/docs/Web/API/Storage_Access_API) | Mozilla-maintained web API documentation | Embedded-content storage access flow and per-browser differences | Prompts and grants are browser-specific; test each target | 2026-12-12 |
+| [RFC 6265bis Internet-Draft](https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html) | IETF HTTP working-group draft approved as RFC-to-be 10025 | Current cookie semantics including `SameSite` and prefixes until the RFC is published | Not yet an RFC on 2026-12-12; cite RFC 10025 once published | 2026-12-12 |
+| [RFC 10025 Final Review notice](https://mailarchive.ietf.org/arch/msg/auth48archive/zQJTH70UaMWi4xOmOEJCA_-7IVA/) | RFC Production Center message, 2026-07-10 | Evidence that 6265bis is approved and in final review | Process status only; publication date unknown | 2026-12-12 |
+| [Android developer verification guide](https://developer.android.com/developer-verification/guides) | Official Android developer documentation | Enforcement regions, participating stores, account paths, and steps | Google-controlled rollout; check before each off-Play release | 2026-12-12 |
+| [Android developer verification FAQ](https://developer.android.com/developer-verification/guides/faq) | Official Android developer FAQ, entries dated 2025-09 to 2026-11 | Scope, exemptions, fee, Android version floor, and advanced flow details | Individual answers carry their own update dates | 2026-12-12 |
+| [Android Help: developer verification](https://support.google.com/android/answer/17065026?hl=en) | Official Google user help | User-side behavior, certified-device scope, and verifier service | User-facing summary; the developer guide governs developer duties | 2026-12-12 |
+| [Bootstrap 6 Alpha 2](https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/) | Official Bootstrap blog, 2026-11-23 | Alpha 2 breaking changes, browser floor, and security fixes | Prerelease; later alphas can change again | 2026-12-12 |
+| [GHSA-hhp5-vh47-5858](https://github.com/advisories/GHSA-hhp5-vh47-5858) | GitHub-reviewed advisory for `bootstrap` | Datepicker XSS affecting `6.0.0-alpha.1`, fixed in `6.0.0-alpha.2` | Query the database for newer advisories before any install | 2026-12-12 |
+| [GHSA-pj28-6c95-2682](https://github.com/advisories/GHSA-pj28-6c95-2682) | GitHub-reviewed advisory for `bootstrap` | Toggler XSS affecting `6.0.0-alpha.1`, fixed in `6.0.0-alpha.2` | Query the database for newer advisories before any install | 2026-12-12 |
+| [`bootstrap@6.0.0-alpha.2` registry metadata](https://registry.npmjs.org/bootstrap/6.0.0-alpha.2) | Published npm package record | Peer ranges and integrity for the current prerelease | Registry metadata is not dependency approval | 2026-12-12 |
+
 ## Mobile Offline, Links, Accessibility, and Security Sources
 
 | Source | Authority and scope | Appropriate use | Important boundary | Verified |
@@ -697,4 +726,3 @@ These sources qualify documentation for comparison and implementation guidance. 
 ## Admission Rule
 
 Add a source only after its authority, scope, currency, license, and limitations are documented. A source can be excellent for one claim and inappropriate for another.
-
