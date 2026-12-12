@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-12
 review_by: 2027-01-21
 risk: R0
 tags: [system, research, roadmap]
@@ -50,7 +50,7 @@ Specialized exploratory-test execution and defect-causal-analysis skills remain 
 - Monorepo, polyrepo, workspace, access, ownership, affected-build, release, host-scale, and source-preserving migration decisions - [Repository Topology Selection](../30-Skills/repository-topology-selection/Repository%20Topology%20Selection.md) drafted 2026-10-22
 - Reproducible local and remote developer setup, runtime pinning, reviewed bootstrap, synthetic data, local-service lifecycle, verification, update, rollback, and teardown - [Developer Environment Reproducibility](../30-Skills/developer-environment-reproducibility/Developer%20Environment%20Reproducibility.md) drafted 2026-10-22
 - CSS architecture, utility systems, component libraries, theming, and design tokens — [Design System Selection](../30-Skills/design-system-selection/Design%20System%20Selection.md) drafted 2026-10-21
-- Bootstrap 6 prerelease installation, npm/Vite/Webpack/Parcel integration, color tokens, utility generation, component CSS and TypeScript, and staged v4/v5 migration — 11 [Bootstrap skills](../30-Skills/Skills%20Map.md) adapted from the official immutable source and approved-with-conditions as R0 guidance on 2026-10-31; exact dependencies, execution, project validation, and production suitability remain gated
+- Bootstrap 6 prerelease installation, npm/Vite/Webpack/Parcel integration, color tokens, utility generation, component CSS and TypeScript, and staged v4/v5 migration — 11 [Bootstrap skills](../30-Skills/Skills%20Map.md) adapted from the official immutable source and approved-with-conditions as R0 guidance on 2026-10-31; exact dependencies, execution, project validation, and production suitability remain gated. Currency check 2026-12-12: the pinned `6.0.0-alpha.1` target has two published XSS advisories and was superseded by `6.0.0-alpha.2` (2026-11-23); a re-import and review against a current upstream commit is still to do (see the [boundary](../20-Catalog/Bootstrap%206%20Prerelease%20Skill%20Boundary.md))
 - Product-specific art direction, semantic color architecture, typography, layout rhythm, motion, and signature expression — [Product Design Direction](../30-Skills/product-design-direction/Product%20Design%20Direction.md) drafted 2026-10-21
 - Lawful observation, behavior decomposition, clean-room specification, and originality controls — [Interface Pattern Reconstruction](../30-Skills/interface-pattern-reconstruction/Interface%20Pattern%20Reconstruction.md) drafted 2026-10-21
 - Intent, state, hierarchy, coherence, responsive, interaction, originality, and craft qualification — [Interface Quality Review](../30-Skills/interface-quality-review/Interface%20Quality%20Review.md) drafted 2026-10-21
