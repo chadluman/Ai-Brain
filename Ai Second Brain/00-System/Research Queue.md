@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-13
 review_by: 2027-01-21
 risk: R0
 tags: [system, research, roadmap]
@@ -27,9 +27,9 @@ Research is organized in waves so the vault gains usable skills instead of a lar
 | Topic | Evidence base | Skill | State |
 |---|---|---|---|
 | Source and repository qualification | Standards bodies, official maintainers, academic material, OpenSSF | Research Standard | Approved policy |
-| Accessibility | W3C WCAG 2.2, WAI-ARIA 1.2, APG, official W3C repository | [Web Accessibility Review](../30-Skills/web-accessibility-review/Web%20Accessibility%20Review.md) | Draft; format validation required |
-| Application security | OWASP ASVS 5.0.0, OWASP Cheat Sheet Series, NIST SSDF 1.1, CISA Secure by Design | [Web Application Security Review](../30-Skills/web-app-security-review/Web%20Application%20Security%20Review.md) | Draft; format validation required |
-| Browser security policy | W3C WebAppSec drafts, IETF HSTS, OWASP deployment guidance | [Browser Security Policy](../30-Skills/browser-security-policy/Browser%20Security%20Policy.md) | Draft; supported-browser and negative-test validation required |
+| Accessibility | W3C WCAG 2.2, WAI-ARIA 1.2, APG, official W3C repository; ADA Title II rule dates and WebAIM Million 2026 added 2026-12-13 | [Web Accessibility Review](../30-Skills/web-accessibility-review/Web%20Accessibility%20Review.md) | Draft; format validation required |
+| Application security | OWASP ASVS 5.0.0, OWASP Top 10:2025 (verified 2026-12-13), OWASP Cheat Sheet Series, NIST SSDF 1.1, CISA Secure by Design | [Web Application Security Review](../30-Skills/web-app-security-review/Web%20Application%20Security%20Review.md) | Draft; format validation required |
+| Browser security policy | W3C WebAppSec drafts, IETF HSTS, OWASP deployment guidance; WICG Local Network Access with Chrome and Firefox status added 2026-12-13 | [Browser Security Policy](../30-Skills/browser-security-policy/Browser%20Security%20Policy.md) | Draft; supported-browser and negative-test validation required |
 | Web performance | Current Core Web Vitals guidance, Lighthouse source, `web-vitals` source | [Web Performance Plan](../30-Skills/web-performance-plan/Web%20Performance%20Plan.md) | Draft; format validation required |
 | Software quality | MIT 6.102 Software Construction, web-platform-tests | [Software Quality Review](../30-Skills/software-quality-review/Software%20Quality%20Review.md) | Draft; format validation required |
 | Test strategy | MIT 6.102, Google Testing, W3C evaluation, WPT, OWASP WSTG | [Test Strategy Design](../30-Skills/test-strategy-design/Test%20Strategy%20Design.md) | Draft; realistic release validation required |
