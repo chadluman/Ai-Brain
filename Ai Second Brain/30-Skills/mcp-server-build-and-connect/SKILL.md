@@ -19,7 +19,7 @@ Load only what the gap requires:
 
 ## Alpha status
 
-This skill is an early draft, and the protocol it describes changes fast — five dated revisions in about twenty months, including a stateless rewrite in 2026-07-28 that removes the handshake most tutorials teach. The research behind this skill was checked 2026-11-07; re-check the official spec at modelcontextprotocol.io and the official SDK docs before relying on any detail, method name, package name, or limit stated here. Nothing in this skill is a promise that a particular spec revision, SDK version, or host behaviour exists, works, or stays the same. Anything written before mid-2026 is Era A unless stated otherwise.
+This skill is an early draft, and the protocol it describes changes fast — five dated revisions in about twenty months, including a stateless rewrite in 2026-07-28 that removes the handshake most tutorials teach. The research behind this skill was checked 2026-11-07 and the 2026-07-28 status was re-checked 2026-12-14 against the specification, its changelog, and the versioning page. Re-check the official spec at modelcontextprotocol.io and the official SDK docs before relying on any detail, method name, package name, or limit stated here. Nothing in this skill is a promise that a particular spec revision, SDK version, or host behaviour exists, works, or stays the same. Anything written before mid-2026 is Era A unless stated otherwise. On 2026-12-14 the [versioning page](https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning) still named 2026-07-28 as the current protocol version. No newer revision was found.
 
 ## What MCP is
 
@@ -59,7 +59,14 @@ The base protocol is stateful connections with server and client capability nego
 
 The base protocol on the official landing page for 2026-07-28 is stateless, self-contained requests with per-request capability negotiation. The `initialize` handshake and `notifications/initialized` are removed, and so is `Mcp-Session-Id`. Every request instead carries the protocol version and client capabilities in its metadata. The 2026-07-28 landing page lists as client-offered features only elicitation — sampling and roots are no longer listed there. Extensions, opt-in and negotiated, include Tasks for async long-running operations with polling and durable handles, Skills over MCP, and MCP Apps for interactive UI inline in conversations.
 
-**Caveat on the Era B detail:** the stateless and per-request facts above rest on the official 2026-07-28 landing page. The method-level details reported in secondary sources — a new `server/discover` method, a single `subscriptions/listen` stream replacing the GET endpoint and `resources/subscribe`, and roots, sampling, and logging deprecated with a minimum twelve-month deprecation window — were not individually verified on the spec sub-pages in this research. Treat method-level Era B claims as secondary until the spec sub-pages are opened. The same applies to the version timeline below: the landing pages confirm the revisions, while the per-revision detail is secondary except where the official pages confirm it.
+**Method-level Era B facts checked 2026-12-14** on the [2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) and the [specification overview](https://modelcontextprotocol.io/specification/2026-07-28):
+
+- `server/discover` is required. It returns supported protocol versions, capabilities, and identity. Clients may call it first, or send another request and handle an unsupported-version error.
+- The HTTP GET subscription endpoint and `resources/subscribe` / `resources/unsubscribe` are replaced by `subscriptions/listen`, one long-lived POST response stream. Progress and logging notifications that belong to a request stay on that request's response stream.
+- Server-initiated requests such as `roots/list`, `sampling/createMessage`, and `elicitation/create` are replaced by a multi-round-trip pattern: the server returns `resultType: "input_required"`, and the client retries the original request with the requested input. Results from older servers that omit `resultType` are treated as complete.
+- The versioning page's feature lifecycle keeps a deprecated feature for at least twelve months, or ninety days under an expedited-removal exception, before it can be removed. That is a removal-eligibility rule, not a claim that every legacy method has already been deleted from every host.
+
+The revision table below is still a summary. Rows before 2026-07-28 were not re-opened page by page on 2026-12-14.
 
 | Revision | Notable change |
 |---|---|
@@ -67,14 +74,14 @@ The base protocol on the official landing page for 2026-07-28 is stateless, self
 | 2025-03-26 | Streamable HTTP replaces HTTP+SSE; OAuth 2.1 authorisation framework; tool annotations |
 | 2025-06-18 | Elicitation; structured tool output; JSON-RPC batching removed; `MCP-Protocol-Version` header required |
 | 2025-11-25 | Session refinements; URL-mode elicitation |
-| 2026-07-28 | Stateless core; no `initialize` handshake; roots and sampling deprecated; extensions framework (Tasks, Skills, MCP Apps) |
+| 2026-07-28 | Stateless core; no `initialize` handshake or `Mcp-Session-Id`; `server/discover` required; `subscriptions/listen` replaces the GET subscription endpoint; server-initiated requests move to `input_required`; extensions include Tasks, Skills, and MCP Apps |
 
 ## Transports: stdio first, Streamable HTTP for remote
 
 Two standard transports in the 2025-06-18 revision:
 
 - **stdio** — the client launches the server as a subprocess. Messages are newline-delimited JSON on stdin and stdout. The server may write UTF-8 logs to stderr, and must not write anything to stdout that is not a valid MCP message. The client must not write anything to the server's stdin that is not a valid MCP message. Clients should support stdio whenever possible. Prefer stdio for local and development servers.
-- **Streamable HTTP** — the server is an independent process handling multiple clients, with a single MCP endpoint supporting both POST and GET. Every client JSON-RPC message is a new HTTP POST. The client must include `Accept: application/json, text/event-stream`, and the server may use server-sent events to stream multiple messages. The client must include the `MCP-Protocol-Version` header on subsequent requests. Prefer Streamable HTTP plus OAuth for shared and remote servers.
+- **Streamable HTTP** — the server is an independent process handling multiple clients. Every client JSON-RPC message is a new HTTP POST. The client must include `Accept: application/json, text/event-stream`, and the server may use server-sent events to stream multiple messages. The client must include the `MCP-Protocol-Version` header on subsequent requests. Prefer Streamable HTTP plus OAuth for shared and remote servers. On the 2026-07-28 revision, the separate HTTP GET subscription endpoint is replaced by `subscriptions/listen`; do not build a new server around the older GET subscription.
 
 **HTTP+SSE, the old two-endpoint transport from 2024-11-05, is deprecated.** It was replaced by Streamable HTTP in 2025-03-26, and the 2025-06-18 spec notes clients and servers can maintain backwards compatibility with it. Do not build anything new on HTTP+SSE. Custom transports may be implemented, preserving the JSON-RPC message format and lifecycle requirements.
 
@@ -82,7 +89,7 @@ Two standard transports in the 2025-06-18 revision:
 
 The MCP project maintains official SDKs; verify the SDK for your language on the day you build, because package names and APIs have changed between major versions.
 
-**TypeScript, SDK v2 (official SDK docs):** Node.js 20 or newer, install `@modelcontextprotocol/server` with `zod` and `tsx`. Create a server with `McpServer({ name, version })`, register a tool, and serve over stdio. The SDK is ESM only. Log via `console.error` — one `console.log` corrupts the JSON-RPC stream on stdout, because stdout is the protocol channel and anything that is not a valid MCP message on it breaks the conversation.
+**TypeScript, SDK v2 (official SDK docs, as recorded 2026-11-07):** the recorded floor was Node.js 20 or newer, installing `@modelcontextprotocol/server` with `zod` and `tsx`. Create a server with `McpServer({ name, version })`, register a tool, and serve over stdio. The SDK is ESM only. Log via `console.error` — one `console.log` corrupts the JSON-RPC stream on stdout, because stdout is the protocol channel and anything that is not a valid MCP message on it breaks the conversation. Re-check the SDK's current engines field before installing. Node.js 20 is EOL on the [Node.js releases page](https://nodejs.org/en/about/previous-releases) as of 2026-12-14, so a new server should use a supported LTS line (22, 24, or 26 on that page) even if an older SDK document still names 20 as the minimum.
 
 **TypeScript SDK package split — a version trap:** version 1 used the single `@modelcontextprotocol/sdk` package. Version 2 splits it into `@modelcontextprotocol/server` and `@modelcontextprotocol/client`. Tutorials using the old import path are version-1 era; do not mix them with version-2 code.
 
