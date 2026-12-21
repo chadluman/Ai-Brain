@@ -1,6 +1,6 @@
 ---
 name: database-performance-tuning
-description: Diagnose and tune relational database performance—especially PostgreSQL—using EXPLAIN (ANALYZE, BUFFERS), index design (B-tree, composite column order, partial, GIN, covering), connection pooling (PgBouncer transaction-pooling caveats), keyset vs offset pagination, N+1 and ORM query fixes, vacuum/bloat hygiene, and partitioning thresholds. Use when optimizing queries or scaling relational workloads; use relational-data-modeling for schema design and data-migration-design for safe schema changes.
+description: "Use when diagnosing or tuning PostgreSQL/relational query performance: EXPLAIN (ANALYZE, BUFFERS), B-tree/partial/GIN/covering indexes, PgBouncer pooling, keyset pagination, N+1 fixes, vacuum, and partitioning."
 ---
 
 # Database Performance Tuning

@@ -1,6 +1,6 @@
 ---
 name: mobile-stack-selection
-description: Select or review native iOS and Android, shared-logic, or cross-platform mobile architecture based on product journeys, platform APIs, offline behavior, performance, accessibility, team skills, testing, lifecycle, and store delivery. Use before choosing SwiftUI, Android native, Kotlin Multiplatform, React Native, Flutter, or a web-based wrapper.
+description: Use when choosing native iOS/Android, Kotlin Multiplatform, React Native, Flutter, or web wrappers based on product journeys, platform APIs, offline needs, performance, a11y, team skills, and store release.
 ---
 
 # Mobile Stack Selection

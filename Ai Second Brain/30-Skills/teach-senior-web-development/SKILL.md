@@ -1,6 +1,6 @@
 ---
 name: teach-senior-web-development
-description: Teach web development with senior-practitioner depth through explanations, runnable examples, guided exercises, reviews, curricula, and mentoring plans. Use when the learner needs a cross-cutting web topic or a routed path across frontend, backend, data, security, quality, delivery, architecture, or technical leadership.
+description: Use when teaching web development at senior-practitioner depth across frontend, backend, data, security, quality, delivery, architecture, or leadership via examples, exercises, reviews, and curricula.
 ---
 
 # Teach Senior Web Development

@@ -1,6 +1,6 @@
 ---
 name: soc2-vendor-and-subservice-review-design
-description: Run SOC 2 vendor and subservice management under CC9.2: a vendor register covering every vendor that touches customer data or the production path, risk tiering, assessment before production data flows, and annual dated reviews that record a vendor's SOC 2 report, its exceptions, and the complementary user entity controls implemented in response. Use when adding any vendor, at annual review, and when a vendor's report period ends; do not use "the vendor is SOC 2" as a review, and do not add a vendor to production before its assessment is recorded.
+description: "Use when onboarding or annually reviewing SOC 2 CC9.2 vendors touching customer data or production: vendor register, risk tiering, pre-production assessment, SOC 2 report exceptions, and CUECs."
 ---
 
 # SOC 2 Vendor and Subservice Review Design

@@ -1,6 +1,6 @@
 ---
 name: managed-backend-integration
-description: Implement or review schema, migrations, connection code, permissions, tenant enforcement, tests, operations, and exit controls for a selected managed backend or database. Use after a provider is selected or for a provider-specific integration change; do not use it to skip provider selection or authorize live provisioning, deployment, migration, or deletion.
+description: Use when implementing or reviewing schema, migrations, connection code, permissions, tenant enforcement, tests, operations, and exit controls for a selected managed backend or database.
 ---
 
 # Managed Backend Integration

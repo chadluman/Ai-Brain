@@ -1,6 +1,6 @@
 ---
 name: postman-api-workflow-design
-description: Use Postman to explore, save, test, mock, monitor, and share APIs — collections, environments and Vault secrets, pre-request and post-response scripts, data-driven runs, the Postman CLI and Newman, mock servers, documentation, workspaces, Flows, and OpenAPI import — and know where Postman stops: it is contract and functional evidence, not load evidence, and not a secret store.
+description: Use when using Postman for API exploration, collections, environments/Vault secrets, pre/post scripts, data-driven runs, Postman CLI/Newman, mock servers, docs, Flows, or OpenAPI contract testing.
 ---
 
 # Postman API Workflow Design

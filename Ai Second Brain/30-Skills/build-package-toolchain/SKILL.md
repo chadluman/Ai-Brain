@@ -1,6 +1,6 @@
 ---
 name: build-package-toolchain
-description: Select or review a project's language runtime, package manager, lockfile policy, build tooling, lifecycle scripts, caches, update process, and reproducible CI commands. Use when bootstrapping or changing a JavaScript or comparable web toolchain; do not use as a general framework-selection or dependency-approval shortcut.
+description: "Use when bootstrapping or changing a JS/web toolchain: language runtime, package manager, lockfile policy, bundler/build tooling, lifecycle scripts, caches, updates, and reproducible CI commands."
 ---
 
 # Build and Package Toolchain

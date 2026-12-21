@@ -1,6 +1,6 @@
 ---
 name: ai-feature-architecture
-description: Design or review an AI-powered product feature across use-case fit, model and provider selection, data boundaries, retrieval, tools, prompt injection, evaluations, human control, observability, latency, and cost. Use for generative AI, assistants, retrieval, classification, or agents; do not give models consequential authority without explicit controls.
+description: Use when designing or reviewing an AI product feature (generative AI, assistants, retrieval, classification, agents) across model/provider choice, data boundaries, prompt injection, evals, and cost.
 ---
 
 # AI Feature Architecture

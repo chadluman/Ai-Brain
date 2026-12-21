@@ -1,6 +1,6 @@
 ---
 name: audit-log-design
-description: Design or review application audit records for sensitive business, security, administrative, data, and financial actions with attribution, integrity, access, retention, and verification controls. Use when a system must reconstruct who did what to which resource and why; do not use it as a general debug-logging or observability guide.
+description: Use when a system must reconstruct who did what to which resource and why, covering attribution, tamper-evident integrity, access controls, retention, and verification for sensitive actions.
 ---
 
 # Audit Log Design

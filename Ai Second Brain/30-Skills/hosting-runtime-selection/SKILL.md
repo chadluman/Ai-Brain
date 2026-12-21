@@ -1,6 +1,6 @@
 ---
 name: hosting-runtime-selection
-description: Select or review web hosting and compute runtime architecture across static delivery, CDN, managed application platforms, functions, containers, virtual machines, and multi-service deployments. Use when workload shape, operational needs, portability, regions, reliability, or cost determine where an application should run; do not use to deploy or purchase resources without authorization.
+description: Use when selecting web hosting and compute runtimes (static/CDN, managed platforms, serverless functions, containers, VMs, multi-service) by workload shape, portability, regions, reliability, and cost.
 ---
 
 # Hosting and Runtime Selection

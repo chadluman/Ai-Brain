@@ -1,6 +1,6 @@
 ---
 name: webhook-integration-design
-description: Design or review secure, recoverable inbound or outbound webhook integrations, including authenticity, replay defense, deduplication, ordering, retries, asynchronous processing, reconciliation, and provider-specific failure behavior. Use when an external system pushes HTTP event notifications; do not use for ordinary request-response APIs alone.
+description: "Use when integrating inbound or outbound HTTP webhooks: signature authenticity, replay defense, deduplication, ordering, retries, async processing, reconciliation, and provider failure modes."
 ---
 
 # Webhook Integration Design

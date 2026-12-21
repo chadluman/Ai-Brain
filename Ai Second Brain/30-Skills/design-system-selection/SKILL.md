@@ -1,6 +1,6 @@
 ---
 name: design-system-selection
-description: Select and govern CSS architecture, design tokens, component libraries, and reusable UI patterns for a web product. Use when choosing between native CSS, scoped styles, utility CSS, a component kit, or a multi-product design system; do not add a design-system platform when a small style layer is sufficient.
+description: Use when selecting CSS architecture, design tokens, component libraries, and reusable UI patterns—choosing between native CSS, scoped styles, utility CSS, a component kit, or a design system.
 ---
 
 # Design System Selection

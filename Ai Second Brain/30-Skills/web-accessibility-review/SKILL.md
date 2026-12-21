@@ -1,6 +1,6 @@
 ---
 name: web-accessibility-review
-description: Plan or review the accessibility of web journeys, pages, and interactive components using current W3C requirements and platform semantics. Use for accessibility acceptance criteria, implementation review, remediation, or release evidence; do not use to claim legal compliance from automated scans alone.
+description: "Use when planning or reviewing web accessibility against current W3C/WCAG standards and platform semantics: acceptance criteria, implementation review, remediation, and release evidence."
 ---
 
 # Web Accessibility Review

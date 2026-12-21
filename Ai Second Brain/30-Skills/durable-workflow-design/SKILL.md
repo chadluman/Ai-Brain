@@ -1,6 +1,6 @@
 ---
 name: durable-workflow-design
-description: Design or review vendor-neutral durable workflows and long-running stateful processes (such as Temporal or Inngest) covering determinism, step/activity boundaries, retries, sagas, safe versioning, human-in-the-loop waits, and observability. Use when multi-step orchestration must survive crashes or long waits; do not use when a simple queue or synchronous call suffices.
+description: "Use when multi-step stateful orchestration (Temporal, Inngest) must survive crashes or long waits: determinism, step/activity boundaries, retries, sagas, safe versioning, HITL waits, and observability."
 ---
 
 # Durable Workflow Design

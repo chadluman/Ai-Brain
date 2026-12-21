@@ -1,6 +1,6 @@
 ---
 name: authorization-tenancy-design
-description: Design or review application authorization, object access, tenant isolation, policy enforcement, revocation, and authorization tests after identity is known. Use for roles, permissions, ABAC, ReBAC, admin or support access, and multi-tenant data boundaries; do not use as the primary authentication or identity-provider selection guide.
+description: Use when designing application authorization, object access, RBAC/ABAC/ReBAC, admin/support access, multi-tenant data isolation, policy enforcement, revocation, and authorization tests.
 ---
 
 # Authorization and Tenancy Design

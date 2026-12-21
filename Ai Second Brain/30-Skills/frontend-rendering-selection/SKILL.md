@@ -1,6 +1,6 @@
 ---
 name: frontend-rendering-selection
-description: Select static, server, client, streamed, or hybrid rendering for a web project's routes and journeys. Use when architecture, discoverability, initial performance, personalization, caching, or offline behavior depends on where HTML and logic run; do not assume one rendering mode must cover the whole application.
+description: Use when choosing static, SSR, CSR, streamed, or hybrid rendering per route/journey based on SEO, initial performance, personalization, caching, or offline behavior.
 ---
 
 # Frontend Rendering Selection

@@ -1,6 +1,6 @@
 ---
 name: billing-reconciliation-operations
-description: Design or operate reconciliation across orders, invoices, payments, refunds, disputes, provider balances, ledgers, payouts, bank deposits, taxes, and entitlements. Use when commerce records can diverge across systems or a close process needs controls; do not use it to change live financial records without authorization.
+description: Use when commerce records can diverge across orders, invoices, payments, refunds, disputes, ledgers, payouts, bank deposits, taxes, and entitlements, or when designing financial close controls.
 ---
 
 # Billing Reconciliation Operations

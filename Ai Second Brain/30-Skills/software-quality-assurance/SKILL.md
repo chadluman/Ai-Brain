@@ -1,6 +1,6 @@
 ---
 name: software-quality-assurance
-description: Plan or assess the preventive software quality system for a project, including quality objectives, measurable requirements, responsibilities, lifecycle controls, audits, and improvement. Use when a team needs confidence in how quality will be produced; use release-quality-evaluation to judge one release candidate.
+description: "Use when planning or assessing a project's preventive software quality system: quality objectives, measurable requirements, responsibilities, lifecycle controls, audits, and continuous improvement."
 ---
 
 # Software Quality Assurance

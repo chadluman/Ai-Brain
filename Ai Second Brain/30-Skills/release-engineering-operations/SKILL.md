@@ -1,6 +1,6 @@
 ---
 name: release-engineering-operations
-description: Design end-to-end release coordination and operations, covering release calendars, production readiness reviews, change/hotfix governance, versioning, coordinated rollbacks, and DORA metrics. Use for release management and operational governance; use CI/CD Release Design for pipeline mechanics and Release Quality Evaluation for go/no-go test evidence.
+description: "Use when managing end-to-end release coordination and governance: release calendars, production readiness reviews, CAB/hotfix governance, versioning, coordinated rollbacks, and DORA metrics."
 ---
 
 # Release Engineering Operations

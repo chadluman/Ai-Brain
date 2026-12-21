@@ -1,6 +1,6 @@
 ---
 name: frontend-observability-rum
-description: Design or review browser observability and real-user monitoring (RUM) covering Core Web Vitals field telemetry, JS error capture and error boundaries, secure source-map upload, client-to-server trace propagation, PII scrubbing, and release health. Use when instrumenting production web apps; do not collect user telemetry or expose source maps without privacy and access review.
+description: "Use when instrumenting production web apps with browser observability and RUM: Core Web Vitals field telemetry, JS error capture/boundaries, private source-map upload, trace propagation, and PII scrubbing."
 ---
 
 # Frontend Observability and RUM

@@ -1,6 +1,6 @@
 ---
 name: evidence-led-software-study-design
-description: Study a target with real inspection tools first, and record every answer as evidence with confidence, coverage, and limits — before any building starts. Use when planning a rebuild, a teardown, or an investigation of existing software, and when deciding what is known, what is guessed, and what is still open.
+description: Use when planning a rebuild, teardown, or investigation of existing software—inspecting with real tools first and recording verified evidence, confidence, coverage, and open questions.
 ---
 
 # Evidence-Led Software Study Design

@@ -1,6 +1,6 @@
 ---
 name: component-library-storybook-design
-description: Design, build, document, test, and govern a shared UI component library with Storybook, including composable component APIs, design tokens and theming, living documentation, per-component accessibility and visual regression testing, semantic versioning and package publishing, deprecation migrations, and cross-team adoption. Use after design-system-selection when implementing or maintaining a shared component library.
+description: "Use when building or governing a shared UI component library with Storybook: composable APIs, design tokens, theming, living docs, a11y/visual regression tests, SemVer publishing, and deprecations."
 ---
 
 # Component Library and Storybook Design

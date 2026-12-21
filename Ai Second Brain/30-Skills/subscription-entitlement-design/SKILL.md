@@ -1,6 +1,6 @@
 ---
 name: subscription-entitlement-design
-description: Turn a paid subscription into feature access that is granted, changed, and revoked reliably, with your own entitlement record as the source of truth, so a payment event never silently leaves a user with the wrong access. Use when a product sells tiers or features by subscription; do not use for payment processing alone, which is covered by Payments and Ledger Design.
+description: Use when a product sells subscription tiers or features, keeping an internal entitlement record as source of truth so billing events reliably grant, change, and revoke feature access.
 ---
 
 # Subscription Entitlement Design

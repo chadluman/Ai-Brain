@@ -1,6 +1,6 @@
 ---
 name: gitops-delivery-design
-description: Design or review pull-based GitOps continuous delivery with Argo CD or Flux, reconciliation loops, drift handling, environment promotion, sync ordering, secret injection, and rollback. Use when adopting or operating declarative cluster delivery; do not modify live clusters or credentials without explicit authorization.
+description: "Use when adopting or operating pull-based GitOps CD with Argo CD or Flux: reconciliation loops, drift handling, overlay promotion, sync ordering, external secret injection, and Git revert rollbacks."
 ---
 
 # GitOps Delivery Design

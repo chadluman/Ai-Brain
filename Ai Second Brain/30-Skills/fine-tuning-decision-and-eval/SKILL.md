@@ -1,6 +1,6 @@
 ---
 name: fine-tuning-decision-and-eval
-description: Decide prompt vs RAG vs LoRA or full fine-tuning, build the dataset, and prove the tuned model is better on a held-out set — with safety re-checked after every run. Use when a narrow, repeated behaviour needs to be reliable without a long prompt on every call, and when the decision to train weights at all still needs justifying.
+description: Use when deciding prompt vs RAG vs LoRA/full fine-tuning for a narrow repeated behavior, building datasets, evaluating on held-out sets, and re-checking safety after every training run.
 ---
 
 # Fine-Tuning Decision and Eval

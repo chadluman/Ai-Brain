@@ -1,6 +1,6 @@
 ---
 name: multimodal-input-verification
-description: Use vision, audio, and video model output safely: know what the model can and cannot do, use dedicated OCR for exact text, validate structured output in code, and cross-check counts and transcribed values before acting on them. Use when a feature reads images, video, or audio as input and a wrong reading would cause a wrong action.
+description: "Use when an AI feature reads images, audio, or video as input and errors would cause wrong actions: dedicated OCR for exact text, code-validated structured output, and cross-checking counts/transcripts."
 ---
 
 # Multimodal Input Verification

@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
+last_verified: 2026-12-21
 review_by: 2027-02-02
 risk: R0
 tags: [archive, map]
@@ -29,7 +29,9 @@ This folder holds superseded material retained for history. It is not a place to
 
 ## Archived material
 
-No archived notes exist yet in this snapshot. That is expected: this folder starts with this map only, and gains notes only when active material is superseded.
+| Archived note | Archived on | Replaced by / active home | Reason |
+|---|---|---|---|
+| [Maintenance Log Archive 2026](Maintenance%20Log%20Archive%202026.md) | 2026-12-21 | [Maintenance Log](../00-System/Maintenance%20Log.md) | Historical entries (2026-10-21 to 2026-10-25) archived to reduce active context size |
 
 ## Navigation
 

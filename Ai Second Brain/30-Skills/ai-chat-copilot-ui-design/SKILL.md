@@ -1,6 +1,6 @@
 ---
 name: ai-chat-copilot-ui-design
-description: Design AI chat, copilot, and agentic UI workflows extending AI Streaming Web Design, covering thread state, tool-call progress, human-in-the-loop approvals, structured/generative UI, citations, and safe rendering of untrusted model output. Use when building conversational or copilot product UIs; use AI Streaming Web Design for low-level stream lifecycle alone.
+description: Use when building conversational AI chat, copilot, or agentic product UIs covering thread state, tool-call progress, human-in-the-loop approvals, generative UI, citations, and safe output rendering.
 ---
 
 # AI Chat and Copilot UI Design

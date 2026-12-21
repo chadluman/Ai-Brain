@@ -1,6 +1,6 @@
 ---
 name: mobile-in-app-purchase-design
-description: Design digital-goods and subscription billing for iOS and Android apps with Apple In-App Purchase (StoreKit 2, App Store Server API and Notifications V2) and Google Play Billing, including server-side verification, entitlement sync, restore, refunds, and the current external-purchase and billing-choice rules by storefront. Use when a mobile app sells digital content, features, or subscriptions; for web-only billing use Payments and Ledger Design.
+description: "Use when a mobile app sells digital goods or subscriptions: Apple StoreKit 2, App Store Server API/Notifications V2, Google Play Billing, server verification, entitlements, refunds, and external-purchase rules."
 ---
 
 # Mobile In-App Purchase Design

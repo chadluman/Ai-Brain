@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-gpt-professional
-description: Prepare learners for the COITB Certified GPT Professional certification through weighted diagnostics, prompt and code labs, original exam-style questions, and safe current-practice comparisons. Use for this COITB GPT exam or its published objectives; do not use to reproduce live exam items or as a generic production AI architecture skill.
+description: Use when preparing learners for the COITB Certified GPT Professional exam via weighted diagnostics, prompt/code labs, original practice questions, and safe current-practice comparisons.
 ---
 
 # Teach COITB Certified GPT Professional

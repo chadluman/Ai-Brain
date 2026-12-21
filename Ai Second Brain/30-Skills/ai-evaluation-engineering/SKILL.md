@@ -1,6 +1,6 @@
 ---
 name: ai-evaluation-engineering
-description: Design and operate task-specific evaluations for generative-AI, retrieval, classification, or tool-using systems across datasets, metrics, graders, human review, adversarial cases, regression gates, and production feedback. Use after an AI task contract exists; do not use a public leaderboard as proof that a product is safe or fit.
+description: "Use when designing task-specific evaluations for generative AI, retrieval, classification, or tool-using systems: datasets, metrics, graders, human review, adversarial tests, and regression gates."
 ---
 
 # AI Evaluation Engineering

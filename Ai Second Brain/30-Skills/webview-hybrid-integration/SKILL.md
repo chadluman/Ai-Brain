@@ -1,6 +1,6 @@
 ---
 name: webview-hybrid-integration
-description: Wrap a web application as an iOS or Android app using a WebView or hybrid framework, with a safe native bridge, plugins, and store-ready lifecycle. Use when an existing web app must ship in app stores without a full native rewrite; do not use to choose native versus cross-platform versus web, which is covered by Mobile Stack Selection.
+description: Use when wrapping an existing web app as an iOS or Android app via WebView or a hybrid framework with a safe native bridge, plugins, and app-store lifecycle.
 ---
 
 # WebView Hybrid Integration

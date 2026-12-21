@@ -1,6 +1,6 @@
 ---
 name: ai-streaming-web-design
-description: Design streaming AI responses in a web UI, from token delivery to partial rendering, cancellation, and error recovery. Use when an AI feature streams text, tool progress, or partial results to the browser; do not use for transport selection alone, which is covered by Realtime Transport Selection, or for AI architecture, which is covered by AI Feature Architecture.
+description: Use when an AI feature streams tokens, tool progress, or partial results to a browser UI, covering delivery, partial rendering, cancellation, and error recovery.
 ---
 
 # AI Streaming Web Design

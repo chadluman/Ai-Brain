@@ -1,6 +1,6 @@
 ---
 name: mobile-offline-sync
-description: Design or review durable offline reads, offline writes, synchronization, conflict handling, local persistence, and background retry behavior for iOS, Android, or cross-platform mobile apps. Use when a mobile journey must survive intermittent connectivity, process death, duplicate delivery, or multi-device edits.
+description: "Use when an iOS, Android, or cross-platform mobile journey must survive intermittent connectivity, process death, duplicate delivery, or multi-device edits: local persistence, sync, conflicts, and retries."
 ---
 
 # Mobile Offline Sync

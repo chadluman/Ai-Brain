@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-javascript
-description: Prepare learners for the COITB JavaScript Professional Developer certification while teaching practical, standards-based JavaScript through projects, diagnostics, original practice questions, and evidence-based readiness reviews. Use for COITB JavaScript exam preparation; do not reproduce protected exam items or present curriculum topics as official COITB domain weights.
+description: Use when preparing learners for the COITB JavaScript Professional Developer certification with standards-based JS projects, diagnostics, original practice questions, and readiness reviews.
 ---
 
 # Teach COITB JavaScript

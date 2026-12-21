@@ -1,6 +1,6 @@
 ---
 name: frontend-runtime-resilience
-description: Design or review browser runtime failure handling, cancellation, retries, stale responses, recoverable UI states, error isolation, and accessible feedback. Use when a web interface depends on asynchronous data, dynamic code, browser APIs, or long-running user input; do not hide failures behind generic toasts or automatic reloads.
+description: "Use when a web UI depends on async data, dynamic code, browser APIs, or long user input: failure handling, cancellation, retries, stale-response guards, error isolation, and accessible recovery."
 ---
 
 # Frontend Runtime Resilience

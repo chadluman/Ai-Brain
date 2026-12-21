@@ -1,6 +1,6 @@
 ---
 name: user-data-export-design
-description: Let a user obtain their own data in a structured, commonly used, machine-readable form, without leaking other people's data, so portability and exit are real and not a support ticket. Use when a product stores user-provided personal data; do not use for deletion, which is covered by Data Retention and Deletion Operations, or for a general backup, which is covered by Backup and Disaster Recovery.
+description: "Use when a product stores personal data and must let users export their own data in a structured, machine-readable format for portability without leaking other users' records."
 ---
 
 # User Data Export Design

@@ -1,6 +1,6 @@
 ---
 name: full-stack-server-data-design
-description: Design server-side data loading, mutations, and revalidation for a full-stack web framework, using loaders and server actions rather than ad-hoc client fetches. Use when a framework offers server loaders, server actions, or route actions; do not use for a public API, which is covered by API Contract Design, or for client-only state, which is covered by Frontend State Design.
+description: Use when a full-stack web framework provides server loaders, server actions, or route actions—designing server-side data loading, mutations, and revalidation instead of ad-hoc client fetches.
 ---
 
 # Full Stack Server Data Design

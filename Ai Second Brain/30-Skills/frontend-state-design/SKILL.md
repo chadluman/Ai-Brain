@@ -1,6 +1,6 @@
 ---
 name: frontend-state-design
-description: Define ownership, lifetime, persistence, synchronization, and failure behavior for frontend application state. Use when state is duplicated, stale, difficult to test, shared across routes, persisted locally, or synchronized optimistically; do not add a state library before identifying the state categories and owners.
+description: Use when frontend state is duplicated, stale, hard to test, shared across routes, persisted locally, or synced optimistically—defining state categories, ownership, lifetime, and failure behavior.
 ---
 
 # Frontend State Design

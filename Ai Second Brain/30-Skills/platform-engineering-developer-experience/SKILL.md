@@ -1,6 +1,6 @@
 ---
 name: platform-engineering-developer-experience
-description: Design internal developer platforms, golden paths, self-service environments, shared package governance, and web platform boundaries (including microfrontend trade-offs). Use when building or scaling internal engineering platforms or DX; use CI/CD Release Design or IaC Design for single-pipeline or raw infrastructure setup.
+description: Use when building or scaling internal developer platforms, golden paths, self-service environments, shared package governance, DX metrics, or web platform/microfrontend boundaries.
 ---
 
 # Platform Engineering and Developer Experience

@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-python
-description: Prepare learners for the COITB Professional Python Developer certification while teaching practical Python through projects, diagnostics, original practice questions, and evidence-based readiness reviews. Use for COITB Python exam preparation; do not reproduce protected exam items or present curriculum topics as official COITB domain weights.
+description: Use when preparing learners for the COITB Professional Python Developer certification with practical Python projects, diagnostics, original practice questions, and readiness reviews.
 ---
 
 # Teach COITB Python

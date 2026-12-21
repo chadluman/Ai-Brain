@@ -1,6 +1,6 @@
 ---
 name: agent-tool-safety
-description: Design or review the authority and security of AI agents and tool-using workflows, including MCP integrations, identities, scopes, schemas, memory, prompt injection, confirmations, budgets, isolation, auditing, and recovery. Use when a model can read private resources or cause external effects; do not grant consequential authority based on model output alone.
+description: Use when AI agents or MCP tool workflows read private data or act externally, covering identities, scopes, schemas, memory, prompt injection, confirmations, budgets, isolation, and auditing.
 ---
 
 # Agent and Tool Safety

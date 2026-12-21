@@ -1,6 +1,6 @@
 ---
 name: desktop-app-distribution-design
-description: Ship a signed, auto-updating desktop app that users and operating systems can trust, with a rollback path when an update fails. Use when distributing a desktop app outside a store or through one; do not use for mobile store release, which is covered by Mobile Release Operations, or for the in-app shell, which is covered by Desktop Web Shell Design.
+description: Use when shipping a signed, auto-updating desktop app (direct or store-distributed) with OS trust, notarization/signing, staged rollouts, and update rollback paths.
 ---
 
 # Desktop App Distribution Design

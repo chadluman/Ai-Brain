@@ -1,6 +1,6 @@
 ---
 name: livestream-overlay-transport-design
-description: Deliver live state to a browser source in OBS or a similar broadcaster, with a token-scoped overlay URL, fast reconnect, and no secrets in the page, so an overlay stays live through network drops and never leaks another streamer's data. Use when a web app renders alerts, goals, chat, or counters into a broadcast; do not use for controlling OBS itself, which is a separate local integration.
+description: Use when a web app renders live alerts, goals, chat, or counters into an OBS browser source using token-scoped overlay URLs, fast reconnect, and zero client-side secrets.
 ---
 
 # Livestream Overlay Transport Design

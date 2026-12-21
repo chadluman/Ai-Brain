@@ -1,6 +1,6 @@
 ---
 name: data-retention-deletion-operations
-description: Design or review data retention schedules, legal or preservation holds, logical deletion, derived-data cleanup, vendor deletion, backup expiry, media sanitization, restore safeguards, and evidence of disposal. Use when privacy or product policy must become reliable deletion behavior across all copies.
+description: "Use when turning privacy or product policy into reliable deletion across all copies: retention schedules, legal holds, logical deletion, derived-data/vendor cleanup, backup expiry, and disposal proof."
 ---
 
 # Data Retention and Deletion Operations

@@ -1,6 +1,6 @@
 ---
 name: developer-extension-evaluation
-description: Evaluate, install, configure, and remove IDE, editor, and browser developer extensions safely, including AI coding assistant extensions. Use when a developer tool, extension, or plugin will read code, run commands, or send data; do not use for hosted services, which are covered by Third-Party Service Evaluation, or for browser scripts on a production site, which are covered by Third-Party Script Governance.
+description: Use when evaluating, installing, configuring, or removing IDE, editor, browser dev, or AI coding extensions that read code, run commands, or send telemetry.
 ---
 
 # Developer Extension Evaluation

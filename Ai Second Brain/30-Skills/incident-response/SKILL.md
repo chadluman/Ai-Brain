@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Prepare for, coordinate, document, and learn from reliability or cybersecurity incidents affecting websites, applications, data, or delivery systems. Use for severity, roles, containment, service restoration, communications, evidence, handoffs, and postmortems; do not use as a substitute for legal, forensic, safety, or regulatory specialists.
+description: "Use when preparing for, coordinating, documenting, or learning from reliability or security incidents: severity, roles, containment, restoration, communications, evidence, handoffs, and postmortems."
 ---
 
 # Incident Response

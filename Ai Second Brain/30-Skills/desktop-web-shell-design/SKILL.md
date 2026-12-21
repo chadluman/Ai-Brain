@@ -1,6 +1,6 @@
 ---
 name: desktop-web-shell-design
-description: Wrap a web app in a desktop shell with a narrow native bridge, so desktop features such as tray, file access, and local services work without giving the web page unrestricted access to the machine. Use when a web product needs a desktop companion; do not use for mobile WebView work, which is covered by the separate WebView Hybrid Integration skill, or for distribution, which is covered by Desktop App Distribution Design.
+description: Use when wrapping a web product in a desktop companion shell (Electron/Tauri) with a narrow native bridge for tray, files, or local services without giving the page unrestricted host access.
 ---
 
 # Desktop Web Shell Design

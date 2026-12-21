@@ -1,6 +1,6 @@
 ---
 name: passkey-webauthn-implementation
-description: Implement or review passkey (WebAuthn) registration, sign-in, autofill, upgrade, management, and native-app support for a web or mobile product. Use after identity-auth-selection has chosen passkeys, when wiring relying-party IDs, ceremonies, server verification, Android Credential Manager, iOS AuthenticationServices, or the Signal API.
+description: "Use when implementing or reviewing passkeys (WebAuthn): relying-party IDs, registration/sign-in ceremonies, autofill, Signal API, server verification, Android Credential Manager, and iOS AuthenticationServices."
 ---
 
 # Passkey and WebAuthn Implementation

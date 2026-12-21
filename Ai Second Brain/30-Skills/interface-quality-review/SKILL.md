@@ -1,6 +1,6 @@
 ---
 name: interface-quality-review
-description: Review a website or application interface for design intent, functional completeness, coherence, responsive behavior, interaction craft, originality, and release readiness. Use when a UI feels generic, inconsistent, unfinished, or “vibe coded,” or before shipping a material interface change; route deep accessibility, performance, or security findings to their specialist reviews.
+description: "Use when a UI feels generic, inconsistent, or unfinished, or before shipping a material interface change: reviewing design intent, completeness, coherence, responsiveness, craft, and release readiness."
 ---
 
 # Interface Quality Review

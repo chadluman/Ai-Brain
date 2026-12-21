@@ -1,6 +1,6 @@
 ---
 name: soc2-control-matrix-and-system-description-design
-description: Build the two artefacts a SOC 2 audit starts from: a criterion-by-criterion control matrix (Trust Services Criteria → control → owner → evidence source) and a truthful system description covering services, boundaries, components, commitments, subservice organisations and their method, complementary controls, and non-applicable criteria. Use when starting any SOC 2 effort or preparing for an auditor; do not use to write a marketing description of the system, and do not start an observation period before the matrix and description are stable.
+description: "Use when starting a SOC 2 effort or preparing for an auditor: building the criterion-by-criterion Trust Services Criteria control matrix and truthful system description (boundaries, subservice orgs, CUECs)."
 ---
 
 # SOC 2 Control Matrix and System Description Design

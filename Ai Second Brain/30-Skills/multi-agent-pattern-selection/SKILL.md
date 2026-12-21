@@ -1,6 +1,6 @@
 ---
 name: multi-agent-pattern-selection
-description: Choose between a single call, a fixed workflow, a single agent, and a multi-agent pattern — supervisor, swarm, planner/orchestrator-workers, debate/critic, or sequential crew — and know when multi-agent is not justified. Use when a task has several parts and the question is how many agents it needs, not just which framework to use.
+description: Use when a multi-part AI task must choose between a single call, fixed workflow, single agent, or multi-agent pattern (supervisor, swarm, orchestrator-workers, debate/critic, sequential crew).
 ---
 
 # Multi-Agent Pattern Selection

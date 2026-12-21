@@ -1,6 +1,6 @@
 ---
 name: age-assurance-minor-protection
-description: Design or review how a web or mobile product learns a user's age band, applies minor protections, and handles parental consent, using app-store age signals (Apple Declared Age Range, Google Play Age Signals), web age assurance, and children's-privacy rules. Use when a product may have users under 18, is distributed in a region with app-store age laws, offers age-restricted content or features, or must ship a significant change to minors; do not treat it as legal advice.
+description: "Use when a web or mobile product may have users under 18 or age-restricted features: Apple Declared Age Range, Google Play Age Signals, web age assurance, minor defaults, and parental consent. Not legal advice."
 ---
 
 # Age Assurance and Minor Protection

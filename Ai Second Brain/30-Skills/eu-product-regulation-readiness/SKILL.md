@@ -1,6 +1,6 @@
 ---
 name: eu-product-regulation-readiness
-description: Triage whether a web, mobile, or AI product made available in the EU falls under the Cyber Resilience Act or the AI Act, map the dated obligations that apply (CRA vulnerability and incident reporting since 2026-09-11, AI Act transparency and prohibitions, delayed high-risk dates), and route to the skills that produce the evidence. Use before an EU launch, when adding AI features, or when an EU customer asks about CE marking, SBOMs, or AI compliance; not legal advice.
+description: "Use before an EU launch or adding AI features to triage Cyber Resilience Act and EU AI Act obligations, dated deadlines, CE/SBOM readiness, and routing to evidence skills. Not legal advice."
 ---
 
 # EU Product Regulation Readiness

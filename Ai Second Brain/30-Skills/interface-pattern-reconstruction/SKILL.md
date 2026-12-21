@@ -1,6 +1,6 @@
 ---
 name: interface-pattern-reconstruction
-description: Analyze an authorized website, application, or service and turn its observable interaction patterns into an original behavior specification and clean implementation plan. Use for competitive teardowns, migration parity, or learning from working flows; do not use to clone branding, protected assets or source, bypass access controls, or imitate a product so closely that users could confuse the source.
+description: Use when analyzing an authorized site or app for teardowns or migration parity—turning observable interaction patterns into an original behavior spec and clean plan without cloning branding or assets.
 ---
 
 # Interface Pattern Reconstruction

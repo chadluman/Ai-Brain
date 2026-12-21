@@ -1,6 +1,6 @@
 ---
 name: marketplace-platform-design
-description: Design or review a multi-party marketplace's commercial roles, seller onboarding, listings, payments, payouts, disputes, trust, compliance boundaries, and exit path. Use when a platform connects third-party buyers and sellers or allocates transaction value; do not use it for a single-merchant store or as legal approval to hold or transmit funds.
+description: "Use when a platform connects third-party buyers and sellers or splits transaction value: commercial roles, seller onboarding, listings, payments, payouts, disputes, trust, compliance, and exit paths."
 ---
 
 # Marketplace Platform Design

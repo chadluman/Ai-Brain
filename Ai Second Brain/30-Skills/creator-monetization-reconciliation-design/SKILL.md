@@ -1,6 +1,6 @@
 ---
 name: creator-monetization-reconciliation-design
-description: Design how a creator-facing product reconciles money and engagement across Twitch native monetization and external creator platforms (tips, memberships, merch) into one dashboard without double-counting, without promising a single payout feed the platforms do not provide, and without building billing on top of platform revenue it does not control. Use when a product surfaces creator earnings, tips, memberships, or merch alongside platform events; do not use for the product's own subscription billing, which belongs to payments and entitlement design.
+description: Use when a creator product reconciles Twitch native monetization and external tips, memberships, or merch into one dashboard without double-counting or conflating platform payouts with app billing.
 ---
 
 # Creator Monetization Reconciliation Design

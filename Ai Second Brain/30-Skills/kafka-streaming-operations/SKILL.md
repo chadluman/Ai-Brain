@@ -1,6 +1,6 @@
 ---
 name: kafka-streaming-operations
-description: Design or operate Apache Kafka-style event streaming topologies, partitioning, consumer groups, offset semantics, log retention and compaction, dead-letter handling, schema compatibility, and lag monitoring. Use when building or operating Kafka or Kafka-compatible streams; do not mutate production topics, ACLs, or offsets without explicit authorization.
+description: "Use when building or operating Kafka or Kafka-compatible streams: topic/partitioning topologies, consumer groups, offset semantics, retention/compaction, dead letters, schema compatibility, and lag monitoring."
 ---
 
 # Kafka Streaming Operations

@@ -1,6 +1,6 @@
 ---
 name: discord-app-integration
-description: Choose and implement the right Discord transport — a Gateway bot, an HTTP interactions app, or an incoming webhook — with correct auth, scopes, and intents. Use when building or integrating a Discord app, bot, or webhook, or when deciding how a web app connects to a Discord server. Do not use for server layout or moderation policy (discord-server-design) or for running a bot safely at scale (discord-bot-operations).
+description: "Use when building or integrating a Discord app, bot, or webhook: choosing Gateway bot vs HTTP interactions vs incoming webhook with least-privilege auth, scopes, and intents."
 ---
 
 # Discord App Integration

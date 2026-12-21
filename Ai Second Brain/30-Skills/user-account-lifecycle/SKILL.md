@@ -1,6 +1,6 @@
 ---
 name: user-account-lifecycle
-description: Design or review individual user-account creation, identity binding, identifier changes, restriction, suspension, reactivation, closure, and re-registration. Use when account state or sign-in identities can change; use tenant-lifecycle-operations for organization lifecycles and account-recovery-security for lost-authenticator recovery.
+description: "Use when designing individual user-account state transitions: creation, identity binding, identifier changes, restriction, suspension, reactivation, closure, and re-registration."
 ---
 
 # User Account Lifecycle

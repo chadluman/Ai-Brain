@@ -1,6 +1,6 @@
 ---
 name: discord-server-design
-description: Design a Discord server's channels, roles, permissions, and native moderation so a bot is only added where Discord itself cannot do the job. Use when setting up or restructuring a Discord server, a community, or a support space, or when deciding what a bot should not need to do. Do not use for bot code, API transport, OAuth2, or bot operations — those belong to discord-app-integration and discord-bot-operations.
+description: "Use when setting up or restructuring a Discord server, community, or support space: channels, roles, permissions, and native moderation before adding custom bots."
 ---
 
 # Discord Server Design
