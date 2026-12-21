@@ -221,3 +221,14 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Reconciled [Skills Map](../30-Skills/Skills%20Map.md) to all 216 skills with a grouped Quick Routing Index (direct `SKILL.md` links) at the top, and updated skill and playbook counts in `README.md` and [Vault Map](Vault%20Map.md).
 - Tightened all non-Bootstrap `SKILL.md` `description` fields over 300 characters to ~150–212 characters (including the four Batch 1–3 skills and `browser-security-policy` with Local Network Access) while keeping all 11 checksummed Bootstrap 6 prerelease skills untouched.
 - Archived 23 historical maintenance entries (2026-10-21 through 2026-10-25) to [Maintenance Log Archive 2026](../90-Archive/Maintenance%20Log%20Archive%202026.md).
+
+## 2026-12-21 - Job-Market Skills Batch E (Python Backend, AWS/Terraform, Docker Hardening)
+
+### Outcome
+
+- Added 3 high-demand job-market draft skills with Title Case Obsidian wrappers and primary-source evidence notes:
+  - [Python Backend Service Design](../30-Skills/python-backend-service-design/Python%20Backend%20Service%20Design.md) (`python-backend-service-design`)
+  - [AWS Terraform Cloud Operations](../30-Skills/aws-terraform-cloud-operations/AWS%20Terraform%20Cloud%20Operations.md) (`aws-terraform-cloud-operations`)
+  - [Docker Container Hardening](../30-Skills/docker-container-hardening/Docker%20Container%20Hardening.md) (`docker-container-hardening`)
+- Indexed all 3 skills in [Skills Map](../30-Skills/Skills%20Map.md) (Quick Routing Index and Full Status Table) and updated total skill counts from 216 to **219** in `README.md` and [Vault Map](Vault%20Map.md).
+- Kept all 11 checksummed Bootstrap 6 prerelease skill files untouched and marked all new artifacts `status: draft`, `risk: R0` (with `R2`/`R3` operational boundaries noted inside each skill).
