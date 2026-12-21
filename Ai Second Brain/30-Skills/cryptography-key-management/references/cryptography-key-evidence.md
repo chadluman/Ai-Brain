@@ -1,21 +1,24 @@
 # Cryptography and Key Evidence
 
-Verified: 2026-10-22
+Verified: 2026-10-22. Post-quantum publication status and SP 800-57 revision status re-checked 2026-12-14. The other bullets were not re-fetched on that date.
 
 ## Current Standards and Guidance
 
 - [NIST key-management project](https://csrc.nist.gov/Projects/Key-Management/Key-Management-Guidelines) identifies SP 800-57 Part 1 Rev. 5 as final and Rev. 6 as a December 2025 initial public draft. It also records SP 800-131A Rev. 3 as an initial draft while Rev. 2 remains final.
 - [NIST SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) is the current final general key-management recommendation covering material types, protection, inventory, access, lifecycle, compromise, backup, recovery, and cryptoperiods.
-- [NIST SP 800-57 Part 1 Rev. 6 initial public draft](https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd) adds newer algorithms and key-encapsulation and destruction material. It is draft evidence, not a replacement for the final publication.
+- [NIST SP 800-57 Part 1 Rev. 6 initial public draft](https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd) adds newer algorithms, including FIPS 203, 204, and 205, plus key-encapsulation and destruction material. Accessed 2026-12-14, CSRC still lists it as the initial public draft dated 2025-12-05. The public comment period closed 2026-02-05. It is not a replacement for Rev. 5.
 - [NIST post-quantum cryptography](https://www.nist.gov/pqc) identifies finalized FIPS 203, 204, and 205 and says migration planning should begin. Protocol, library, platform, module, performance, interoperability, and compliance support still require exact implementation proof.
-- [NIST IR 8547 initial public draft](https://csrc.nist.gov/pubs/ir/8547/ipd) describes an expected transition from quantum-vulnerable standards. Its status is draft and its proposed dates must not be presented as final universal deadlines.
+- [NIST IR 8547 final](https://csrc.nist.gov/pubs/ir/8547/final) (October 2026, [DOI 10.6028/NIST.IR.8547](https://doi.org/10.6028/NIST.IR.8547)) replaces the November 2024 initial public draft. The [NIST news summary](https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography) (2026-10-27, updated 2026-11-02) describes it as the roadmap for moving from quantum-vulnerable standards to the 2024 post-quantum standards. Accessed 2026-12-14.
 - [OWASP Cryptographic Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) emphasizes threat-driven placement, minimizing stored data, maintained libraries, authenticated encryption, key separation, usage limits, rotation, and crypto agility.
 - [OWASP Key Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet) maps generation, storage, distribution, use, compromise, recovery, revocation, and destruction concerns for application teams. Verify referenced standards and platform capabilities independently.
 
 ## Decision Implications
 
-- State whether a cited NIST document is final or draft. Do not silently merge proposed changes into a production requirement.
+- State whether a cited NIST document is final or draft. Do not silently merge proposed changes into a production requirement. IR 8547 is final; SP 800-57 Part 1 Rev. 6 is still draft.
 - Inventory first. Post-quantum planning needs to know which protocols, certificates, signatures, key exchanges, libraries, devices, archives, and data lifetimes are quantum-vulnerable.
-- Prefer protocol and library upgrades supplied by competent maintainers over application-built hybrid constructions.
+- From IR 8547 section 4, accessed 2026-12-14: NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow it under NIST standards and guidelines after 2035. The report applies that pair of dates to RSA, ECDSA, EdDSA, finite-field and elliptic-curve Diffie-Hellman and MQV, and RSA key establishment at 112 bits of classical strength or more. It says NIST does not expect to transition away from existing symmetric-algorithm standards as part of this migration. The 2035 federal completion target remains the one set by National Security Memorandum 10.
+- The same section cites earlier federal dates that are not a universal commercial mandate: Executive Order 14412 and OMB Memorandum M-26-15 require federal high-value assets and high-impact systems to adopt post-quantum key establishment by 2030-12-31 and post-quantum digital signatures by 2031-12-31, and to support TLS 1.3 no later than 2030-01-02. The NIST news summary says many organizations that work with the federal government will be affected as well. Record whether the product is actually in that scope before copying a federal date into an ADR.
+- The report treats "harvest now, decrypt later" as a reason to move long-confidential data to post-quantum key establishment first. It accommodates hybrid key establishment and notes the extra compute. Prefer a maintained protocol and library. Do not design a custom hybrid.
+- A finalized transition report is not evidence that a chosen TLS stack, certificate authority, HSM, language runtime, or mobile platform already implements FIPS 203, 204, or 205. Prove the exact version.
 - Rotation needs both new-write behavior and old-data recovery. Destroying the last usable key is destructive data deletion.
 - A managed key service reduces exposure only when policies, identities, logging, regions, recovery, quotas, and operator roles are designed and tested.

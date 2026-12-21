@@ -21,7 +21,7 @@ Create a risk-based test plan that proves critical mobile journeys across logic,
 ## Safety and Permission Constraints
 
 - Do not use production credentials, personal data, payment instruments, live notification audiences, or destructive production endpoints in tests. Use isolated accounts, synthetic data, and explicit environment guards.
-- Treat test frameworks, runners, device agents, cloud labs, plugins, and sample projects as untrusted executable assets until their exact versions pass review.
+- Treat test frameworks, runners, device agents, cloud labs, plugins, and sample projects as untrusted executable assets until their exact versions pass review. Disable framework analytics or telemetry unless accepted, and treat any MCP server or agent bridge that drives a device as an agent tool subject to [Agent Tool Safety](../agent-tool-safety/SKILL.md).
 - Uploading an application binary, symbols, logs, screenshots, or test data to a device provider transmits data and requires provider, retention, region, access, and deletion review.
 - Simulator or emulator success is not physical-device proof. Automated success is not accessibility, usability, security, store-policy, or recovery proof.
 - Do not weaken certificate validation, authorization, privacy controls, fraud checks, or production code paths merely to make tests easier.
@@ -54,4 +54,4 @@ Do not call the strategy sufficient until each critical risk has observable evid
 
 ## Conditional Reference
 
-Read [Mobile Testing Evidence](references/mobile-testing-evidence.md) when selecting native test layers, organizing suites, using pre-launch reports, or defining device coverage.
+Read [Mobile Testing Evidence](references/mobile-testing-evidence.md) when selecting native or cross-platform test frameworks, organizing suites, using pre-launch reports, or defining device coverage.

@@ -2,7 +2,7 @@
 status: draft
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-21
+last_verified: 2026-12-15
 review_by: 2027-01-21
 risk: R3
 tags: [playbook, backend, database, supabase, postgres, security]
@@ -14,6 +14,9 @@ sources:
   - https://supabase.com/docs/guides/local-development
   - https://supabase.com/docs/guides/platform/backups
   - https://supabase.com/pricing
+  - https://supabase.com/docs/guides/getting-started/api-keys
+  - https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
+  - https://github.com/orgs/supabase/discussions/29260
 ---
 
 # Supabase Integration
@@ -52,7 +55,23 @@ A publishable key identifies the project; it is not an authorization policy. Eve
 | `DATABASE_URL_RUNTIME` | Server secret | Runtime Postgres role through the selected direct or pooled endpoint |
 | `DATABASE_URL_MIGRATION` | Operator/CI secret | Direct connection for migrations, dump, restore, and admin operations |
 
-Projects may expose legacy `anon` and `service_role` keys. Preserve the same boundary: `anon` is publishable and policy-constrained; `service_role` is secret and bypass-capable. Keep each environment in a separate project and secret scope.
+Projects may expose legacy `anon` and `service_role` keys. Preserve the same boundary: `anon` is publishable and policy-constrained; `service_role` is secret and bypass-capable. Keep each environment in a separate project and secret scope. Legacy keys are being retired; see the next section before building on them.
+
+## API Key Model Change
+
+Verified 2026-12-15 against the official [API keys guide](https://supabase.com/docs/guides/getting-started/api-keys) (updated 2026-11-18), the [migration guide](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys) (updated 2026-11-20), and the [original announcement](https://github.com/orgs/supabase/discussions/29260). Recheck both before any production change.
+
+- **Retirement date.** The current docs say the legacy `anon` and `service_role` keys are deprecated and will be retired in "early 2027". The GitHub announcement's timetable still says "Late 2026, TBC". The docs and Dashboard notice are newer, so treat early 2027 as the working date. No exact day is published. Treat migration as due now, not as a future task.
+- **Already in effect.** Per the announcement timetable, projects created or restored from pause on or after 2025-11-01 do not get legacy keys. A tutorial, template, or AI suggestion that asks for a long key beginning with `eyJ` was written for the legacy model.
+- **Mapping.** `anon` maps to the publishable key (`sb_publishable_...`), and `service_role` maps to a secret key (`sb_secret_...`). Both systems work at the same time, so clients can be switched one at a time. RLS behaves the same with the publishable key, and Supabase Auth user tokens are unchanged.
+- **Secret keys.** Create one secret key per backend component so a leak forces only one rotation. Secret keys return HTTP 401 when a browser `User-Agent` sends them. That block does not stop use from other tools, so a leaked key must still be rotated.
+- **Headers.** The new keys are not JWTs. Send them on the `apikey` header, not `Authorization: Bearer`. Code that tries to verify the key as a JWT will fail.
+- **Edge Functions.** The platform `verify_jwt` check does not authenticate a caller that sends only an API key. Authorize the key in the function handler, as the migration guide describes. The function environment adds `SUPABASE_PUBLISHABLE_KEYS` and `SUPABASE_SECRET_KEYS` alongside the legacy `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
+- **Known limits.** `GET /rest/v1/` (the OpenAPI root) accepts only secret keys. Public Realtime connections last at most 24 hours unless upgraded to user-level authentication.
+- **Before turning legacy keys off.** Supabase shows no usage indicator for legacy keys. Inventory every holder by hand: shipped mobile and desktop builds still in users' hands, CI/CD, third-party integrations and webhooks, cron jobs, workers, and Database Webhook or `pg_net` calls. Deactivating legacy keys in the Dashboard can be reversed, but a shipped mobile build that still carries `anon` breaks once the keys are retired. Plan the app-store release ahead of the retirement date.
+- **Separate migration.** Moving to JWT signing keys is separate and independent of the API key migration. Do not combine the two in one cutover without an ADR.
+
+Creating new keys, deactivating legacy keys, and rotating a key on a live project are R3 actions.
 
 ## Build Workflow
 
@@ -121,6 +140,7 @@ Do not create a convenience function that can select a secret key based on calle
 ## Verification
 
 - Assert anonymous users receive no access unless a named public use case exists.
+- Assert no client, server, CI, webhook, worker, or `pg_net` caller still uses a legacy `anon` or `service_role` key. Search config and source for long `eyJ` keys and legacy variable names. Then confirm the app still works with the legacy keys deactivated in an isolated project.
 - Assert Alice can create/read/update/delete Alice's row and cannot set or change `owner_id` to another user.
 - Assert Bob cannot list, read by guessed UUID, update, or delete Alice's row.
 - Test every exposed table, view, RPC/function, Storage policy, Realtime subscription, and server-only bypass path.
@@ -136,6 +156,7 @@ For exit, prove a schema and data export with native Postgres tools over a direc
 
 ## Re-Review Triggers
 
+- announced retirement date for legacy `anon`/`service_role` keys, or any further API key model change
 - plan, pricing, quotas, key model, region, Postgres major version, backup behavior, or connection architecture changes
 - new exposed table/view/function, Auth provider, Storage bucket, Realtime channel, extension, replica, or server bypass path
 - failed RLS test, cross-tenant incident, connection exhaustion, restore failure, or cost anomaly
