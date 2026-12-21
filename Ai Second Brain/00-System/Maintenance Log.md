@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-12-12
+last_verified: 2026-12-13
 review_by: 2027-01-21
 risk: R0
 tags: [system, maintenance, research]
@@ -1013,3 +1013,30 @@ Record material vault changes, the evidence actually checked, limitations, and t
 ### Re-Review Triggers
 
 - A CA/B Forum ballot changing validity or reuse periods; Let's Encrypt profile date changes; a Chrome change to third-party cookie defaults; RFC 10025 publication; Safari or Firefox partitioning changes; Google changes to Android developer verification scope, regions, or dates; any new Bootstrap release, advisory, or upstream `skills/` change; the 2027-01-12 Bootstrap review date.
+
+## 2026-12-13 - Brain Researcher Batch 5: OWASP Top 10:2025, Local Network Access, and Accessibility Dates and Evidence
+
+### Outcome
+
+- [Web Application Security Review](../30-Skills/web-app-security-review/SKILL.md) and its [security baselines](../30-Skills/web-app-security-review/references/security-baselines.md): replaced the note that said the OWASP Top 10:2025 order "was not checked against the primary source" with the full list verified from OWASP (A01 Broken Access Control through A10 Mishandling of Exceptional Conditions). Added the 2021-to-2025 mapping (SSRF folded into A01, A06:2021 widened into A03 Software Supply Chain Failures, new A10) and a rule to cite ASVS requirements and CWEs as the test basis, with the Top 10 edition recorded beside each category.
+- [Browser Security Policy](../30-Skills/browser-security-policy/SKILL.md) and its [evidence](../30-Skills/browser-security-policy/references/browser-security-policy-evidence.md): added Local Network Access. Chrome since 142 (2025-10-28) and Firefox Desktop since 153 ask the user before a public site reaches LAN or loopback addresses. Chrome split the permission into `local-network` and `loopback-network` (145) and gated WebSocket and WebTransport (147). The update covers HTTPS-only pages, user-gesture triggering, `targetAddressSpace`, WebSocket host rules, iframe delegation, the retirement of Private Network Access preflights, and the rule that the local service must still authenticate callers. Updated the skill description, a workflow step, the required outputs, re-review triggers, and the [Skills Map](../30-Skills/Skills%20Map.md) row. Added a pointer from [Desktop Web Shell Design](../30-Skills/desktop-web-shell-design/SKILL.md), whose local-service rule assumed a hosted page could reach localhost freely. The vault had no coverage of this.
+- [Web Accessibility Review](../30-Skills/web-accessibility-review/SKILL.md) and its [standards and evidence](../30-Skills/web-accessibility-review/references/standards-and-evidence.md): added the US ADA Title II web and mobile rule (WCAG 2.1 AA). The 2026 interim final rule (91 FR 20902) moved its dates to 2027-04-26 and 2028-04-26, and a reported lawsuit seeks to restore the original dates. Replaced two claims marked "[Unverified: secondary source]" with primary figures: GOV.UK's 2017 tool test, Deque's 57.38% coverage report (labeled vendor evidence), and the WebAIM Million 2026 (95.9% of home pages with detected WCAG 2 failures, 56.1 errors per page).
+- Added 13 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md) in a new section and updated the Accessibility, Application security, and Browser security policy rows in the [Research Queue](Research%20Queue.md). No skill was added or removed, so the skill count is unchanged (194 skill folders on `main`).
+
+### Safety and Review Boundary
+
+- All changes are R0 Markdown. Nothing was installed, executed, or approved, and no browser flag, enterprise policy, or local service was configured or tested.
+- No account, credential, private data, or external system was used or changed. The accessibility regulation material is a scoping input, not legal advice.
+
+### Verification
+
+- On 2026-12-13 read the OWASP Top 10:2025 index and introduction; the WICG Local Network Access draft; the Chrome LNA blog post and Modern Web Guidance page; the Chrome Platform Status records (LNA, split permissions, WebSockets, WebTransport, WebRTC, WebSocket `targetAddressSpace`, WebSocket options bag) and Chromium Dash stable dates for milestones 142, 145, 147, and 154; the MDN Local network access page; the Firefox Help article; the ADA.gov fact sheet; the Federal Register API record for document 2026-07663; the WebAIM Million 2026; Deque's coverage report page; and the GOV.UK accessibility blog post. The Chromium issue thread and the Title II litigation tracker were read only through secondary or search-index copies and are labeled that way.
+- Ran a scripted check on this branch for skill frontmatter (each skill has only `name` and `description`, the name matches the folder, and there is one embed note), broken relative Markdown links and wikilinks, and duplicate Source Registry URLs. Results are in the pull request.
+
+### Limitations
+
+- Safari or WebKit Local Network Access support was not confirmed. Chrome's WebSocket `targetAddressSpace` status conflicts between Platform Status and Chrome's guide. Browser behavior was checked from documentation only. The Title II lawsuit status and the HHS Section 504 dates come from a secondary tracker. EAA national transposition was not rechecked.
+
+### Re-Review Triggers
+
+- A new OWASP Top 10 edition or ASVS release. A Local Network Access change: Safari support, local-to-loopback enforcement, WebRTC gating, or a WebSocket option shipping. A court ruling or new DOJ rulemaking on Title II dates. A new WebAIM Million report.

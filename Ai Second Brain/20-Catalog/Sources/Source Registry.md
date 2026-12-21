@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-12-12
+last_verified: 2026-12-13
 review_by: 2027-01-21
 risk: R0
 tags: [catalog, sources, research]
@@ -100,6 +100,24 @@ This registry records sources approved for research use, not blanket approval to
 | [OWASP ASVS 5.0.0](https://asvs.owasp.org/) | OWASP flagship standard; stable release published 2025-05-30 | Versioned security requirements for modern web apps and services | Cite requirements as `v5.0.0-<identifier>`; do not use the changing default branch as a stable baseline | 2026-10-21 |
 | [OWASP ASVS repository](https://github.com/OWASP/ASVS) | Canonical source repository linked by OWASP | Version history, stable branch, and machine-readable requirements | Repository content outside a stable release may be in progress | 2026-10-21 |
 | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | OWASP community-maintained practical guidance, mapped to ASVS | Implementation guidance for specific controls | Guidance is topic-specific and does not replace threat modeling or verification | 2026-10-21 |
+
+## OWASP Top 10, Local Network Access, and Accessibility Regulation Sources
+
+| Source | Authority and scope | Appropriate use | Important boundary | Verified |
+|---|---|---|---|---|
+| [OWASP Top 10:2025](https://owasp.org/Top10/2025/) | OWASP flagship awareness document, eighth edition | Current category list for framing and prioritizing web findings | Awareness ranking, not testable requirements; pair with ASVS and CWE | 2026-12-13 |
+| [OWASP Top 10:2025 introduction](https://owasp.org/Top10/2025/0x00_2025-Introduction/) | OWASP project methodology and change summary | 2021-to-2025 category changes, data and survey method | Category numbers and names change between editions; cite the edition | 2026-12-13 |
+| [WICG Local Network Access](https://wicg.github.io/local-network-access/) | WICG Draft Community Group Report, updated 2026-08-07 | Address spaces, permissions, and request types gated | Not a W3C standard; browser behavior can differ from the draft | 2026-12-13 |
+| [Chrome: Local Network Access permission prompt](https://developer.chrome.com/blog/local-network-access) | Official Chrome developer blog | Chrome 142 launch, PNA replacement, mixed-content exemption rules | Early limitations listed in the post have since changed; check Platform Status | 2026-12-13 |
+| [Chrome Modern Web Guidance: Local Network Access](https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access) | Official Chrome implementation guide, updated 2026-10-07 | Permission query, user-gesture trigger, `targetAddressSpace`, WebSocket and iframe rules | Chrome-authored; verify other browsers separately | 2026-12-13 |
+| [Chrome Platform Status: Local network access restrictions](https://chromestatus.com/feature/5152728072060928) | Official Chromium feature tracker | Shipping milestones and other-browser signals for LNA and its sub-features | Milestones and status labels can disagree; recheck before relying on one | 2026-12-13 |
+| [MDN: Local network access](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Local_network_access) | Mozilla-maintained cross-browser reference | Permissions, alias behavior, mixed-content relaxation, Permissions-Policy | Documentation, not a support matrix; check browser-compat data | 2026-12-13 |
+| [Firefox Help: local network permissions](https://support.mozilla.org/en-US/kb/control-personal-device-local-network-permissions-firefox) | Official Mozilla support article | Firefox 153 default-on LNA, prompt types, enterprise policy | User help page; not a developer specification | 2026-12-13 |
+| [ADA.gov Title II web rule fact sheet](https://www.ada.gov/resources/2024-03-08-web-rule/) | US Department of Justice official guidance | WCAG 2.1 AA requirement and current compliance dates for state and local governments | Not legal advice; dates subject to litigation and rulemaking | 2026-12-13 |
+| [91 FR 20902 interim final rule](https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web) | Federal Register, official US regulation text | 2026 extension of Title II compliance dates | Interim rule; later rulemaking or a court order can change it | 2026-12-13 |
+| [WebAIM Million 2026](https://webaim.org/projects/million/) | Utah State University WebAIM annual study | Prevalence of automatically detected WCAG failures on top home pages | Automated detection only; home pages only; not a conformance measure | 2026-12-13 |
+| [Deque Automated Accessibility Coverage Report](https://www.deque.com/automated-accessibility-coverage-report/) | Vendor study by the axe-core maintainer | Share of audit issues found by automated rules, counted by volume | Vendor evidence about its own tooling; label as such | 2026-12-13 |
+| [GOV.UK automated accessibility tool test](https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/) | UK Government Digital Service accessibility team | Independent measure of what free automated tools miss | 2017 tool versions; directional only | 2026-12-13 |
 
 ## Security Testing, Vulnerability, Cryptography, and Abuse Sources
 
