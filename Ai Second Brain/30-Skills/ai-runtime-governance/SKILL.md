@@ -9,6 +9,8 @@ description: Use when operating an AI feature in production across versioning, t
 
 Produce an operable AI service with attributable versions, privacy-minimized signals, bounded resource use, measurable service and quality objectives, controlled changes, safe degradation, and a tested shutdown and exit path.
 
+For products offered in the EU, also triage AI Act duties (transparency, prohibitions, dated high-risk obligations) with [EU Product Regulation Readiness](../eu-product-regulation-readiness/SKILL.md).
+
 ## Required Inputs
 
 - task contract, users, critical journeys, unacceptable outcomes, evaluation thresholds, and accountable owners

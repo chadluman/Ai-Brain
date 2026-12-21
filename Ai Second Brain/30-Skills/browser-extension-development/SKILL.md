@@ -16,6 +16,10 @@ Produce a browser extension that does one job with the smallest permissions that
 - Host permissions and data access: which sites, tabs, cookies, history, or storage the extension actually needs, and why each is required.
 - Store and privacy requirements: the store's privacy, permission justification, data-use, and review rules for the exact release.
 
+## Chrome Manifest Currency (verified 2026-12-14)
+
+Do not start a new Chrome extension on Manifest V2. Chrome's [Manifest V2 support timeline](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline) (last updated 2026-09-09, accessed 2026-12-14) says that on 2026-08-31 every remaining Manifest V2 extension was removed from the Chrome Web Store. Installs already present on Chrome 138 or earlier can keep running, but they cannot receive updates or be reinstalled. Manifest V2 was disabled for all Chrome users on 2025-07-24, in Chrome 138, and users cannot turn it back on. It stops working for anyone who upgrades to Chrome 139 or later, including enterprises that previously set `ExtensionManifestV2Availability`. Chrome 138 is the last version that can run Manifest V2, and only with that policy. Firefox, Safari, and Edge still need their own current manifest and store pages. Do not copy the Chrome dates onto them.
+
 ## Workflow
 
 1. Define the extension's trust boundaries first: the extension core, content scripts, background/service worker, popup and options pages, and any web page or remote service it talks to. Treat web page content as untrusted input to the extension, and extension data as sensitive to web pages.

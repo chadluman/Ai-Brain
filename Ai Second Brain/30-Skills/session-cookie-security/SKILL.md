@@ -23,6 +23,7 @@ Create a browser-session design that minimizes credential exposure, binds state 
 - Assume malicious JavaScript in an origin has the privileges of legitimate application code. `HttpOnly` limits cookie reads but does not stop same-origin authenticated actions.
 - Use narrow cookie domain and path scope, `Secure`, `HttpOnly` where script access is unnecessary, an intentional `SameSite` policy, and restrictive lifetime. Cookie `Path` is not an authorization boundary.
 - Defend every state-changing browser request against CSRF according to the session and origin design; do not rely on one browser behavior without tests.
+- Do not design a session, login, or embedded widget that depends on unpartitioned third-party cookies. Safari and Firefox block or partition them by default, Chrome Incognito blocks them, and Chrome users can block them. Keep authentication first-party, use `Partitioned` (CHIPS) cookies for per-embedder state, and use the Storage Access API only for a user-initiated embedded flow with a tested fallback. Browser status and dates are in [Session and Cookie Evidence](references/session-cookie-evidence.md).
 - Changing production identity flow, cookie domain, token storage, session invalidation, or OAuth redirect configuration is R3 and requires authorization, staged migration, active-session analysis, and rollback.
 
 ## Workflow

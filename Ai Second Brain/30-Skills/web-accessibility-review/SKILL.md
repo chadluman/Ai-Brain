@@ -16,6 +16,7 @@ Read [standards and evidence](references/standards-and-evidence.md) when establi
 - Identify target users, jurisdictions, product surfaces, critical journeys, supported browsers/devices, input methods, and assistive-technology expectations.
 - Record the requested conformance target. If none is supplied, use WCAG 2.2 Level A and AA as a planning baseline and label that choice as an assumption, not legal advice.
 - Record whether the European Accessibility Act applies to the product's markets. It has applied since June 2025. Treat that as a scoping input for which journeys and obligations to check, not as legal advice.
+- For a US state or local government, or a vendor building its web content or mobile apps, record the ADA Title II rule: WCAG 2.1 Level AA, with compliance dates moved by a 2026 interim final rule to 2027-04-26 (population 50,000 or more) and 2028-04-26 (smaller entities and special districts). A lawsuit reported by a secondary source (not yet verified from the court docket) seeks to restore the original 2026 and 2027 dates, so recheck before relying on them. The duty to be accessible applies before those dates. See [standards and evidence](references/standards-and-evidence.md). Not legal advice.
 - Inventory pages, components, content types, states, errors, dialogs, asynchronous updates, authentication, checkout, and other high-impact flows.
 
 ## Review Priorities
@@ -31,9 +32,9 @@ Automated checks are useful for repeatable detectable rules but are not sufficie
 
 ## Automated Tools and Their Limits
 
-Treat automated-check coverage as partial, not as a conformance verdict. Research reported in 2026 puts automated detection at roughly 30–57% of accessibility issues, so a clean automated run is not evidence that a journey is accessible — manual keyboard, zoom and reflow, assistive-technology, and task-based testing remain required. [Unverified: the 30–57% figure is quoted from a secondary source, not read from the primary reports.]
+Treat automated-check coverage as partial, not as a conformance verdict. Published measurements differ by method: GOV.UK's 2017 test of 10 free tools on a page with 143 known barriers found the best tool caught 37-41% and 29% were missed by every tool; Deque's coverage report found axe-core rules detected 57.38% of issues by count in first-time audits, while finding automated issues for only 16 of the 50 WCAG 2.1 AA criteria. Either way, a clean automated run is not evidence that a journey is accessible. Manual keyboard, zoom and reflow, assistive-technology, and task-based testing remain required.
 
-The February 2026 WebAIM Million findings were reported in the same research as showing a regression in detected accessibility errors. [Unverified: secondary source only.] Re-check the current WebAIM findings before citing them, and do not carry a dated error count into a review as if it were current.
+The WebAIM Million 2026 (February 2026 scan of the top 1,000,000 home pages with WAVE) found automatically detected WCAG 2 failures on 95.9% of home pages, up from 94.8% in 2025, an average of 56.1 errors per page (up 10.1%), and low-contrast text on 83.9% of pages. Pages with ARIA averaged 59.1 errors against 42 without. Use these as context for why reviews must cover contrast, labels, and custom ARIA widgets, and check the current report before quoting figures.
 
 ## Findings
 

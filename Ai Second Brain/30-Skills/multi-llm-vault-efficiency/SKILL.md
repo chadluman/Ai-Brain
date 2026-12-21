@@ -1,9 +1,6 @@
 ---
 name: multi-llm-vault-efficiency
-description: >-
-  Audit and optimize an Obsidian/Markdown agent vault for multi-LLM and
-  cross-harness efficiency (Claude Code, Codex, Gemini CLI, Cursor, Copilot,
-  local models). Use for token budgets, shims, frontmatter, and skill routing.
+description: "Audit and optimize an Obsidian/Markdown agent vault for multi-LLM and cross-harness efficiency (Claude Code, Codex, Gemini CLI, Cursor, Copilot, local models). Use for token budgets, shims, frontmatter, and skill routing."
 ---
 
 # Multi-LLM Vault Efficiency

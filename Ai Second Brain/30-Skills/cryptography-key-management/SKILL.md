@@ -36,6 +36,12 @@ Produce a threat-driven cryptographic design whose approved primitives and keys 
 7. Design restore and disaster behavior. Determine which keys must be recoverable, how quorum or split control works, how backups remain decryptable, and how recovery is tested without exposing production material.
 8. Prepare compromise response: identify affected ciphertext and signatures, stop use, revoke or disable, rotate, re-encrypt or re-sign, invalidate dependent credentials, investigate access, notify as required, and preserve necessary evidence.
 9. Build crypto agility. Keep algorithms and key IDs versioned behind a narrow interface, support dual-read or hybrid transitions when justified, inventory quantum-vulnerable public-key uses, and track NIST post-quantum standards and protocol support without inventing a migration construction.
+
+## Post-Quantum Transition Status (verified 2026-12-14)
+
+[NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) is final as of October 2026. Stop treating its dates as draft proposals. [SP 800-57 Part 1 Rev. 5](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) remains the final key-management recommendation; [Rev. 6](https://csrc.nist.gov/pubs/sp/800/57/pt1/r6/ipd) is still an initial public draft.
+
+Use the dates below only with the scope recorded in the evidence note. NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow it under NIST standards and guidelines after 2035. Federal high-value assets and high-impact systems have earlier dates in the report: post-quantum key establishment by 2030-12-31 and post-quantum digital signatures by 2031-12-31. Those federal dates are not a default requirement for every commercial app. Long-confidential data should move key establishment first because of harvest-now-decrypt-later collection. Symmetric standards are outside this public-key transition. A final report still does not prove that a library, certificate, HSM, or TLS stack implements FIPS 203, 204, or 205.
 10. Test known-answer and negative cases, tampering, wrong key and context, nonce or IV uniqueness, rotation during traffic, partial re-encryption, old backup restore, unavailable key service, revoked access, corrupt metadata, compromise drill, and authorized destruction.
 
 ## Required Output

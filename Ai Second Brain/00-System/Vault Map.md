@@ -68,7 +68,7 @@ Review a note when its `review_by` date arrives or when a security, compatibilit
 | Vault map and glossary | Approved |
 | Starter templates | Core templates approved for first use; interface design brief is draft pending representative project use |
 | Architecture Selection | Draft pending realistic project validation |
-| Research waves | Focused skills drafted or maintained; 209 skills currently present (194 prior skills plus 15 draft skills merged in PRs #31–#34 on 2026-12-21). Full frontmatter, checksum-preservation, and relative-link validation run 2026-12-21.|
+| Research waves | Focused skills drafted or maintained; 216 skills currently present (including PRs #18–#36 merged through 2026-12-21) and 23 playbooks (including the Expo Build, Submit, and Update Integration playbook). Full frontmatter, Bootstrap 6 checksum-preservation, and relative-link validation run 2026-12-21 |
 | Technology catalog | Source registry, design-reference catalog, and six-service backend/database shortlist reviewed; exact provider/plan/asset decisions remain project-driven |
 | End-to-end web application playbook | Drafted and link-validated; pending representative project exercise |
 | Intentional interface design playbook | Drafted and link-validated; pending representative design-to-implementation exercise |

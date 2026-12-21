@@ -1,6 +1,6 @@
 # App Store Policy Evidence
 
-Verified: 2026-10-22
+Verified: 2026-10-22; deadline and guideline-date items below re-verified 2026-12-10
 
 ## Official Store Sources
 
@@ -11,6 +11,9 @@ Verified: 2026-10-22
 - [Google Play target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878) gives current submission and discoverability deadlines by Android target API and product class. Dates are volatile and must not be copied into undated policy.
 - [Google Play Data safety](https://support.google.com/googleplay/android-developer/answer/10787469) requires accurate declarations for application and third-party SDK data behavior and explains testing-track scope, policy status, and continuing accuracy.
 - [Google Play pre-launch reports](https://support.google.com/googleplay/android-developer/answer/9842757) documents automated artifact testing and safe test-account expectations before release.
+- [Apple Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/) lists dated, enforced requirements: Xcode 26 and iOS 26-generation SDKs since 2026-04-28, iOS 13 minimum deployment target since 2026-09-09, the updated age-rating questions, and DSA trader status for EU distribution. Verified 2026-12-10.
+- [Android Developers: Meet Google Play's target API level requirement](https://developer.android.com/google/play/requirements/target-sdk) gives the API 36 requirement from 2026-08-31 by form factor and the extension window to 2026-11-01. Last updated 2026-12-04 UTC; verified 2026-12-10.
+- Store billing and external-purchase evidence lives with [Mobile In-App Purchase Design](../../mobile-in-app-purchase-design/references/mobile-in-app-purchase-evidence.md).
 
 ## Decision Boundaries
 

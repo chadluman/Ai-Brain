@@ -25,6 +25,7 @@ Identify the asset, exact version or digest, source and maintainer, purpose, exe
 6. Define least-privilege build and runtime permissions. Isolate untrusted builds and tests with dummy data, no real credentials, constrained network, and disposable state.
 7. Pin and lock approved inputs where supported. Generate and retain an SBOM and provenance at the artifact boundary when they improve traceability, then verify them instead of only producing them.
 8. Define upgrade, emergency patch, quarantine, revocation, removal, and rollback procedures. Approval applies only to the reviewed version and configuration.
+9. When the project publishes packages or depends on a registry that has changed its publishing model, review the publisher side too: no long-lived publish tokens where trusted publishing (OIDC) is available, human-approved staged publishing for high-impact packages, phishing-resistant MFA for maintainer accounts, and a credential-rotation runbook for a compromised developer machine. Registry incident and policy evidence is in the evidence note; the install-time controls (script allowlists, release-age cooldown) live in [Build and Package Toolchain](../build-package-toolchain/SKILL.md).
 
 ## Decision
 

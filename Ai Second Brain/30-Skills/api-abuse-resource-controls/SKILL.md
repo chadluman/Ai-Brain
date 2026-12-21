@@ -53,4 +53,4 @@ Do not call the controls ready until distributed and authenticated abuse cases r
 
 ## Conditional Reference
 
-Read [API Abuse and Resource Evidence](references/api-abuse-resource-evidence.md) when defining threat coverage, HTTP feedback, resource bounds, or draft RateLimit header behavior.
+Read [API Abuse and Resource Evidence](references/api-abuse-resource-evidence.md) when defining threat coverage, HTTP feedback, resource bounds, or draft RateLimit header behavior. For native mobile clients, app and device attestation verdicts can add one admission signal; use [Mobile Security and Privacy](../mobile-security-privacy/SKILL.md) for their server-side verification and limits.

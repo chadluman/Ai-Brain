@@ -1,6 +1,6 @@
 ---
 name: browser-security-policy
-description: "Use when hardening a web app or changing origins, embeds, or third-party scripts: CSP, framing controls, HSTS, Referrer-Policy, Permissions-Policy, Fetch Metadata, MIME checks, and SRI."
+description: "Use when hardening a web app or changing origins, embeds, third-party scripts, or LAN/localhost access: CSP, framing, HSTS, Referrer/Permissions-Policy, Fetch Metadata, MIME, SRI, and Local Network Access."
 ---
 
 # Browser Security Policy
@@ -15,6 +15,7 @@ Build a tested, least-privilege browser policy set that reduces injection, embed
 - script, style, image, font, media, worker, frame, form, connection, navigation, and manifest sources
 - inline code, dynamic code, nonces or hashes, service workers, third-party tags, CDN use, and build pipeline
 - embedding and embedded-content needs, browser capabilities, cross-origin isolation, referrer requirements, and external links
+- any connection from a page to a LAN device, `.local` host, or localhost companion service (fetch, WebSocket, WebTransport, WebRTC), with its scheme and who serves the page
 - session and CSRF model, API endpoints, upload and download behavior, report collection, privacy, and incident response
 
 ## Safety and Permission Constraints
@@ -25,6 +26,17 @@ Build a tested, least-privilege browser policy set that reduces injection, embed
 - Policy reports and referrers can contain full URLs, identifiers, or user data. Minimize, sample, redact, restrict access, set retention, and prevent attacker-driven report floods.
 - HSTS, subdomain inclusion, preload, and cross-origin isolation can cause long-lived or ecosystem-wide outages. Verify every affected host and rollback constraint before enabling them.
 - Changes to production edge, CDN, DNS, TLS, headers, public report collectors, or preload submissions are R3 and require immediate authorization, staged rollout, and rollback evidence.
+
+## Local Network and Loopback Access
+
+Chrome (since 142, October 2025) and Firefox (since 153, desktop) ask the user before a public site can reach the user's local network or loopback interface. A design that silently calls `http://127.0.0.1` or a LAN device from a hosted page is no longer a working design.
+
+- Serve the page over HTTPS. The permission is refused in insecure contexts.
+- Start the first local request from a user action after explaining why it is needed. Do not fire it on page load or first from a service worker. Query the `local-network` or `loopback-network` permission first, and show recovery steps when it is denied.
+- Declare `targetAddressSpace: 'local'` or `'loopback'` on `fetch()` to plain-HTTP local endpoints. For WebSocket, use an IP literal, `localhost`, or a `.local` host, or use `wss://`. Do not rely on Private Network Access preflight headers; Chrome replaced that approach.
+- Delegate to cross-origin iframes only when needed, with `allow="local-network"` or `loopback-network` and a matching `Permissions-Policy` on the embedding page.
+- The prompt protects the user, not the local service. A localhost or LAN service must still authenticate the caller and check `Origin`. See [Desktop Web Shell Design](../desktop-web-shell-design/SKILL.md).
+- Safari support is unconfirmed, and Chrome may extend checks to local-to-loopback requests. Test each supported browser with the permission in Ask, Allow, and Block.
 
 ## Workflow
 
@@ -39,14 +51,15 @@ Build a tested, least-privilege browser policy set that reduces injection, embed
 9. Add server-side Fetch Metadata policy for applicable cross-site request filtering with Origin or Referer and token fallbacks for supported legacy clients. Never use it as the only CSRF defense.
 10. Apply `X-Content-Type-Options: nosniff`, correct media types, safe download disposition, and subresource integrity where externally hosted immutable resources and browser support make it effective.
 11. Test critical routes, authentication, payments, editors, uploads, downloads, workers, offline behavior, embeds, extensions, and third-party failure across supported browsers and webviews.
-12. Record every directive, owner, exception, compatibility fallback, report destination, data handling rule, staged deployment, rollback, and re-review trigger.
+12. If any page reaches a local device or localhost service, apply the Local Network and Loopback Access rules above and test prompt, grant, and denial paths in each supported browser.
+13. Record every directive, owner, exception, compatibility fallback, report destination, data handling rule, staged deployment, rollback, and re-review trigger.
 
 ## Required Output
 
 - origin, resource, embed, capability, and third-party inventory
 - route-specific policy matrix and exact response-header plan
 - CSP trust model, report-only evidence, enforcement rollout, and exception register
-- HSTS, framing, referrer, permissions, Fetch Metadata, MIME, and integrity decisions
+- HSTS, framing, referrer, permissions, Fetch Metadata, MIME, integrity, and local-network access decisions
 - supported-browser and webview verification evidence
 - reporting privacy, abuse protection, monitoring, rollback, and recovery plan
 
