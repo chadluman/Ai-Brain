@@ -2,12 +2,15 @@
 status: draft
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
-review_by: 2027-02-02
+last_verified: 2026-12-19
+review_by: 2027-03-19
 risk: R3
 tags: [playbook, observability, errors, nextjs, security]
 sources:
   - https://docs.sentry.io/platforms/javascript/guides/nextjs/
+  - https://sentry.io/pricing/
+  - https://sentry.io/changelog/sentry-cli-4/
+  - https://docs.sentry.io/pricing/
 ---
 
 # Sentry Integration
@@ -32,8 +35,8 @@ The DSN is not a secret in the same sense as an API key, but error payloads can 
 
 - Apply the vault's observability-slo-design skill for what counts as an alert, and its privacy-data-governance skill for what may leave the app.
 - Accept an ADR covering volume and cost (see below), sampling rates for traces and replays, alert routing, and data retention.
-- Security-review the exact SDK version, source-map upload, and scrubbing configuration before use.
-- Creating the Sentry project, uploading source maps, enabling production alerts, and changing sampling or retention are R3.
+- Security-review the exact SDK version, Sentry CLI version, source-map upload, and scrubbing configuration before use.
+- Creating the Sentry project, uploading source maps, enabling production alerts, changing sampling or retention, enabling `sentry mcp` against a production organization, and enabling Seer automatic PR creation on a production project are R3.
 
 ## Configuration Inventory
 
@@ -44,7 +47,21 @@ The DSN is not a secret in the same sense as an API key, but error payloads can 
 | `SENTRY_AUTH_TOKEN` | CI secret only | Source-map upload and release tracking |
 | `SENTRY_ORG` / `SENTRY_PROJECT` | CI config | Release and source-map targeting |
 
-The Next.js wizard (`@sentry/wizard` for Next.js) generates client, server, and edge instrumentation files and source-map upload. Review every generated file before committing it; a wizard is a starting point, not an approval.
+The Next.js wizard generates client, server, and edge instrumentation files and source-map upload. Review every generated file before committing it; a wizard is a starting point, not an approval.
+
+### Sentry CLI 4.0
+
+Verified 2026-12-19 from [Sentry CLI 4.0: It's just `sentry` now](https://sentry.io/changelog/sentry-cli-4/) (published 2026-12-09):
+
+- Sentry CLI v4 is a TypeScript rewrite of `sentry-cli`. The command is now `sentry`. It still uploads source maps and debug files in CI.
+- New commands include `sentry auth login` (browser short-code flow), `sentry wizard` (replaces `@sentry/wizard`), `sentry local` (replaces Spotlight for local development telemetry without an account), `sentry mcp` (local MCP server), and `sentry api`. The CLI can auto-detect the project from DSNs, `.env` files, or `SENTRY_DSN`.
+- v4 has breaking changes from v3. Recheck the current CLI migration guide before upgrading CI.
+
+Security and governance:
+
+- Keep CI on a least-privilege scoped auth token in `SENTRY_AUTH_TOKEN`. Do not use interactive `sentry auth login` as the CI credential.
+- Pin the CLI version in CI. Do not install an unpinned `latest` binary in a production pipeline.
+- Treat `sentry mcp` and Seer automatic PR creation as R2/R3 capabilities. Review them, and obtain explicit approval, before enabling either on a production project. `sentry local` is for local development telemetry; do not point it at production secrets or production user data.
 
 ## Integration Rules
 
@@ -57,12 +74,38 @@ The Next.js wizard (`@sentry/wizard` for Next.js) generates client, server, and 
 
 ## Cost Shape
 
-Secondary, corroborated in the 2026-11-02 research run, not vendor-verified there: Developer free tier 5,000 errors per month, 10,000 performance units, 1 user; Team $26 per month. Check sentry.io/pricing before budgeting.
+Vendor-verified from [sentry.io/pricing](https://sentry.io/pricing/) on 2026-12-19, with included volumes also listed on [Pricing & Billing](https://docs.sentry.io/pricing/) (docs last updated 2026-12-18). The earlier secondary note of Team at $26 per month is withdrawn as the monthly list price. Sentry's pricing page lists Team at $29/mo on monthly billing and $26/mo when billed annually.
+
+| Plan | Price | Users | Included baseline |
+|---|---|---|---|
+| Developer | Free | 1 user | 5,000 errors, 5M spans, 50 session replays, 5 GB logs, 1 GB attachments, 1 uptime monitor, 1 cron monitor, 5 GB application metrics, 10 custom dashboards, CLI and MCP access. No overage beyond the included volume. |
+| Team | $29/mo monthly, $26/mo annual | Unlimited | 50,000 errors, 5M spans, 50 session replays, 5 GB logs, 1 GB attachments, 1 uptime monitor, 1 cron monitor, 5 GB application metrics, 20 custom dashboards, 30-day Insights lookback, third-party integrations, $5/mo Seer credit, plus pay-as-you-go overages |
+| Business | $89/mo monthly, $80/mo annual | Unlimited | Same baseline telemetry volumes as Team, plus 90-day Insights lookback, unlimited custom dashboards, unlimited metric alerts with anomaly detection, advanced quota management, SAML + SCIM, and HIPAA BAA |
+| Enterprise | Custom | Custom | Custom |
+
+Team pay-as-you-go overage examples from the same 2026-12-19 pricing page: from $0.000363/error, $0.0000020/span, $0.00375/replay, and $0.50/GB logs.
+
+Recheck [sentry.io/pricing](https://sentry.io/pricing/) before budgeting. On paid plans, configure quota and spend controls, because usage above the included volume bills pay-as-you-go. The Developer plan does not allow additional volume beyond the included amount.
 
 ## Verification
 
 Before production use, verify in an isolated project: a client error, a server error, and an edge error each appear with a readable stack trace and a release tag; a payload containing a test secret is scrubbed; an alert reaches the configured channel; and a release rollback is possible from the deploy that introduced the error.
 
+Also verify:
+
+- CI uploads source maps with a pinned Sentry CLI version and a scoped `SENTRY_AUTH_TOKEN`, without an interactive user login.
+- The selected plan's included volumes, sampling rates, and paid-plan quota or spend controls match the ADR. Confirm the paid-plan budget is set before production traffic, and confirm the Developer plan has no overage path beyond its included volume.
+- `sentry mcp` and Seer automatic PR creation are off on the production project unless they have been reviewed and explicitly approved.
+
 ## Rollback and Recovery
 
 If Sentry volume spikes, lower sampling first, then fix the underlying error. If a secret or personal data reaches Sentry, rotate the secret, request deletion through Sentry's data controls, and record the incident — do not silently leave the data in place.
+
+If a CLI upgrade breaks source-map upload, pin back to the last reviewed CLI version and restore readable stack traces before the next production release. If `sentry mcp` or Seer automatic PR creation was enabled, disable it and revoke any tokens or app access it used.
+
+## Re-Review Triggers
+
+- Sentry plan, pricing, included volume, overage rate, quota, or spend-control change
+- Sentry CLI major version, command name, CI auth model, wizard, local telemetry, MCP server, or Seer automatic PR behavior
+- SDK major version, source-map upload, scrubbing, sampling, retention, or alert-routing change
+- Secret or personal-data leak into Sentry, quota exhaustion, missing production errors, or unexpected overage bill

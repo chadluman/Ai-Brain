@@ -904,6 +904,88 @@ Record material vault changes, the evidence actually checked, limitations, and t
 - The suite is structurally reviewed documentation, not a tested Bootstrap integration. No clean install, compilation, component interaction, supported-browser run, accessibility test, application migration, production build, dependency audit, or rollback was performed.
 - Re-review after any Bootstrap release or upstream skill change; a peer, bundler, compiler, loader, CDN, license, browser-floor, security, or package-metadata change; first representative or production use; failed migration; or demonstrated routing, accessibility, compatibility, security, performance, or rollback failure.
 
+## 2026-12-10 - Brain Researcher Batch 1: Store Billing, EU Regulation, Registry Hardening, and Store Deadline Currency
+
+### Outcome
+
+- Added two draft R0 skills: [Mobile In-App Purchase Design](../30-Skills/mobile-in-app-purchase-design/Mobile%20In-App%20Purchase%20Design.md) (Apple In-App Purchase and Google Play Billing, previously uncovered) and [EU Product Regulation Readiness](../30-Skills/eu-product-regulation-readiness/EU%20Product%20Regulation%20Readiness.md) (Cyber Resilience Act and AI Act triage, previously uncovered). Each has an evidence note with dated official sources.
+- Resolved the `[unverified]` Apple items in [App Store Policy Readiness](../30-Skills/app-store-policy-readiness/SKILL.md) and [Mobile Release Operations](../30-Skills/mobile-release-operations/SKILL.md): Apple's Upcoming Requirements page states the Xcode 26 / iOS 26 SDK requirement has applied since 2026-04-28 (not "after 9 September 2026", which is the iOS 13 minimum deployment-target date), and the App Review Guidelines page showed "Last Updated: October 16, 2026". Refreshed the Google Play target API 36 entry with form-factor exceptions and the passed 2026-11-01 extension, and added the age-rating and DSA trader-status items.
+- Added install-time controls to [Build and Package Toolchain](../30-Skills/build-package-toolchain/SKILL.md) (npm v12 script, git, and remote-URL defaults; `min-release-age`; pnpm `allowBuilds` and `minimumReleaseAge`) and publisher-side hardening and the 2025 npm worm incident to [Software Supply Chain Review](../30-Skills/software-supply-chain-review/SKILL.md) (classic-token revocation, trusted publishing, 2FA-bypass token deprecation).
+- Added cross-pointers from Subscription Entitlement Design, AI Runtime Governance, and Vulnerability Management Operations; added 19 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md) and updated the existing Apple guidelines row rather than duplicating it; updated the Skills Map, Research Queue, README, and Vault Map counts (192 to 196 skills).
+
+### Safety and Review Boundary
+
+- All additions are Markdown only (R0). No package, store account, registry token, regulator platform, or external system was installed, accessed, or changed. Store configuration, billing launches, regulator submissions, CE marking, and publishing steps stay R3 in the new skills.
+- New skills are `draft` in the Skills Map. Sources are official Apple, Google, European Commission, EUR-Lex, ENISA, CISA, GitHub/npm, and pnpm pages read on 2026-12-10; vendor pages are labeled as vendor sources.
+
+### Verification
+
+- Read each cited page on 2026-12-10. Where a secondary article conflicted with the official source (the npm script-approval command name), the official GitHub changelog was used.
+- Scripted check across all skills: frontmatter keys are exactly `name` and `description`, `name` matches the folder, each folder has one Title Case embed note, and all relative Markdown links resolve. Source Registry URLs remain unique.
+
+### Limitations and Re-Review Triggers
+
+- Not verified: Apple and Google fee levels, StoreKit external-purchase reporting details, individual API symbol names, the "closed test with 12 testers for 14 days" and "one in four rejections" claims, and Yarn cooldown settings. The skills mark these as unverified or omit them.
+- The EU skill triages scope and dates only; classification and any conformity claim need qualified review. High-risk AI dates were already moved once and may move again.
+- Re-review after a Play Billing Library, StoreKit, or App Review Guidelines change; the CRA 2027-12-11 milestone or new Commission guidance; any AI Act amendment; and an npm or pnpm major release or registry policy change (2FA-bypass token publishing change expected around January 2027).
+
+## 2026-12-10 - Brain Researcher Batch 2: Passkey Implementation, OAuth 2.1 Status, and Push Platform Currency
+
+### Outcome
+
+- Added the draft R0 skill [Passkey and WebAuthn Implementation](../30-Skills/passkey-webauthn-implementation/Passkey%20and%20WebAuthn%20Implementation.md) with an evidence note. The vault already chose passkeys as the preferred login in [Identity and Authentication Selection](../30-Skills/identity-auth-selection/SKILL.md) but had no implementation guidance for relying-party IDs, ceremonies, server verification, autofill, upgrade, credential management, the Signal API, or Android and Apple native association.
+- Resolved the `[Unverified]` OAuth 2.1 status in Identity and Authentication Selection and [OAuth and OpenID Connect Integration Security](../30-Skills/oauth-oidc-integration-security/SKILL.md): on 2026-12-10 the IETF Datatracker showed `draft-ietf-oauth-v2-1-17` (updated 2026-10-30) as an active working-group Internet-Draft with no RFC. Both skills keep RFC 6749 and RFC 9700 as the normative baseline, consistent with the 2026-10-22 decision recorded above. Added the draft to [Identity Standards](../30-Skills/identity-auth-selection/references/identity-standards.md).
+- Extended [Notification Delivery Design](../30-Skills/notification-delivery-design/SKILL.md) evidence with APNs token-based authentication (20 to 60 minute token refresh, environment- and topic-scoped keys, key revocation), FCM HTTP v1 OAuth authorization (legacy send APIs shut down from 2024-07-22; device groups removed 2027-09-29), FCM token hygiene (270-day Android expiry, `UNREGISTERED` pruning), and Web Push (RFC 8030, 8291, 8292; Home Screen-only Web Push on iOS 16.4+; Declarative Web Push). Workflow step 8 now names short-lived provider credentials and token pruning.
+- Added cross-pointers between the identity, OAuth, and passkey skills; added 19 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md); updated the Skills Map, Research Queue, README, and Vault Map counts (194 skill folders on `main` to 195; the README's stale 192 corrected).
+
+### Safety and Review Boundary
+
+- All changes are R0 Markdown. No package, library, SDK, script, or external asset was installed, executed, or approved. Libraries named as examples in sources (for example SimpleWebAuthn) are not approved and need a version-specific security review before use.
+- No account, credential, key, or real user data was used. The skill records secret names and storage expectations only.
+
+### Verification
+
+- Checked the official pages cited in each evidence note on 2026-12-10 and confirmed the WebAuthn Level 3 Recommendation text contains the related-origin, JSON helper, client-capability, hints, signature-counter, and Signal API definitions the skill relies on.
+- Scripted check on this branch: 195 skill folders, each with exactly `name` and `description` frontmatter, name matching the folder, and one embed note; zero broken relative Markdown links across the vault; Source Registry URLs unique (536 links).
+
+### Limitations
+
+- The passkey skill has not been exercised on a project; browser support for conditional create and the Signal API comes from Chrome pages last updated 2025-12-22 and 2024-11-29 and needs re-checking. Related-origin browser support and NIST assurance classification of synced passkeys were not verified.
+- Push guidance was not tested against live APNs, FCM, or browser push services.
+
+### Re-Review Triggers
+
+- OAuth 2.1 publication as an RFC; a WebAuthn Level 4 or Signal API support change; Android Credential Manager or Apple AuthenticationServices passkey changes; APNs authentication or FCM API changes, including the 2027-09-29 device-group removal; Push API or Declarative Web Push standardization; first project use of passkeys or push.
+
+## 2026-12-11 - Brain Researcher Batch 3: Age Assurance and React Server Components Advisory Currency
+
+### Outcome
+
+- Added the draft R0 skill [Age Assurance and Minor Protection](../30-Skills/age-assurance-minor-protection/Age%20Assurance%20and%20Minor%20Protection.md) with an evidence note. The vault had no guidance on users under 18: no coverage of Apple's Declared Age Range API and PermissionKit significant-update flow, Google Play Age Signals API, US app-store age laws (Texas SB 2420 in force for new Apple Accounts from 2026-06-04; California AB 1043 from 2027-01-01; Utah from 2027-05-06), the amended COPPA Rule (full compliance from 2026-04-22), Ofcom's age checks, or the EU DSA Article 28 guidelines on minors.
+- Added a security-advisory currency bullet to [Frontend Framework Selection](../30-Skills/frontend-framework-selection/SKILL.md) and an advisory section to [Frontend Framework Evidence](../30-Skills/frontend-framework-selection/references/framework-evidence.md): React Server Components advisories from CVE-2025-55182 (2025-12-03) through GHSA-xqc2-xf4c-x3h3 (critical remote code execution, 2026-11-10), and Next.js advisories from 2026-10-22 and 2026-11-16 to 2026-11-19. Minimum patched versions at this date: `react-server-dom-*` 19.0.9, 19.1.10, 19.2.9, 19.3.1; Next.js 16.4.5 (16.x) and 15.5.29 (15.x).
+- Added a boundary to [Full Stack Server Data Design](../30-Skills/full-stack-server-data-design/SKILL.md): server action and Server Function endpoints are public, attacker-callable deserialization surfaces that need patch currency and abuse limits, not just authorization.
+- Added a pointer from [Privacy and Data Governance](../30-Skills/privacy-data-governance/SKILL.md) to the new skill; added 13 sources to the [Source Registry](../20-Catalog/Sources/Source%20Registry.md); updated the Skills Map, Research Queue, README, and Vault Map counts (194 skill folders on `main` to 195; the README's stale 192 corrected).
+
+### Safety and Review Boundary
+
+- All changes are R0 Markdown. No package, SDK, script, or external asset was installed, executed, or approved. The Play Age Signals library and any age-verification provider named or implied need a version-specific review before use.
+- No account, credential, or real user data was used. The age-assurance skill is not legal advice and requires qualified counsel per jurisdiction.
+
+### Verification
+
+- Read the cited Apple, Google, FTC Federal Register, California and Utah legislature, Ofcom, European Commission, and React pages on 2026-12-11. Queried the GitHub Advisory Database for `react-server-dom-webpack` and `next` and the npm registry for current release dates.
+- Scripted check on this branch: 195 skill folders, each with exactly `name` and `description` frontmatter, name matching the folder, and one embed note; zero broken relative Markdown links across the vault; Source Registry URLs unique.
+
+### Limitations
+
+- Ofcom's highly-effective age assurance guidance PDF returned a bot challenge, so its criteria are recorded as reported, not read. Louisiana Act 185 is from a secondary source only. Australia, Brazil (beyond Google's statement), and other US states were not verified.
+- Advisory minimum versions are a snapshot; a newer advisory may already supersede them.
+- Neither skill change was exercised on a project or tested against live store sandboxes.
+
+### Re-Review Triggers
+
+- Any new React Server Components or Next.js advisory; a Play Age Signals library or terms change; Apple age assurance API changes; a court ruling or amendment affecting Texas, Utah, Louisiana, California, or Alabama laws; Alabama Attorney General rules; FTC COPPA guidance or enforcement changes; Ofcom or EU guideline revisions; first project with users under 18.
+
 ## 2026-12-12 - Brain Researcher Batch 4: Certificate Lifetimes, Cross-Site Cookies, Android Developer Verification, and Bootstrap 6 Currency
 
 ### Outcome

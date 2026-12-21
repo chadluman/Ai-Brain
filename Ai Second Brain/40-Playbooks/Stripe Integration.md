@@ -2,12 +2,18 @@
 status: draft
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
+last_verified: 2026-12-15
 review_by: 2027-02-02
 risk: R3
 tags: [playbook, payments, billing, stripe, checkout, webhooks, security]
 sources:
   - https://docs.stripe.com/payments/checkout/build-subscriptions
+  - https://docs.stripe.com/api/versioning
+  - https://docs.stripe.com/sdks/versioning
+  - https://docs.stripe.com/changelog
+  - https://docs.stripe.com/changelog/endive/2026-09-30/remove-payment-method-types-checkout-sessions
+  - https://docs.stripe.com/billing/subscriptions/billing-mode
+  - https://docs.stripe.com/webhooks/versioning
 ---
 
 # Stripe Integration
@@ -18,7 +24,7 @@ This playbook covers Stripe Checkout for fixed-price subscriptions, the Customer
 
 Use Stripe Checkout when a hosted, Stripe-maintained payment page fits the product and you do not need a fully custom payment form. Do not collect, store, or transmit card details through your own server or client. Do not trust a client-side success redirect as proof of payment.
 
-Verify the current [subscriptions with Checkout guide](https://docs.stripe.com/payments/checkout/build-subscriptions) before use. That guide was checked for this playbook on 2026-11-02. In particular, recheck the API version note for flexible billing mode, the minimum webhook events, and the Customer Portal setup steps, as Stripe updates them.
+Verify the current [subscriptions with Checkout guide](https://docs.stripe.com/payments/checkout/build-subscriptions) before use. That guide was first checked for this playbook on 2026-11-02 and rechecked on 2026-12-15. In particular, recheck the API version note for flexible billing mode, the minimum webhook events, and the Customer Portal setup steps, as Stripe updates them.
 
 ## Trust Boundary
 
@@ -46,6 +52,7 @@ The browser never decides the price, the plan, or the entitlement. The server ch
 | `STRIPE_SECRET_KEY` | Server secret only, never `NEXT_PUBLIC_` | Server-side Stripe API key. Prefer a least-privilege restricted key (`rk_test_` / `rk_live_`) over a full secret key where the operation allows it |
 | `STRIPE_WEBHOOK_SECRET` | Server secret only, per webhook endpoint | Signing secret used to verify webhook signatures for that endpoint |
 | `STRIPE_PRICE_<PLAN>_<INTERVAL>` | Server configuration, not a secret, but server-chosen | Price IDs created in the Stripe Dashboard, one per plan and billing interval. The browser selects only a plan and interval; the server maps that selection to a Price ID |
+| `STRIPE_API_VERSION` | Server configuration, not a secret | The reviewed, pinned Stripe API version, for example `2026-11-18.endive`. Change it only together with a reviewed SDK upgrade and the matching webhook endpoint version |
 | `STRIPE_BILLING_MODE` | Server configuration | Explicit billing gate, for example `disabled`, `test`, or `live`. Billing stays disabled unless this is explicitly set. Do not enable billing merely because keys are present |
 
 Use separate test and live Price IDs, and separate test and live webhook endpoints and secrets. Never reuse a test Price ID in live mode, and never copy a product from test to live without verifying that its prices, intervals, and metadata match the approved plan catalog. The Dashboard's copy-to-live function exists for this purpose; verify its result, do not assume it.
@@ -54,7 +61,7 @@ Use separate test and live Price IDs, and separate test and live webhook endpoin
 
 1. Create one Product per plan, and one recurring Price per plan and interval, in the Dashboard or via the Stripe CLI in test mode first. Record each Price ID in server configuration, not in client code.
 2. Create the Checkout Session on the server only, with `mode: "subscription"`, the server-chosen Price ID, a `success_url`, and a cancel URL. Append the session id to the success URL only where the success page needs it, and do not provision access from the success page alone.
-3. For flexible billing mode, the Stripe guide checked for this playbook states that API version `2025-06-30.basil` or later is required. Recheck that version requirement before using flexible billing mode, and pin the API version explicitly so an account default change does not alter response shapes.
+3. Pin the API version explicitly so an account default change or an SDK upgrade cannot silently change request rules or response shapes. See the API Versions and Major Releases section below.
 4. The Stripe server SDK is server-only. Never import it into a Client Component, and never put a secret or restricted key in client code, in a URL, or in a log.
 
 A server-side session shape, to be checked against the current Stripe docs before use, is:
@@ -63,7 +70,9 @@ A server-side session shape, to be checked against the current Stripe docs befor
 import Stripe from "stripe";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  // Pin the API version explicitly; recheck the current version before use.
+  // Pin the reviewed API version explicitly (for example, the version the
+  // reviewed SDK major was released against); recheck before use.
+  apiVersion: process.env.STRIPE_API_VERSION as Stripe.LatestApiVersion,
 });
 
 export async function createCheckoutSession(priceId: string, customerId?: string) {
@@ -78,6 +87,19 @@ export async function createCheckoutSession(priceId: string, customerId?: string
   return session.url;
 }
 ```
+
+Do not pass `payment_method_types` when creating the session on API version `2026-09-30.endive` or later; see below.
+
+## API Versions and Major Releases
+
+Verified 2026-12-15 against Stripe's [API versioning](https://docs.stripe.com/api/versioning), [SDK versioning](https://docs.stripe.com/sdks/versioning), [changelog](https://docs.stripe.com/changelog), and [billing mode](https://docs.stripe.com/billing/subscriptions/billing-mode) docs.
+
+- **Release model.** Since `2024-09-30.acacia`, Stripe ships monthly API versions with no breaking changes. Twice a year it starts a new major release, and only that release's first version contains breaking changes. The majors so far are Acacia (2024-09-30), Basil, Clover (2025-09-30), Dahlia (2026-03-25), and Endive (2026-09-30). The current GA version is `2026-11-18.endive`. Monthly upgrades within a major are safe. A move to a new major needs a review against that major's breaking changes.
+- **SDK coupling.** Each server SDK version sends the API version that was current when it was released, unless you override it. Upgrading the SDK can therefore change the API version. Record the SDK version, the API version, and the matching configuration value (`STRIPE_API_VERSION` in the example) together in the ADR. Upgrade them together on purpose.
+- **Webhook payload version.** For snapshot events, each webhook endpoint has its own API version, and Stripe shapes the payload with that version, not with the version the server code sends ([webhook versioning](https://docs.stripe.com/webhooks/versioning)). Upgrade the endpoints with the integration, using Stripe's parallel-endpoint procedure. Thin event payloads carry no version. The .NET, Java, and Go SDKs need the endpoint version to match the SDK version. In the example above, the value comes from the server environment, so CI must confirm it matches the version of the reviewed SDK (stripe-node 23.3.0, released 2026-12-08, sends `2026-11-18.endive`).
+- **Endive breaking change for Checkout.** From `2026-09-30.endive`, sending `payment_method_types` to create a Checkout Session returns HTTP 400 ([changelog entry](https://docs.stripe.com/changelog/endive/2026-09-30/remove-payment-method-types-checkout-sessions)). Use Dashboard-managed dynamic payment methods, `excluded_payment_method_types`, or the new `allowed_payment_method_types`. The new parameter silently drops methods that are incompatible with the currency, amount, or customer instead of raising an error, so test that the expected methods still appear. Payment Intents, Setup Intents, and the Elements payment method types option got the same removal in that version.
+- **Flexible billing mode.** Using flexible billing mode requires `2025-06-30.basil` or later. For subscriptions created or updated through the API on `2025-09-30.clover` or later, the default billing mode is flexible. On earlier versions the default is classic. An API version upgrade therefore changes the billing mode for new subscriptions unless the code sets it explicitly. Record the billing mode in the ADR, set it explicitly, and test proration and invoice behavior before upgrading across Clover.
+- **Language runtime support.** The SDKs drop end-of-life language runtimes after an extended support window. For example, Stripe will remove Python 3.10 support in the March 2028 major release. Check the server runtime against the SDK support table during upgrades.
 
 ## Customers, Entitlements, and the Ledger
 
@@ -143,7 +165,7 @@ For exit, inventory products, prices, customers, subscriptions, portal configura
 
 ## Re-Review Triggers
 
-- Stripe API major version, SDK major version, Checkout, Portal, or webhook event change
+- New Stripe major release (twice yearly), Stripe API major version, SDK major version, Checkout, Portal, or webhook event change
 - Product, price, trial, tax, discount, proration, or dunning policy change
 - Webhook endpoint, signing secret, or portal permission change
 - Ledger/Stripe reconciliation break, duplicate provisioning, failed payment spike, or refund anomaly

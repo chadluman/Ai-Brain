@@ -2,8 +2,8 @@
 status: draft
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-21
-review_by: 2027-01-21
+last_verified: 2026-12-21
+review_by: 2027-03-21
 risk: R3
 tags: [playbook, backend, database, firebase, firestore, security]
 sources:
@@ -15,17 +15,21 @@ sources:
   - https://firebase.google.com/docs/firestore/quotas
   - https://firebase.google.com/docs/firestore/backups
   - https://firebase.google.com/pricing
+  - https://firebase.google.com/docs/firestore/editions
+  - https://firebase.google.com/docs/firestore/pricing
 ---
 
 # Firebase Firestore Integration
 
 ## Scope and Fit
 
-This playbook covers Firebase Authentication plus Cloud Firestore Native mode for mobile and web clients. It does not cover Realtime Database, SQL Connect, Firestore Enterprise with MongoDB compatibility, App Hosting, Cloud Functions, Storage, Analytics, or Extensions except where they cross the Firestore trust boundary.
+This playbook covers Firebase Authentication plus Cloud Firestore Native mode Core operations for mobile and web clients. It does not cover Realtime Database, SQL Connect, Firestore Enterprise Pipeline operations, Firestore with MongoDB compatibility, App Hosting, Cloud Functions, Storage, Analytics, or Extensions except where they cross the Firestore trust boundary.
+
+Databases without an explicit edition default to Standard edition: Core operations, automatic single-field indexes, composite or collection-group indexes required for complex queries, and hybrid SSD/HDD storage. Enterprise edition adds an advanced query engine where indexes are optional, including customizable sparse/non-sparse and unique indexes, SSD storage, and Query Hints. Enterprise databases are created in Native mode (Core plus Pipeline operations; real-time listeners and offline persistence remain Core-operations only) or MongoDB compatibility mode (MongoDB drivers and tools). This playbook's Firebase Security Rules plus client SDK baseline applies to Native mode Core operations. Projects choosing Enterprise edition or MongoDB compatibility must verify edition-specific pricing, authorization, and SDK boundaries separately. See [editions](https://firebase.google.com/docs/firestore/editions) (updated 2026-12-18, verified 2026-12-21).
 
 Use Firestore when the product benefits from client SDKs, realtime listeners, offline behavior, and access patterns that fit small documents and denormalized collections. Avoid it when relational constraints, joins, cross-record invariants, ad hoc reporting, predictable query cost, or provider portability dominate.
 
-Recheck [data modeling](https://firebase.google.com/docs/firestore/data-model), [transactions](https://firebase.google.com/docs/firestore/manage-data/transactions), [quotas](https://firebase.google.com/docs/firestore/quotas), [backups](https://firebase.google.com/docs/firestore/backups), and [pricing](https://firebase.google.com/pricing) for the selected edition, plan, and location.
+Recheck [data modeling](https://firebase.google.com/docs/firestore/data-model), [transactions](https://firebase.google.com/docs/firestore/manage-data/transactions), [editions](https://firebase.google.com/docs/firestore/editions), [quotas](https://firebase.google.com/docs/firestore/quotas), [backups](https://firebase.google.com/docs/firestore/backups), and [Firestore pricing](https://firebase.google.com/docs/firestore/pricing) for the selected edition, plan, and location.
 
 ## Trust Boundary
 
@@ -59,7 +63,7 @@ Use separate Firebase/Google Cloud projects for local/test, staging, and product
 1. Derive collections and document boundaries from required reads and writes. Firestore stores documents in collections and has no relational joins.
 2. Denormalize deliberately. Record the owner of duplicated data, update protocol, repair/reconciliation path, and deletion propagation.
 3. Keep tenant-owned documents under a tenant path or include an immutable tenant field. Ensure every query is structurally compatible with the rules; Firestore Rules are not filters.
-4. Define indexes, page bounds, listener lifecycle, fan-out, hot-document contention, transaction retries, and offline conflict behavior.
+4. Define indexes, page bounds, listener lifecycle, fan-out, hot-document contention, transaction retries, and offline conflict behavior. On Standard edition, single-field indexes are automatic and complex queries need composite or collection-group indexes. On Enterprise edition, indexes are optional and customizable; still verify query cost with Query Explain.
 5. Use transactions only for atomic read-modify-write invariants. Transaction callbacks can run more than once and transactions fail when the client is offline; keep side effects outside the callback.
 
 ## Deny-by-Default Rules Example
@@ -162,17 +166,20 @@ Admin SDK code bypasses Security Rules. Put it in server-only modules and requir
 - broad collection-group queries, batch writes, transactions, listeners, server jobs, exports, and functions preserve the same authorization model
 - malicious field types, unexpected fields, oversized content, operator-like objects, replay, contention, and offline retry do not break invariants
 - rule access-call limits, index requirements, document/read/write limits, and representative billed reads/writes are measured
-- scheduled backup and restore tested when required. Current scheduled backups require billing, restore into a new database, and do not include TTL policies; reapply IAM and TTL deliberately
+- scheduled backup and restore tested when required. Current scheduled backups require billing, restore into a new database, and do not include TTL policies; reapply IAM and TTL deliberately. Deleting a source database does not automatically delete its scheduled backups. Restore operations are billed based on backup size and do not restore TTL policies.
 
 ## Operations, Cost, and Exit
 
 Monitor denied Rules evaluations, Auth/App Check anomalies, reads/writes/deletes, listener fan-out, rule-dependent reads, storage, indexes, egress, contention, function triggers, backup state, quotas, and billing alerts.
+
+Verified 2026-12-21 from [Firestore pricing](https://firebase.google.com/docs/firestore/pricing) and [quotas](https://firebase.google.com/docs/firestore/quotas): queries with up to one range field are not charged for index entries read. Multi-range queries and aggregation queries (`count()`, `sum()`, `avg()`) charge 1 read per batch of up to 1,000 index entries scanned, with a minimum of 1 document read if 0 index entries are scanned. kNN vector search queries charge 1 read per batch of up to 100 kNN vector index entries read. Confirm billed reads with Query Explain. Exactly one free database per project includes 1 GiB stored data, 50,000 reads/day, 20,000 writes/day, 20,000 deletes/day, and 10 GiB/mo outbound transfer, resetting around midnight Pacific. TTL deletes, PITR data, scheduled backup data, restore operations, and clone operations have no free quota and require billing enabled. A project may have up to 100 databases; CMEK databases default to 0 quota and require an allowlist request.
 
 For exit, export representative documents and index/rule definitions, then prove transformation into the target model. Inventory coupling to Auth identities/custom claims, Rules, offline caches and conflict assumptions, listeners, Cloud Functions, Storage, Analytics, App Check, and mobile release cadence.
 
 ## Re-Review Triggers
 
 - edition, plan, pricing, location, SDK/CLI major version, emulator, Rules language, quota, backup, or Auth behavior changes
+- Standard versus Enterprise edition, Native versus MongoDB compatibility mode, index-entry billing, or free-quota change
 - new collection, collection-group query, custom claim, membership model, Admin SDK path, trigger, Storage dependency, or offline write pattern
 - unexpected billing, hot-document contention, rule-limit failures, cross-tenant finding, export gap, or restore failure
 
