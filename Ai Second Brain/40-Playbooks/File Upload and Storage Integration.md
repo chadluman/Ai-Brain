@@ -2,11 +2,19 @@
 status: draft
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
-review_by: 2027-02-02
+last_verified: 2026-12-21
+review_by: 2027-03-21
 risk: R3
 tags: [playbook, backend, storage, uploads, media, security]
-sources: []
+sources:
+  - https://uploadthing.com/pricing
+  - https://docs.uploadthing.com/getting-started/appdir
+  - https://docs.uploadthing.com/v7
+  - https://developers.cloudflare.com/r2/pricing/
+  - https://developers.cloudflare.com/r2/api/s3/api/
+  - https://developers.cloudflare.com/r2/buckets/bucket-locks/
+  - https://cloudinary.com/pricing
+  - https://cloudinary.com/documentation/billing_and_plans
 ---
 
 # File Upload and Storage Integration
@@ -40,14 +48,15 @@ Upload authorization happens in the File Router's middleware, not in the browser
 
 | Name | Exposure | Purpose |
 |---|---|---|
-| `UPLOADTHING_TOKEN` / `UPLOADTHING_SECRET` | Server secret | UploadThing authentication |
-| `UPLOADTHING_APP_ID` | Server config | UploadThing application identification |
+| `UPLOADTHING_TOKEN` | Server secret | UploadThing v7 authentication. Single server secret: a base64-encoded JSON object containing app ID, region, and API key, because v7 generates presigned URLs on your server. |
+| `UPLOADTHING_SECRET` | Deprecated v6 server secret | Legacy v6 API key. Existing teams must migrate to `UPLOADTHING_TOKEN`. |
+| `UPLOADTHING_APP_ID` | Deprecated v6 server config | Legacy v6 application identification. Existing teams must migrate to `UPLOADTHING_TOKEN`. |
 | `R2_ACCOUNT_ID` | Server config | R2 account endpoint |
 | `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | Server secret | R2 S3-compatible authentication |
 | `R2_BUCKET` | Server config | R2 bucket for public assets |
 | `R2_PUBLIC_DOMAIN` | Public config | Custom domain serving public assets |
 
-For UploadThing: define a File Router with type, size, and count limits plus auth middleware (for example Clerk), an API route, an upload button or dropzone, and an `onUploadComplete` handler that saves metadata to Neon. For R2: use the S3-compatible SDK with the account endpoint, presigned URLs for uploads, a Workers binding where applicable, and a public custom domain for delivery.
+For UploadThing v7: set `UPLOADTHING_TOKEN` as the single server secret ([App Router setup](https://docs.uploadthing.com/getting-started/appdir), [v7 migration](https://docs.uploadthing.com/v7)). `UPLOADTHING_SECRET` and `UPLOADTHING_APP_ID` are deprecated v6 variables; migrate existing deployments. Define a File Router with type, size, and count limits plus auth middleware (for example Clerk), an API route, an upload button or dropzone, and an `onUploadComplete` handler that saves metadata to Neon. For R2: use the S3-compatible SDK with the account endpoint, presigned URLs for uploads, a Workers binding where applicable, and a public custom domain for delivery.
 
 ## Integration Rules
 
@@ -55,13 +64,19 @@ For UploadThing: define a File Router with type, size, and count limits plus aut
 - Validate type, size, and count in the File Router or presigned-URL policy, and re-validate on completion. Do not trust the browser's file extension.
 - Delete from the storage provider when the app record is deleted. An orphaned file in UploadThing or R2 is a retention and privacy leak.
 - Serve public assets from R2's custom domain, not through the app, so delivery does not consume Vercel function invocations or egress.
-- Use Cloudinary only for transforms: upload, transformation URL parameters, SDK, and eager variants, with a paid plan and a cache strategy before production video. The free plan has no paid overage path in secondary accounts — an account suspends when credits run out — so do not use Cloudinary as the sole origin for high-traffic video on free.
-- Do not assume every S3 feature works on R2. Object Lock, Intelligent-Tiering, and replication gaps are reported in secondary accounts; check the feature the app actually needs.
+- Use Cloudinary only for transforms: upload, transformation URL parameters, SDK, and eager variants, with a paid plan and a cache strategy before production video. Verified 2026-12-21 from [Cloudinary billing and plans](https://cloudinary.com/documentation/billing_and_plans) (last updated 2026-12-15): when base-plan credits are exceeded, Cloudinary sends email notifications and upgrade prompts, then eventually auto-disables the account if the overage stays unaddressed. Add-ons with usage quotas hit a hard stop immediately when exhausted. Do not use Cloudinary as the sole origin for high-traffic video on Free.
+- Do not assume every S3 feature works on R2. Verified 2026-12-21 from [R2 S3 API compatibility](https://developers.cloudflare.com/r2/api/s3/api/): `PutObjectLockConfiguration`, `PutBucketIntelligentTieringConfiguration`, `PutBucketReplication`, `PutBucketVersioning`, and bucket ACLs (`GetBucketAcl` / `PutBucketAcl`) are not implemented. R2 provides native [Bucket locks](https://developers.cloudflare.com/r2/buckets/bucket-locks/) via the dashboard, `cf r2 buckets locks`, or Wrangler for object retention and immutability. Check the feature the app actually needs.
 - Watch operations billing on R2: operations are billed, so chatty small-file workloads can dominate cost even with zero egress.
 
 ## Cost Shape
 
-UploadThing: Secondary, not vendor-verified in the research run — Free 2GB; $10 per month for 100GB, $25 per month for 250GB, $0.08 per GB over. Check uploadthing.com/pricing. R2: Secondary, corroborated — $0.015 per GB-month Standard, $0.01 infrequent access, Class A $4.50 per million, Class B $0.36 per million, free 10GB and 1M Class A and 10M Class B operations, zero egress. Check Cloudflare R2 pricing. Cloudinary: Verified (vendor pricing page) — Free 25 credits per month; Plus $99 per month ($89 annual) for 225 credits; 1 credit = 1,000 transforms, or 1GB storage, or 1GB image bandwidth (2GB video bandwidth on paid).
+Verified 2026-12-21 from vendor primary sources. Recheck before an ADR is accepted.
+
+UploadThing ([pricing](https://uploadthing.com/pricing)): Free 2GB App (`$0/mo`, 2 GB storage shared across all apps, 7-day audit log retention, unlimited uploads and downloads); 100GB App (`$10/mo`, 100 GB storage, 30-day audit log retention, Regions, Private Files); Usage-based (`$25/mo` for 250 GB included storage, 30-day audit log retention, `$0.08/GB` over 250 GB). Private Files and Regions require a paid plan.
+
+Cloudflare R2 ([pricing](https://developers.cloudflare.com/r2/pricing/)): Standard storage is changing from `$0.015/GB-month` to `$0.0185/GB-month`. New pay-as-you-go subscriptions starting on or after 2027-01-01 pay `$0.0185/GB-month` immediately. Existing PAYG subscriptions started before 2027-01-01 keep `$0.015/GB-month` until 2027-03-15, then move to `$0.0185/GB-month`. Contract customers keep contract rates until renewal. Standard rates: Class A `$4.50/M`, Class B `$0.36/M`, zero egress, first 100,000 buckets included plus `$0.10` per additional bucket per month. Infrequent Access: `$0.01/GB-month` storage, with minimum storage duration billed even if the object is deleted or moved early; Class A `$9.00/M`; Class B `$0.90/M`; data retrieval `$0.01/GB`; zero egress. Free tier: 10 GB-month storage, 1M Class A, and 10M Class B per month, and it applies only to Standard storage, not Infrequent Access. Cloudflare rounds usage up to the next billing unit (for example, 1.1 GB-month bills as 2 GB-month; 1,000,001 operations bill as 2M operations).
+
+Cloudinary ([pricing](https://cloudinary.com/pricing), [billing and plans](https://cloudinary.com/documentation/billing_and_plans), last updated 2026-12-15): Free (`$0`, 25 monthly credits, no credit card required); Plus (`$99/mo` or `$89/mo` yearly, 225 monthly credits); Advanced (`$249/mo` or `$224/mo` yearly, 600 monthly credits); plus Advanced Extra and Pro PAYG (fixed monthly payment plus included credit quota plus overage billing). 1 credit = 1,000 transformations, OR 1 GB storage, OR 1 GB image bandwidth, OR 1 GB video bandwidth on Free (2 GB video bandwidth on self-service paid plans). Transformations and bandwidth use a rolling 30-day window; storage is measured as current total.
 
 ## Verification
 
@@ -70,3 +85,12 @@ Before production use, verify in an isolated project: an authorized upload succe
 ## Rollback and Recovery
 
 If uploads break, disable the upload button with a clear message rather than accepting files that go nowhere. If a storage credential is exposed, rotate it, re-scope presigned URLs, and audit which files were uploaded or served under the exposed credential.
+
+## Re-Review Triggers
+
+- UploadThing SDK major version, `UPLOADTHING_TOKEN` format, or File Router and auth middleware change
+- R2 Standard storage effective-date transitions (2027-01-01 for new PAYG; 2027-03-15 for existing PAYG), Class A/B, Infrequent Access, free-tier, or billable-unit rounding change
+- R2 S3 API compatibility change, including Object Lock, versioning, replication, Intelligent-Tiering, or bucket ACL support, or Bucket locks behavior change
+- Cloudinary credit conversion, plan, overage, add-on quota, or rolling-window billing change
+- New upload types, file-size or count limits, public-asset policy, retention, or deletion-flow change
+- Credential leak, unauthorized upload, orphaned object, or unexpected storage or operations cost
