@@ -1,11 +1,11 @@
 # Data Retention and Deletion Evidence
 
-Verified: 2026-10-22
+Verified: 2026-10-22. Privacy Framework 1.1 status re-checked 2026-12-14. The other bullets were not re-fetched on that date.
 
 ## Current Standards and Guidance
 
 - [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final) is the final September 2025 media-sanitization guide, superseding Rev. 1. It addresses a sanitization program and rendering access to target data on media infeasible for a chosen effort level; it is not an application-record retention schedule.
-- [NIST Privacy Framework 1.1 project](https://www.nist.gov/privacy-framework/new-projects/privacy-framework-version-11) still labels Version 1.1 an initial public draft and “coming soon” as of verification. Use final Privacy Framework 1.0 or the draft only with its status stated; do not present 1.1 as final.
+- [NIST Privacy Framework 1.1](https://csrc.nist.gov/pubs/cswp/40/nist-privacy-framework-11/final) (CSWP 40, published 2026-12-08, accessed 2026-12-14) is final. The earlier project page that called 1.1 an initial public draft is no longer the status to cite. Use 1.1 as the current voluntary privacy-risk framework and keep 1.0 only when comparing what changed. It is not a retention schedule and it is not a statute.
 - [European Commission GDPR principles](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en) includes purpose limitation, data minimization, and storage limitation. Applicability, lawful basis, exceptions, rights, and exact retention need qualified legal review.
 - [UK ICO storage limitation guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/) distinguishes deletion, offline storage, anonymization, pseudonymization, backups, review, and justified retention. It is UK regulatory guidance, not a universal technical standard.
 - [OWASP Logging Vocabulary](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html) recommends recording sensitive deletion without copying the deleted contents into the log and disposing of retained copies according to policy. Use the broader audit-log design for integrity and access.

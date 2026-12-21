@@ -41,8 +41,9 @@ Create a reproducible, least-privilege mobile release path that protects long-li
 
 - Plan for Apple rejecting roughly one in four submissions (2025 figures): keep a rejection-response round in the schedule and never treat first submission as the release date.
 - New Google Play personal accounts need a closed test with at least 12 testers for 14 days before production access; schedule that window before the first public release.
-- Google Play requires targeting API level 36 from 31 August 2026; confirm the target SDK in the release artifact before submission.
-- Apple requires building with Xcode 26 and the iOS 26 SDK. [unverified — the iOS 26 SDK requirement detail after 9 September 2026 was not confirmed against developer.apple.com; verify before relying on it.] The date of Apple's most recent guideline update is likewise unverified in this research (16 October 2026 vs 8 June 2026 in different secondary sources); confirm on developer.apple.com.
+- Google Play requires new apps and updates to target API level 36 (Wear OS and Automotive OS: 35; Android TV and XR: 34) from 31 August 2026; the optional extension to 1 November 2026 has passed. Confirm the target SDK in the release artifact before submission. Verified 2026-12-10 on the [Android Developers target API page](https://developer.android.com/google/play/requirements/target-sdk).
+- Apple requires Xcode 26 or later with an iOS 26-generation SDK for App Store Connect uploads since 28 April 2026, and since 9 September 2026 iOS and iPadOS uploads must target iOS 13 or later. Verified 2026-12-10 on Apple's [Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/). The App Review Guidelines page showed "Last Updated: October 16, 2026" on the same date.
+- Apps that bill through Google Play must also keep the Play Billing Library on a supported version: version 7 and lower no longer ship new apps or updates after 31 August 2026 (extension to 1 November 2026 has passed), and version 8 is supported until 31 August 2027. See [Mobile In-App Purchase Design](../mobile-in-app-purchase-design/SKILL.md).
 - Re-verify every figure above against the official store pages immediately before submission; see [App Store Policy Readiness](../app-store-policy-readiness/SKILL.md).
 
 ## Required Output
