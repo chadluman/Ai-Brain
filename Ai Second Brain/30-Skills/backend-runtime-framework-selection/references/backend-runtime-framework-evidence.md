@@ -1,6 +1,6 @@
 # Backend Runtime and Framework Evidence
 
-Verified: 2026-10-21
+Verified: 2026-10-21. The Node.js snapshot below was checked 2026-12-14. The other lifecycle links were not re-fetched on that date.
 
 ## Runtime Lifecycle Sources
 
@@ -10,6 +10,17 @@ Verified: 2026-10-21
 - [Go release history and policy](https://go.dev/doc/devel/release) states that a major Go release is supported until two newer major releases exist and records security and bug-fix releases.
 - [Rust platform support](https://doc.rust-lang.org/rustc/platform-support.html) defines target support tiers and their build, test, host-tool, and guarantee differences. It does not provide a long-term support branch.
 - [Oracle Java SE support roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) documents Oracle JDK support and licensing timelines. Other OpenJDK distributions have separate support and license terms and must be evaluated independently.
+
+## Node.js Snapshot (accessed 2026-12-14)
+
+The [Node.js releases page](https://nodejs.org/en/about/previous-releases) says production applications should use Active LTS or Maintenance LTS. On that page, accessed 2026-12-14:
+
+- Node.js 26 (Lithium) is LTS. The [26.13.0 release note](https://nodejs.org/en/blog/release/v26.13.0) (2026-10-28) says 26 entered LTS that day and will receive updates through the end of April 2029.
+- Node.js 24 and 22 are also listed as LTS. Read the release schedule for their exact end dates before writing them into an ADR. This check did not copy an end date for either line.
+- Node.js 20 and 25 are EOL. Do not select them for new production work.
+- Node.js 27 is Alpha. It is not a production line.
+
+[Evolving the Node.js release schedule](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule) (2026-03-10) says that, starting with Node.js 27, there is one major per year and every major becomes LTS after its Current phase. Node.js 26 is the last line under the previous odd/even model. The post says the schedule can still change and points at `schedule.json` as the current support record.
 
 ## Interpretation Boundaries
 
