@@ -28,8 +28,8 @@ Identify user populations, account lifecycle, data and action sensitivity, abuse
 
 ## Current Direction (2026)
 
-- Treat passkeys as the primary login where platform and browser support allow, with a fallback authenticator and a recovery path designed alongside them — not added as an afterthought. Record which populations or devices cannot use passkeys and what they use instead.
-- Treat OAuth 2.1 as the current direction for delegated authorization: PKCE mandatory, with the implicit and resource-owner-password flows removed. [Unverified: the final IETF status of OAuth 2.1 was unverified at the time of the 2026 research — confirm the current status before citing it as final.] See [OAuth and OpenID Connect Integration Security](../oauth-oidc-integration-security/SKILL.md) for the integration side.
+- Treat passkeys as the primary login where platform and browser support allow, with a fallback authenticator and a recovery path designed alongside them — not added as an afterthought. Record which populations or devices cannot use passkeys and what they use instead. Once passkeys are chosen, implement them with [Passkey and WebAuthn Implementation](../passkey-webauthn-implementation/SKILL.md).
+- Treat OAuth 2.1 as the current direction for delegated authorization: PKCE mandatory, with the implicit and resource-owner-password flows removed. As verified on 2026-12-10, OAuth 2.1 is still an IETF Internet-Draft (working-group document `draft-ietf-oauth-v2-1-17`, updated 2026-10-30), not an RFC. Cite RFC 6749 with the [OAuth 2.0 Security BCP, RFC 9700](https://www.rfc-editor.org/rfc/rfc9700.html) as the normative baseline, and cite OAuth 2.1 only as a draft. See [OAuth and OpenID Connect Integration Security](../oauth-oidc-integration-security/SKILL.md) for the integration side.
 - Keep access tokens short-lived: JWT access tokens with a 5–15 minute lifetime, paired with rotating refresh tokens stored in HttpOnly cookies rather than readable client storage. See [Session and Cookie Security](../session-cookie-security/SKILL.md) for the session side.
 
 ## Safety and Permission Boundaries
