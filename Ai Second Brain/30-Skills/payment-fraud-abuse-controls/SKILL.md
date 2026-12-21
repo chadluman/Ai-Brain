@@ -1,6 +1,6 @@
 ---
 name: payment-fraud-abuse-controls
-description: Design or review layered controls for account takeover, card testing, stolen instruments, promotion abuse, refund abuse, chargebacks, and marketplace payment abuse. Use when a commerce flow needs risk signals, challenge policy, manual review, monitoring, and false-positive safeguards; do not use it to conduct investigations or make legal compliance claims.
+description: "Use when a commerce flow needs layered controls for account takeover, card testing, stolen instruments, promo/refund abuse, chargebacks, or marketplace abuse: risk signals, challenges, and review."
 ---
 
 # Payment Fraud and Abuse Controls

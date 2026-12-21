@@ -1,6 +1,6 @@
 ---
 name: test-strategy-design
-description: Design or review a risk-based software test strategy spanning specifications, unit, integration, contract, browser, end-to-end, accessibility, security, performance, resilience, migration, and release evidence. Use when deciding what to test, at which boundary, with which data and environments; do not equate coverage or a passing suite with product correctness.
+description: Use when designing a risk-based test strategy across unit, integration, contract, browser, E2E, a11y, security, performance, resilience, migration, and release evidence.
 ---
 
 # Test Strategy Design

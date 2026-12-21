@@ -1,6 +1,6 @@
 ---
 name: cryptography-key-management
-description: Design or review application cryptography and key management across data classification, algorithms, libraries, key hierarchy, storage, access, rotation, recovery, compromise, deletion, crypto agility, and post-quantum migration. Use when encryption, signing, hashing, token protection, or managed key services are material; do not invent cryptographic primitives.
+description: Use when encryption, signing, hashing, token protection, or KMS is material, covering data classification, algorithms, key hierarchy, storage, rotation, compromise recovery, and crypto agility.
 ---
 
 # Cryptography and Key Management

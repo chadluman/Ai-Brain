@@ -1,6 +1,6 @@
 ---
 name: cache-consistency-design
-description: Design or review browser, CDN, reverse-proxy, application, database, and computed-result caching with explicit keys, freshness, validation, invalidation, tenant safety, stampede control, observability, and fallback. Use when caching could improve latency, availability, or cost; do not cache merely because a platform offers it.
+description: Use when designing browser, CDN, reverse-proxy, app, or DB caching to improve latency or cost, covering keys, freshness, validation, invalidation, tenant safety, stampedes, and fallback.
 ---
 
 # Cache and Consistency Design

@@ -1,6 +1,6 @@
 ---
 name: faux-product-ui-design
-description: Design a faux product UI — a still illustration or a short animated demo with a cursor — that reads as a real product, for a marketing page, feature card, docs hero, or product shot. Use whenever someone wants a mocked or fake UI, a product demo or walkthrough animation, a hero or feature-card illustration of an app, or an animated cursor doing one thing in an interface, even if they never say "faux UI". Do not use for the product itself, for screenshots of real user data, or for anything that must show live state.
+description: Use when creating a mocked/faux product UI, hero illustration, feature card, or short animated cursor walkthrough demo for marketing or docs (not live product UI or real user data).
 ---
 
 # Faux Product UI Design

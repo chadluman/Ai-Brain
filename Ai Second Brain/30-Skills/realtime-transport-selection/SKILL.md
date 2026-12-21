@@ -1,6 +1,6 @@
 ---
 name: realtime-transport-selection
-description: Select or review polling, long polling, server-sent events, WebSocket, WebTransport, WebRTC, webhook, or push-notification communication for live web and mobile features. Use when update direction, latency, ordering, reliability, media, scale, or reconnect behavior matters; do not choose a persistent connection by fashion alone.
+description: Use when choosing polling, long polling, SSE, WebSocket, WebTransport, WebRTC, webhooks, or push notifications for live web/mobile features based on direction, latency, ordering, scale, and reconnects.
 ---
 
 # Realtime Transport Selection

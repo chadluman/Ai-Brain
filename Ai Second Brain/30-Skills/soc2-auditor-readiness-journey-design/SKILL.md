@@ -1,6 +1,6 @@
 ---
 name: soc2-auditor-readiness-journey-design
-description: Run the SOC 2 journey end to end for a small team: readiness assessment, auditor selection from licensed CPA firms only, the Type I bridge versus Type II observation period, report delivery and bridge letters, annual maintenance, and the customer trust pack that unblocks diligence before a full audit exists. Use when planning any SOC 2 effort or answering buyers who ask for a report; do not use to budget from third-party cost ranges, and never engage a readiness firm as the auditor for the same engagement.
+description: "Use when planning an end-to-end SOC 2 journey or answering buyer diligence: readiness assessment, licensed CPA auditor selection, Type I vs Type II observation, bridge letters, and customer trust packs."
 ---
 
 # SOC 2 Auditor Readiness Journey Design

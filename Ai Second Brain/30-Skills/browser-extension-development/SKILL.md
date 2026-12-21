@@ -1,6 +1,6 @@
 ---
 name: browser-extension-development
-description: Design and build a browser extension for Chrome, Edge, Firefox, or Safari, covering manifest, permissions, content scripts, background work, storage, and store review. Use when the product itself is a browser extension; do not use for evaluating someone else's extension, which is covered by Developer Extension Evaluation, or for admitting third-party scripts to a website, which is covered by Third-Party Script Governance.
+description: Use when building a browser extension for Chrome, Edge, Firefox, or Safari, covering Manifest V3, permissions, content scripts, background service workers, storage, and store review.
 ---
 
 # Browser Extension Development

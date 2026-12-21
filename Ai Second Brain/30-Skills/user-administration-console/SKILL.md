@@ -1,6 +1,6 @@
 ---
 name: user-administration-console
-description: Design or review staff and tenant-admin consoles for finding users, inspecting account and membership state, changing roles or access, handling restrictions, and running safe bulk operations. Use for privileged user-management interfaces; use account-management-experience for end-user self-service settings.
+description: Use when designing privileged staff or tenant-admin consoles to find users, inspect account/membership state, change roles or access, manage restrictions, and run safe bulk operations.
 ---
 
 # User Administration Console

@@ -1,6 +1,6 @@
 ---
 name: backup-disaster-recovery
-description: Design and verify backup, restoration, continuity, and disaster-recovery plans for application data and critical configuration. Use when defining RPO/RTO, reviewing managed backup claims, planning ransomware resilience, or testing recovery; never restore over real data without explicit authorization.
+description: "Use when designing or verifying backup, restore, continuity, and disaster-recovery plans: RPO/RTO, managed backup claims, ransomware resilience, and safe recovery testing."
 ---
 
 # Backup and Disaster Recovery

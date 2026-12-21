@@ -1,6 +1,6 @@
 ---
 name: background-job-queue-design
-description: Design or review asynchronous background jobs, queues, workers, retries, scheduling, backpressure, idempotency, dead-letter handling, and operational recovery. Use when work must outlive a request, absorb bursts, or retry independently; do not use when a synchronous operation is simpler and meets the requirement.
+description: Use when work must outlive a request, absorb bursts, or retry independently, covering asynchronous queues, workers, retries, scheduling, backpressure, idempotency, dead letters, and recovery.
 ---
 
 # Background Job and Queue Design

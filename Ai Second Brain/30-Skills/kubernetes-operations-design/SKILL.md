@@ -1,6 +1,6 @@
 ---
 name: kubernetes-operations-design
-description: Design, review, or operate production web and backend workloads on Kubernetes, including Deployments, StatefulSets, Services, probes, resource requests and limits, autoscaling, ConfigMaps and external Secrets, Helm or Kustomize packaging, RBAC, NetworkPolicies, rollouts, and pod debugging. Use when a project already runs on or has selected Kubernetes; use hosting-runtime-selection first to decide whether Kubernetes is warranted.
+description: "Use when operating production workloads on Kubernetes: Deployments, StatefulSets, Services, probes, resource limits/HPA, ConfigMaps/external Secrets, Helm/Kustomize, RBAC, NetworkPolicies, and debugging."
 ---
 
 # Kubernetes Operations Design

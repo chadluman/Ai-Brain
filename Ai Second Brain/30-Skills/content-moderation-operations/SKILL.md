@@ -1,6 +1,6 @@
 ---
 name: content-moderation-operations
-description: Design or review user-generated and AI-generated content policy, detection, reporting, blocking, enforcement, appeals, transparency, moderator safety, and incident handling. Use when users can publish, message, upload, review, stream, or generate content visible to others; do not use it to make legal determinations or perform covert surveillance.
+description: Use when users publish, message, upload, review, stream, or generate visible content, covering UGC/AI moderation policy, detection, reporting, blocking, enforcement, appeals, and moderator safety.
 ---
 
 # Content Moderation Operations

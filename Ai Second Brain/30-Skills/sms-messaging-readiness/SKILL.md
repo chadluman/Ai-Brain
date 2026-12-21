@@ -1,6 +1,6 @@
 ---
 name: sms-messaging-readiness
-description: Design or review application-to-person SMS and MMS messaging across consent, sender registration, carrier rules, opt-out, quiet hours, segmentation, delivery, security, abuse, cost, and fallback. Use when a product plans notifications, marketing, support, or verification by text; do not use it as legal approval or to send production messages.
+description: "Use when planning A2P SMS/MMS notifications, marketing, support, or OTP verification: consent, sender registration, carrier rules, opt-out, quiet hours, segmentation, delivery, abuse, cost, and fallback."
 ---
 
 # SMS Messaging Readiness

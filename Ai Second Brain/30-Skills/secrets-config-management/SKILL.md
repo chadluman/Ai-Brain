@@ -1,6 +1,6 @@
 ---
 name: secrets-config-management
-description: Design or review application configuration, secret inventory, workload credentials, storage, injection, rotation, revocation, detection, auditing, and emergency recovery across local, CI, staging, and production environments. Use when systems need credentials or environment-specific settings; never store secret values in the vault.
+description: "Use when systems need credentials or environment-specific config across local, CI, staging, and production: secret inventory, workload identities, storage, injection, rotation, revocation, and auditing."
 ---
 
 # Secrets and Configuration Management

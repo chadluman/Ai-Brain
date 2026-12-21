@@ -1,6 +1,6 @@
 ---
 name: soc2-evidence-operations-design
-description: Operate the evidence discipline a SOC 2 Type II audit is actually won or lost on: timestamped, indexed, never-backdated evidence organised by criterion, a calendar cadence for quarterly and monthly artefacts, and a prepared-by-client index an auditor can sample from. Use for any SOC 2 observation period and for the practice period before it; do not use to reconstruct missing evidence after the fact, and never backdate an artefact.
+description: "Use when operating a SOC 2 Type II observation or practice period: timestamped, indexed, never-backdated evidence by criterion, monthly/quarterly cadence, and an auditor-ready PBC index."
 ---
 
 # SOC 2 Evidence Operations Design

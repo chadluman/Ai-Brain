@@ -1,6 +1,6 @@
 ---
 name: api-abuse-resource-controls
-description: Design or review API quotas, admission, rate and concurrency limits, cost and resource bounds, automation defenses, sensitive-flow controls, fair-use behavior, client feedback, and abuse operations. Use when an API or business flow can be exhausted or automated harmfully; do not treat a single per-IP rate limit as complete protection.
+description: Use when an API or sensitive business flow can be exhausted or automated harmfully, covering quotas, rate/concurrency limits, cost bounds, bot defenses, client feedback, and abuse operations.
 ---
 
 # API Abuse and Resource Controls

@@ -1,6 +1,6 @@
 ---
 name: dependency-upgrade-operations
-description: Operate routine, major, security, deprecation, runtime, container-base, CI-action, and transitive dependency upgrades after initial asset approval. Use when designing update cadence, automation, compatibility evidence, rollout, rollback, or removal without allowing update bots to merge on trust alone.
+description: "Use when operating routine, major, security, runtime, container-base, CI-action, or transitive dependency upgrades: cadence, compatibility evidence, rollout, rollback, and safe bot controls."
 ---
 
 # Dependency Upgrade Operations

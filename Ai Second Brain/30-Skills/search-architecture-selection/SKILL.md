@@ -1,6 +1,6 @@
 ---
 name: search-architecture-selection
-description: Select or review exact, full-text, faceted, autocomplete, geospatial, vector, semantic, or hybrid search architecture, including indexing, relevance evaluation, authorization, freshness, deletion, scaling, and migration. Use when users must find domain records or content; do not add a dedicated search service before database search is proven insufficient.
+description: "Use when users must find domain records or content: choosing exact, full-text, faceted, autocomplete, geospatial, vector, semantic, or hybrid search with indexing, relevance evals, ACLs, and scaling."
 ---
 
 # Search Architecture Selection

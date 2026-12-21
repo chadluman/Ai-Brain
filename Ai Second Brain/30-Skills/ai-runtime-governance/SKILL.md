@@ -1,6 +1,6 @@
 ---
 name: ai-runtime-governance
-description: Operate an AI feature in production across version control, telemetry, privacy, latency, availability, token and cost budgets, rate limits, fallbacks, provider changes, canaries, incidents, user recourse, and retirement. Use after architecture and evaluation thresholds exist; do not collect prompts or outputs by default merely for observability.
+description: Use when operating an AI feature in production across versioning, telemetry, privacy, latency, token/cost budgets, rate limits, fallbacks, provider changes, canaries, incidents, and retirement.
 ---
 
 # AI Runtime Governance

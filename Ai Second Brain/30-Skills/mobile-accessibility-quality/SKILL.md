@@ -1,6 +1,6 @@
 ---
 name: mobile-accessibility-quality
-description: Plan or review accessibility and interaction quality for native or cross-platform iOS and Android journeys using platform semantics, assistive technologies, adaptive text, input alternatives, automated checks, and user testing. Use before release or when designing mobile screens, components, media, gestures, or navigation.
+description: "Use when designing or reviewing native/cross-platform iOS and Android screens, gestures, media, or navigation for accessibility: platform semantics, assistive tech, adaptive text, and user testing."
 ---
 
 # Mobile Accessibility Quality

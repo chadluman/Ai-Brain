@@ -1,6 +1,6 @@
 ---
 name: rag-document-chat-design
-description: Build document chat over your own documents — ingest and chunk, choose the vector store, run hybrid search plus reranking, show app-constructed citations, enforce permissions at retrieval time, and measure recall and faithfulness. Use when an AI answer must be grounded in documents the user can check.
+description: "Use when building document chat grounded in user-verifiable docs: ingestion/chunking, vector store choice, hybrid search + reranking, app-constructed citations, retrieval-time ACLs, and recall/faithfulness evals."
 ---
 
 # RAG Document Chat Design

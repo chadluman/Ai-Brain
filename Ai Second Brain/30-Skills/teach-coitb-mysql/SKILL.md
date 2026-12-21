@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-mysql
-description: Prepare learners for the COITB MySQL Backend Developer certification while teaching practical, relational database design and SQL through projects, diagnostics, original practice questions, and evidence-based readiness reviews. Use for COITB MySQL exam preparation; do not reproduce protected exam items or present curriculum topics as official COITB domain weights.
+description: Use when preparing learners for the COITB MySQL Backend Developer certification with relational database design and SQL projects, diagnostics, original practice questions, and readiness reviews.
 ---
 
 # Teach COITB MySQL

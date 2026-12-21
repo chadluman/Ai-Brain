@@ -1,6 +1,6 @@
 ---
 name: ai-agent-workflow-design
-description: Structure a multi-step AI task as a loop or a graph with state, stopping conditions, and human approval, so an agent can do useful work without running forever or taking an irreversible step alone. Use when an AI feature needs more than one model call or tool call; do not use for a single prompt or structured output, which is covered by AI Prompt Structured Output Design, or for tool safety alone, which is covered by Agent Tool Safety.
+description: Use when a multi-step AI task needs more than one model or tool call, structuring loops or graphs with state, stopping conditions, and human approvals without runaway or irreversible actions.
 ---
 
 # AI Agent Workflow Design

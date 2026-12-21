@@ -1,6 +1,6 @@
 ---
 name: web-discoverability-seo
-description: Research, plan, or review organic-search discoverability for public web content, including query opportunities, content quality, crawlability, indexing, metadata, canonical URLs, structured data, rendering, and measurement. Use when qualified organic traffic or ranking improvement is a product goal; do not promise rankings or evade research-access controls.
+description: "Use when improving organic search discoverability for public web content: query research, content quality, crawlability, indexing, metadata, canonicals, structured data, rendering, and measurement."
 ---
 
 # Web Discoverability and SEO

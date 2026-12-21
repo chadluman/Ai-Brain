@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-certification-pathway
-description: Plan a learner's path across COITB's stackable certifications, in COITB's recommended sequence, using the individual COITB exam-preparation skills for each credential. Use for ordering credentials, checking prerequisites, and judging readiness across exams; do not use it as a substitute for an individual exam's preparation skill, and do not reproduce protected exam items.
+description: "Use when planning a learner's sequence across COITB's stackable certifications: ordering credentials, checking prerequisites, and assessing cross-exam readiness using individual exam skills."
 ---
 
 # Teach COITB Certification Pathway

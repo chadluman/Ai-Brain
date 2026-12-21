@@ -1,6 +1,6 @@
 ---
 name: event-driven-system-design
-description: Design or review domain events, commands, event streams, schemas, producers, consumers, brokers, replay, ordering, delivery, compatibility, and recovery across an application. Use when asynchronous communication spans services or bounded modules; do not use a broker merely to avoid defining ownership or transactions.
+description: "Use when asynchronous communication spans services or bounded modules: domain events, commands, streams, schemas, producers, consumers, brokers, replay, ordering, delivery guarantees, and recovery."
 ---
 
 # Event-Driven System Design

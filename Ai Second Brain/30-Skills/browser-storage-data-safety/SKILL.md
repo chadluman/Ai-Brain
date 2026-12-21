@@ -1,6 +1,6 @@
 ---
 name: browser-storage-data-safety
-description: Design or review cookies, Web Storage, IndexedDB, Cache Storage, origin-private files, and other browser persistence for web applications. Use when client data must survive navigation, reload, offline use, or multiple tabs; do not treat browser storage as authoritative, secret, durable, or unlimited.
+description: Use when client data must persist across navigation, reloads, offline use, or tabs, covering cookies, Web Storage, IndexedDB, Cache Storage, OPFS, and safety limits.
 ---
 
 # Browser Storage Data Safety

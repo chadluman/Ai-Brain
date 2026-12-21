@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-technical-sales
-description: Prepare learners for the COITB Technical Sales Specialist certification while teaching practical technical selling through scenarios, diagnostics, original practice questions, and evidence-based readiness reviews. Use for COITB technical sales exam preparation; do not reproduce protected exam items, present curriculum topics as official COITB domain weights, or invent exam logistics COITB has not published on the sources checked.
+description: Use when preparing learners for the COITB Technical Sales Specialist certification with practical selling scenarios, diagnostics, original practice questions, and evidence-based readiness reviews.
 ---
 
 # Teach COITB Technical Sales

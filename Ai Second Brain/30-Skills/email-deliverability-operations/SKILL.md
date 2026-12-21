@@ -1,6 +1,6 @@
 ---
 name: email-deliverability-operations
-description: Design or troubleshoot an outbound-email program across sending identities, SPF, DKIM, DMARC, DNS, consent, suppression, bounce and complaint handling, reputation, and provider migration. Use when transactional, security, or marketing email must reach recipients reliably; do not use for writing an individual message or sending a campaign without authorization.
+description: "Use when transactional, security, or marketing email must reach inboxes reliably: sending identities, SPF/DKIM/DMARC, DNS, consent, suppression, bounce/complaint handling, reputation, and migration."
 ---
 
 # Email Deliverability Operations

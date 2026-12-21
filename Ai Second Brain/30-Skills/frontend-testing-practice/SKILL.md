@@ -1,6 +1,6 @@
 ---
 name: frontend-testing-practice
-description: Implement and maintain practical frontend automated tests using Vitest or Jest with React Testing Library, Mock Service Worker (MSW), Playwright end-to-end tests, automated axe accessibility assertions, visual regression checks, and CI sharding with trace/artifact capture. Use when writing or hardening frontend test suites; use test-strategy-design first for overall test-pyramid allocation.
+description: "Use when writing or hardening frontend test suites: Vitest/Jest + React Testing Library, MSW mocking, Playwright E2E, axe accessibility assertions, visual regression, and CI sharding/traces."
 ---
 
 # Frontend Testing Practice

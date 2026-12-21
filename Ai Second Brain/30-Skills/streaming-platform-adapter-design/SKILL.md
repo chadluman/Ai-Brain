@@ -1,6 +1,6 @@
 ---
 name: streaming-platform-adapter-design
-description: Ingest live events from a streaming platform through its authorized API only, normalizing them into one internal event shape, so adding a platform does not rewrite alerts, overlays, or dashboards. Use when a product reads chat, follows, subscriptions, donations, or stream status from a platform the user authorized; do not use for scraping, screen capture, or unauthenticated polling of a platform, which this skill forbids.
+description: Use when ingesting authorized live events (chat, follows, subs, donations, status) from streaming platforms via official APIs into one normalized internal event shape without scraping.
 ---
 
 # Streaming Platform Adapter Design

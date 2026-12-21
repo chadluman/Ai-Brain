@@ -1,6 +1,6 @@
 ---
 name: ai-assisted-development-workflow
-description: Establish or review day-to-day software engineering workflows using AI coding agents (such as Cursor, Claude Code, GitHub Copilot, and Codex), including repository instruction files (AGENTS.md), scoped context loading, plan-before-code, deterministic test/lint/typecheck verification loops, human review gates for AI-generated code, prompt-injection and secret-leak prevention, and architecture-drift control. Use for everyday AI-assisted coding workflows; use coding-agent-rebuild-operations for full autonomous rebuild pipelines.
+description: "Use when setting up day-to-day coding workflows with AI agents (Cursor, Claude Code, Copilot, Codex): AGENTS.md, scoped context, plan-before-code, verification loops, review gates, and secret hygiene."
 ---
 
 # AI-Assisted Development Workflow

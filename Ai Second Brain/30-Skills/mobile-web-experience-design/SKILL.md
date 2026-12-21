@@ -1,6 +1,6 @@
 ---
 name: mobile-web-experience-design
-description: Design web experiences specifically for iOS Safari, Android Chrome, and in-app browsers, covering viewport, touch, safe areas, install, push, storage, and platform quirks. Use when a web product must work well on phones, not just shrink a desktop layout; do not use for support policy alone, which is covered by Web Platform Compatibility, or for native apps, which are covered by Mobile Stack Selection.
+description: "Use when designing web products specifically for iOS Safari, Android Chrome, and in-app browsers: viewport, touch, safe areas, PWA install, push, storage, and mobile browser quirks."
 ---
 
 # Mobile Web Experience Design

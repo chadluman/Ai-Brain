@@ -1,6 +1,6 @@
 ---
 name: full-stack-type-safety
-description: Keep client and server types in agreement for a full-stack web project, using shared schemas and runtime validation so a type change cannot silently break the other side. Use when a frontend and backend share data shapes, forms, or API payloads; do not use for public API contract design alone, which is covered by API Contract Design.
+description: Use when frontend and backend share data shapes, forms, or API payloads—enforcing end-to-end TypeScript safety with shared schemas and runtime validation so changes cannot silently break either side.
 ---
 
 # Full Stack Type Safety

@@ -1,6 +1,6 @@
 ---
 name: mobile-security-privacy
-description: Threat-model and review security and privacy controls for iOS, Android, or cross-platform mobile apps across local storage, credentials, network traffic, platform interaction, permissions, WebViews, logs, backups, screenshots, resilience, and data declarations. Use before release or when adding sensitive data, native capabilities, or third-party SDKs.
+description: "Use when threat-modeling or reviewing iOS, Android, or cross-platform mobile apps before release or when adding sensitive data/SDKs: storage, credentials, network, permissions, WebViews, logs, and privacy."
 ---
 
 # Mobile Security and Privacy

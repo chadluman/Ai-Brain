@@ -1,6 +1,6 @@
 ---
 name: privacy-data-governance
-description: Design or review personal-data collection, purpose, minimization, consent or other authority, retention, user controls, vendor sharing, analytics, deletion, export, and privacy verification for web and mobile products. Use when a feature can identify, profile, track, infer about, or materially affect a person; do not treat it as legal advice.
+description: "Use when a web or mobile feature collects, profiles, tracks, or infers personal data: purpose limitation, minimization, consent/authority, retention, user controls, vendor sharing, deletion, and export."
 ---
 
 # Privacy and Data Governance

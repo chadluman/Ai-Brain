@@ -1,6 +1,6 @@
 ---
 name: software-supply-chain-review
-description: Review software dependencies, build inputs, packages, containers, generators, CI actions, and release provenance before adoption or release. Use for dependency intake, repository qualification, SBOM planning, or supply-chain hardening; do not approve an asset from reputation or an aggregate score alone.
+description: Use when reviewing software dependencies, packages, containers, generators, CI actions, SBOMs, and release provenance before adoption or release rather than trusting reputation scores alone.
 ---
 
 # Software Supply Chain Review

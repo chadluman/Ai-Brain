@@ -1,6 +1,6 @@
 ---
 name: second-brain-context-access
-description: Safely inspect, explain, and make bounded user-requested changes to this AI Second Brain from a filesystem-capable agent, including Cursor or Grok integrations. Use for vault orientation, current-status questions, focused retrieval, or integrity-preserving knowledge-base work; it does not configure or grant tool access.
+description: Use when inspecting, explaining, or making bounded user-requested updates to this AI Second Brain vault from a filesystem-capable agent (Cursor, Grok, etc.) while preserving vault integrity.
 ---
 
 # Second Brain Context Access

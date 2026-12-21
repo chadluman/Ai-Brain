@@ -1,6 +1,6 @@
 ---
 name: soc2-trust-services-criteria-design
-description: Design a SOC 2 scope from the AICPA Trust Services Criteria: Security as the mandatory category, Availability, Processing Integrity, Confidentiality, and Privacy as optional categories elected only when they match real service commitments, Type I versus Type II, and the misconceptions that most often mislead a small team. Use when scoping any SOC 2 effort, answering a customer security questionnaire, or writing a system description; do not use as a substitute for an auditor's reading of the criteria, and never use it to claim a report, certification, or compliance status the organisation does not hold.
+description: "Use when scoping a SOC 2 effort or answering security questionnaires: AICPA Trust Services Criteria (mandatory Security + optional Availability, Processing Integrity, Confidentiality, Privacy) and Type I vs II."
 ---
 
 # SOC 2 Trust Services Criteria Design

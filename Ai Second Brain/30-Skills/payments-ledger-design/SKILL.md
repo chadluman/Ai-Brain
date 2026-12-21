@@ -1,6 +1,6 @@
 ---
 name: payments-ledger-design
-description: Design or review payment, subscription, entitlement, refund, dispute, credit, wallet, marketplace, and internal ledger flows with idempotency, reconciliation, immutable postings, and provider boundaries. Use when money or stored value changes rights or obligations; do not execute real transactions or replace accounting, legal, tax, fraud, or compliance specialists.
+description: "Use when money or stored value changes rights or obligations: payments, subscriptions, entitlements, refunds, disputes, credits, wallets, marketplaces, idempotency, reconciliation, and immutable ledgers."
 ---
 
 # Payments and Ledger Design

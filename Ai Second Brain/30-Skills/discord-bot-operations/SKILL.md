@@ -1,6 +1,6 @@
 ---
 name: discord-bot-operations
-description: Run a Discord bot reliably and safely at scale without getting rate-limited, banned, or leaked. Use when a Discord bot is already designed and needs hosting, secret handling, rate-limit handling, sharding, logging, or failure runbooks. Do not use for server layout or moderation policy (discord-server-design) or for choosing a transport, scopes, or intents (discord-app-integration).
+description: "Use when hosting and operating a Discord bot reliably at scale: secret handling, rate-limit handling, sharding, logging, monitoring, and failure runbooks."
 ---
 
 # Discord Bot Operations

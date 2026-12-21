@@ -2,8 +2,8 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-11-02
-review_by: 2027-01-21
+last_verified: 2026-12-21
+review_by: 2027-03-21
 risk: R0
 tags: [system, map]
 sources: []
@@ -30,7 +30,7 @@ For a user-facing product, copy the [Interface Design Brief](../60-Templates/Int
 
 | Area | Purpose | Current entry point |
 |---|---|---|
-| System | Rules, navigation, vocabulary, and maintenance | [Operating Principles](Operating%20Principles.md), [Research Standard](Research%20Standard.md), [Research Queue](Research%20Queue.md), [Maintenance Log](Maintenance%20Log.md), this note, and the [Glossary](Glossary.md) |
+| System | Rules, navigation, vocabulary, and maintenance | [Operating Principles](Operating%20Principles.md), [Authoring and Contribution Guide](Authoring%20and%20Contribution%20Guide.md), [Research Standard](Research%20Standard.md), [Research Queue](Research%20Queue.md), [Maintenance Log](Maintenance%20Log.md), this note, and the [Glossary](Glossary.md) |
 | Catalog | Qualified sources and evaluated technologies | [Source Registry](../20-Catalog/Sources/Source%20Registry.md), [Backend and Database Services](../20-Catalog/Backend%20and%20Database%20Services.md), and [Design Reference Catalog](../20-Catalog/Design/Design%20Reference%20Catalog.md) |
 | Skills | Focused AI operating instructions | [Skills Map](../30-Skills/Skills%20Map.md) |
 | Playbooks | Ordered, end-to-end delivery procedures | [Playbooks Map](../40-Playbooks/Playbooks%20Map.md) |
@@ -68,10 +68,10 @@ Review a note when its `review_by` date arrives or when a security, compatibilit
 | Vault map and glossary | Approved |
 | Starter templates | Core templates approved for first use; interface design brief is draft pending representative project use |
 | Architecture Selection | Draft pending realistic project validation |
-| Research waves | Focused skills drafted or maintained; 192 skills currently present. Full format and link validation last completed 2026-10-31 for 138 skills; a partial audit on 2026-11-09 confirmed naming 192/192 and Catalog 14/14, with full re-validation still to run |
+| Research waves | Focused skills drafted or maintained; 209 skills currently present (194 prior skills plus 15 draft skills merged in PRs #31–#34 on 2026-12-21). Full frontmatter, checksum-preservation, and relative-link validation run 2026-12-21.|
 | Technology catalog | Source registry, design-reference catalog, and six-service backend/database shortlist reviewed; exact provider/plan/asset decisions remain project-driven |
 | End-to-end web application playbook | Drafted and link-validated; pending representative project exercise |
 | Intentional interface design playbook | Drafted and link-validated; pending representative design-to-implementation exercise |
-| Architecture, Projects, and Archive entry points | Routing maps added 2026-11-02; no pattern, project, or archived notes yet |
+| Architecture, Projects, and Archive entry points | Routing maps added 2026-11-02; `90-Archive/` now holds `Maintenance Log Archive 2026.md` |
 
 

@@ -1,6 +1,6 @@
 ---
 name: penetration-test-readiness
-description: Plan, authorize, coordinate, and close out a penetration test or adversarial security assessment across scope, rules of engagement, safety, data handling, provider approvals, evidence, remediation, and retest. Use before active testing by internal or external testers; never treat this skill as authorization to attack a system.
+description: "Use when planning, authorizing, coordinating, or closing out a penetration test or adversarial assessment: scope, rules of engagement, safety, data handling, provider approvals, remediation, and retest."
 ---
 
 # Penetration Test Readiness

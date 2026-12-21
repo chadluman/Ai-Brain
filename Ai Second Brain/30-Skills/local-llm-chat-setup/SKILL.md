@@ -1,6 +1,6 @@
 ---
 name: local-llm-chat-setup
-description: Choose and run a local LLM runtime and chat interface, wire an OpenAI-compatible client, and keep inference local — knowing exactly when it is not. Use when setting up chat with a model on your own machine, picking a runtime or interface, or checking whether a "local" setup actually sends data anywhere.
+description: Use when choosing and running a local LLM runtime and chat UI, wiring an OpenAI-compatible client, and verifying whether a local setup actually keeps inference offline.
 ---
 
 # Local LLM Chat Setup

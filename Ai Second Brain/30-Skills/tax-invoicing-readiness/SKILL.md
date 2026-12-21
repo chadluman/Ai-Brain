@@ -1,6 +1,6 @@
 ---
 name: tax-invoicing-readiness
-description: Map transaction-tax, registration, price-display, invoice, credit-note, evidence, retention, and filing-system requirements for a web or mobile product. Use when sales tax, VAT, GST, digital-service tax, or marketplace tax roles can affect commerce design; do not use it to make legal determinations or file returns.
+description: "Use when sales tax, VAT, GST, digital-service tax, or marketplace tax rules affect commerce design: registration, price display, invoicing, credit notes, evidence, retention, and filing systems."
 ---
 
 # Tax and Invoicing Readiness

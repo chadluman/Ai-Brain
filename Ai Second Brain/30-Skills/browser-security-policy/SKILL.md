@@ -1,6 +1,6 @@
 ---
 name: browser-security-policy
-description: Design, deploy, or review browser-enforced response policies and related server checks, including Content Security Policy, framing controls, HSTS, Referrer Policy, Permissions Policy, Fetch Metadata, MIME controls, and subresource integrity. Use when hardening a web application or changing origins, third-party resources, embeds, or browser capabilities.
+description: "Use when hardening a web app or changing origins, embeds, or third-party scripts: CSP, framing controls, HSTS, Referrer-Policy, Permissions-Policy, Fetch Metadata, MIME checks, and SRI."
 ---
 
 # Browser Security Policy

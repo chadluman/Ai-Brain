@@ -1,6 +1,6 @@
 ---
 name: web-client-release-compatibility
-description: Design or review compatibility between deployed web clients, cached assets, service workers, APIs, feature flags, and local schemas during rollout and rollback. Use for long-lived tabs, progressive delivery, asset retention, chunk failures, or mixed-version incidents; do not assume every browser loads the newest release atomically.
+description: Use when managing mixed-version web rollouts and rollbacks across long-lived tabs, cached assets, service workers, APIs, feature flags, local schemas, and chunk-load failures.
 ---
 
 # Web Client Release Compatibility

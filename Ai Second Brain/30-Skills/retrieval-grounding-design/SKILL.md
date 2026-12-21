@@ -1,6 +1,6 @@
 ---
 name: retrieval-grounding-design
-description: Design or review retrieval-augmented generation and grounded-answer systems across corpus authority, ingestion, parsing, chunking, metadata, access filtering, retrieval, reranking, citations, freshness, deletion, poisoning defense, and evaluation. Use when an AI answer must rely on external knowledge; use search-architecture-selection for non-generative search alone.
+description: "Use when an AI answer must rely on external knowledge: RAG corpus authority, ingestion, parsing, chunking, metadata, ACL filtering, retrieval, reranking, citations, freshness, deletion, and poisoning defense."
 ---
 
 # Retrieval and Grounding Design

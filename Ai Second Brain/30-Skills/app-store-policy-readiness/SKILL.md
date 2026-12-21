@@ -1,6 +1,6 @@
 ---
 name: app-store-policy-readiness
-description: Map an Apple App Store or Google Play product to current submission, metadata, privacy, account, payment, content, SDK, target-platform, reviewer-access, and maintenance requirements. Use before mobile architecture commitments, beta distribution, store submission, or a material policy-sensitive release.
+description: "Use when preparing an Apple App Store or Google Play app for submission or policy-sensitive releases: metadata, privacy, accounts, payments, content, SDKs, target APIs, and reviewer access."
 ---
 
 # App Store Policy Readiness

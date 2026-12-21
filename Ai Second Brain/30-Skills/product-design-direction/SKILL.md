@@ -1,6 +1,6 @@
 ---
 name: product-design-direction
-description: Define an original, usable visual and interaction direction for a website or application before detailed UI implementation. Use when establishing art direction, color and type systems, layout rhythm, motion character, signature motifs, or a design brief; do not use to select a CSS or component library.
+description: "Use when establishing an original visual and interaction direction before UI implementation: art direction, color/type systems, layout rhythm, motion character, signature motifs, and design briefs."
 ---
 
 # Product Design Direction

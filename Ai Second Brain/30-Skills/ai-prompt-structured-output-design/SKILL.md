@@ -1,6 +1,6 @@
 ---
 name: ai-prompt-structured-output-design
-description: Design prompts, structured outputs, and tool calls for an AI feature in a web application, so model output is validated, versioned, and safely usable by code. Use when a web feature calls a language model and code must act on its output; do not use for AI feature architecture or evaluation strategy, which are covered by AI Feature Architecture and AI Evaluation Engineering.
+description: Use when a web feature calls an LLM and code acts on its output, covering versioned prompts, schema-validated structured outputs, and safe tool calls.
 ---
 
 # AI Prompt Structured Output Design

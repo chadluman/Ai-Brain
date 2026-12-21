@@ -1,6 +1,6 @@
 ---
 name: web-platform-compatibility
-description: Define and verify browser, device, webview, and assistive-technology support for a web project. Use when selecting platform features, setting compatibility policy, planning progressive enhancement, or investigating cross-browser risk; do not treat Baseline status alone as proof of product compatibility.
+description: Use when defining and verifying browser, device, WebView, and assistive-technology support policy, progressive enhancement, and cross-browser risk beyond Baseline status alone.
 ---
 
 # Web Platform Compatibility

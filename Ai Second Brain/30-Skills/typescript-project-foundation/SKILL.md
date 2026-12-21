@@ -1,6 +1,6 @@
 ---
 name: typescript-project-foundation
-description: Decide whether and how to introduce or strengthen TypeScript in a JavaScript project. Use for new project configuration, JavaScript migration, package boundaries, or type-safety review; do not treat static types as runtime validation or require TypeScript when its maintenance cost does not fit the project.
+description: "Use when introducing or strengthening TypeScript in a JS project: tsconfig setup, incremental migration, package boundaries, and type-safety review (distinct from runtime validation)."
 ---
 
 # TypeScript Project Foundation

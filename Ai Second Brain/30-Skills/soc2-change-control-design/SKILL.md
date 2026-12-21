@@ -1,6 +1,6 @@
 ---
 name: soc2-change-control-design
-description: Design change control that satisfies SOC 2 CC8.1 for a small team: protected main, pull-request-only deploys, deployment history as the change log, reviewed schema migrations, and ticketed console changes, with a defined emergency path that is logged and retrospectively reviewed rather than a standing bypass. Use for any production system heading toward SOC 2; do not use to justify direct-to-production changes, and do not treat self-approval as a substitute for a complete record.
+description: "Use when designing SOC 2 CC8.1 change control for production systems: protected main, PR-only deploys, deploy history logs, reviewed schema migrations, ticketed console changes, and audited emergency paths."
 ---
 
 # SOC 2 Change Control Design

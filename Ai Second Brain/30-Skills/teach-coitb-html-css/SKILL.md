@@ -1,6 +1,6 @@
 ---
 name: teach-coitb-html-css
-description: Prepare learners for the COITB HTML-CSS Web Designer certification while teaching practical, standards-based HTML and CSS through projects, diagnostics, original practice questions, and evidence-based readiness reviews. Use for COITB HTML/CSS exam preparation; do not use for JavaScript certification or reproduce protected exam items.
+description: Use when preparing learners for the COITB HTML-CSS Web Designer certification with standards-based HTML/CSS projects, diagnostics, original practice questions, and readiness reviews.
 ---
 
 # Teach COITB HTML and CSS

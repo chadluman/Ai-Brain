@@ -1,6 +1,6 @@
 ---
 name: infrastructure-as-code-design
-description: Design or review declarative infrastructure management, state boundaries, plans, approvals, drift, policy, environment promotion, recovery, and safe teardown. Use when cloud or platform resources must be reproducible and reviewable; do not apply plans or mutate production without explicit authorization.
+description: "Use when cloud or platform resources must be reproducible and reviewable: declarative IaC, state boundaries, plans, approvals, drift, policy, environment promotion, recovery, and safe teardown."
 ---
 
 # Infrastructure as Code Design

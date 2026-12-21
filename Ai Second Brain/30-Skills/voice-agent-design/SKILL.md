@@ -1,6 +1,6 @@
 ---
 name: voice-agent-design
-description: Design a realtime speech-to-speech agent: choose the right voice shape, handle turn-taking and barge-in, budget latency by measuring it, and keep a text fallback — with consent and disclosure handled before anyone speaks to it. Use when a product needs live voice conversation, not just a transcript of a recording.
+description: "Use when building a live realtime speech-to-speech voice agent: voice pipeline shape, turn-taking, barge-in, measured latency budgets, text fallback, and pre-call consent/disclosure."
 ---
 
 # Voice Agent Design

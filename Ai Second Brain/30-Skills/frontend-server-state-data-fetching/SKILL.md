@@ -1,6 +1,6 @@
 ---
 name: frontend-server-state-data-fetching
-description: Design or review client-side server-state management and data fetching using TanStack Query, SWR, or equivalent query caches, covering query keys, cache invalidation, optimistic updates with rollback, pagination, SSR hydration, and typed API clients. Use when managing remote data in web apps; do not duplicate server data into local global stores without a justified boundary.
+description: "Use when managing remote server state in web apps with TanStack Query, SWR, or query caches: query keys, invalidation, optimistic updates with rollback, pagination, SSR hydration, and typed clients."
 ---
 
 # Frontend Server State and Data Fetching

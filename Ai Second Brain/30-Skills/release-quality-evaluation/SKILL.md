@@ -1,6 +1,6 @@
 ---
 name: release-quality-evaluation
-description: Evaluate an exact software release candidate against quality requirements, risk, test evidence, known defects, and operational readiness, then produce a ready, conditional, not-ready, or insufficient-evidence recommendation. Use for release quality control or go/no-go preparation; it does not authorize deployment.
+description: Use when evaluating an exact software release candidate for go/no-go readiness against quality requirements, risk, test evidence, known defects, and operational readiness.
 ---
 
 # Release Quality Evaluation

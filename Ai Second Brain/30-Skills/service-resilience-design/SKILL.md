@@ -1,6 +1,6 @@
 ---
 name: service-resilience-design
-description: Design or review timeouts, deadlines, cancellation, retries, idempotency, overload protection, bulkheads, degradation, dependency failure, and recovery for networked services. Use when a web backend, worker, API client, queue consumer, or distributed workflow must tolerate partial failure without amplifying it.
+description: "Use when a backend, worker, API client, queue consumer, or distributed workflow must tolerate partial failure: timeouts, deadlines, cancellation, retries, idempotency, overload protection, and bulkheads."
 ---
 
 # Service Resilience Design
