@@ -32,10 +32,10 @@ Use [Browser Security Policy](../browser-security-policy/SKILL.md) for response 
 3. Remove unused, duplicate, opaque, abandoned, overly broad, or unjustified code. Prefer static content, native platform behavior, first-party code, server-to-server exchange, or isolated frames with narrow messaging.
 4. Review the exact asset and loader as an imported executable. Pin immutable versions where practical, verify provenance and license, inspect install or runtime downloads, scan advisories, and define re-review triggers.
 5. Constrain execution and communication with route-specific CSP, integrity metadata where the resource is immutable and supported, correct `crossorigin` and referrer behavior, sandboxed frames, Permissions Policy, narrow `postMessage` origins and schemas, and destination allowlists.
-6. Define consent and preference behavior before loading or transmitting. Verify that rejection, withdrawal, account change, logout, and deletion stop collection and clear or age out applicable state without breaking essential journeys.
+6. Define consent and preference behavior before loading or transmitting. Detect opt-out preference signals such as Global Privacy Control (`Sec-GPC`, `navigator.globalPrivacyControl`) before any sale or sharing tag loads or sets state (see the evidence note for the 2027-01-01 California browser requirement). Verify that rejection, withdrawal, an opt-out signal, account change, logout, and deletion stop collection and clear or age out applicable state without breaking essential journeys.
 7. Budget main-thread work, network, layout shift, memory, accessibility impact, and provider latency. Make nonessential integrations asynchronous, failure-isolated, and unable to block authentication, checkout, content, or recovery.
 8. Establish controlled promotion, peer review, two-person approval for sensitive containers, audit history, environment separation, emergency disablement, vendor compromise response, and contract or provider exit.
-9. Test allowed and denied consent, provider timeout and corruption, blocked domains, content blockers, slow devices, keyboard and assistive technology, script mutation, CSP violations, data leakage, account switching, logout, kill switch, and rollback.
+9. Test allowed and denied consent, opt-out signal on and off, provider timeout and corruption, blocked domains, content blockers, slow devices, keyboard and assistive technology, script mutation, CSP violations, data leakage, account switching, logout, kill switch, and rollback.
 
 ## Required Output
 
@@ -50,4 +50,4 @@ Do not approve an integration until every executable path and destination is kno
 
 ## Conditional Reference
 
-Read [Third-Party Script Evidence](references/third-party-script-evidence.md) before admitting a browser vendor, selecting isolation controls, or relying on integrity metadata.
+Read [Third-Party Script Evidence](references/third-party-script-evidence.md) before admitting a browser vendor, selecting isolation controls, relying on integrity metadata, or deciding how tags respond to opt-out preference signals.

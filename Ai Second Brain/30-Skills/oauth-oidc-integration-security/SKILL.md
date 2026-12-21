@@ -44,9 +44,9 @@ Use [Identity and Authentication Selection](../identity-auth-selection/SKILL.md)
 
 This section names the current direction; the workflow steps above remain the operative detail.
 
-- Treat OAuth 2.1 as the current direction for new integrations: PKCE mandatory, with the implicit and resource-owner-password flows removed. [Unverified: its final IETF status was unverified at the time of the 2026 research — confirm the current status before citing it as final.] Keep this skill's RFC 9700, RFC 8252, and RFC 10017 profile guidance as the operative detail until that status is confirmed.
+- Treat OAuth 2.1 as the current direction for new integrations: PKCE mandatory, with the implicit and resource-owner-password flows removed. As verified on 2026-12-10 it is still an IETF Internet-Draft (`draft-ietf-oauth-v2-1-17`, updated 2026-10-30), not an RFC; see [Identity Standards](../identity-auth-selection/references/identity-standards.md). Keep this skill's RFC 9700, RFC 8252, and RFC 10017 profile guidance as the operative detail until OAuth 2.1 is published as an RFC.
 - Where a browser client holds tokens, prefer short-lived access tokens (5–15 minutes) with rotating refresh tokens held in HttpOnly cookies through a backend-for-frontend, rather than tokens in readable browser storage. See [Session and Cookie Security](../session-cookie-security/SKILL.md) for the session side.
-- Passkeys as the primary login is an identity-architecture decision owned by [Identity and Authentication Selection](../identity-auth-selection/SKILL.md). This skill covers the federated and OIDC side once that decision is made — including how the federated login result is converted into the application session in step 7.
+- Passkeys as the primary login is an identity-architecture decision owned by [Identity and Authentication Selection](../identity-auth-selection/SKILL.md). Native passkey ceremonies are implemented with [Passkey and WebAuthn Implementation](../passkey-webauthn-implementation/SKILL.md); this skill covers the federated and OIDC side once that decision is made — including how the federated login result is converted into the application session in step 7.
 
 ## Required Output
 
