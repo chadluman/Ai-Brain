@@ -11,7 +11,7 @@ Produce a traceable data design in which each personal-data flow has a specific 
 
 ## Required Inputs
 
-- users, jurisdictions, ages, vulnerability, and product context
+- users, jurisdictions, ages, vulnerability, and product context; when users may be under 18, use [Age Assurance and Minor Protection](../age-assurance-minor-protection/SKILL.md) for age signals, parental consent, and minor defaults
 - every collected, generated, inferred, imported, logged, and shared data element
 - purpose, necessity, decision effect, source, recipients, storage, retention, and deletion path
 - analytics, advertising, experimentation, AI, support, fraud, safety, and legal-hold needs
