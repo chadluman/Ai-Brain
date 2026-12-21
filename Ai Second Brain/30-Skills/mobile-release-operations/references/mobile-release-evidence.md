@@ -1,6 +1,6 @@
 # Mobile Release Evidence
 
-Verified: 2026-10-21
+Verified: 2026-10-21; Apple and Google deadline items re-verified 2026-12-10 (see [App Store Policy Evidence](../../app-store-policy-readiness/references/app-store-policy-evidence.md))
 
 ## Platform Sources
 

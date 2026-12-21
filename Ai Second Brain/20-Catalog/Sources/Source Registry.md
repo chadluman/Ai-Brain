@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-31
+last_verified: 2026-12-10
 review_by: 2027-01-21
 risk: R0
 tags: [catalog, sources, research]
@@ -452,7 +452,7 @@ These sources qualify documentation for comparison and implementation guidance. 
 | [OpenFeature](https://openfeature.dev/) | CNCF incubating vendor-neutral specification, Apache 2.0 | Portable feature-flag evaluation API concepts | Providers, SDK versions, telemetry, and control planes require separate review | 2026-10-21 |
 | [GOV.UK assisted digital support](https://www.gov.uk/service-manual/assisted-digital/) | United Kingdom Government Digital Service manual | Researching access, skill, confidence, motivation, and trust barriers | Public-service obligations are not universal product requirements | 2026-10-21 |
 | [GOV.UK user support](https://www.gov.uk/service-manual/helping-people-to-use-your-service/set-up-and-manage-user-support) | United Kingdom Government Digital Service manual | Demand, service levels, measurement, feedback, and treating contacts as faults | Adapt channels and staffing to the product and risk | 2026-10-21 |
-| [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) | Official Apple platform-owner requirements | Current App Store submission and review criteria | Recheck at submission; approval is not independent product assurance | 2026-10-21 |
+| [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) | Official Apple platform-owner requirements; page showed "Last Updated: October 16, 2026" on 2026-12-10 | Current App Store submission, payment, subscription, external-link, account, and review criteria | Recheck at submission; approval is not independent product assurance; not legal advice and varies by storefront | 2026-12-10 |
 | [Android app signing](https://developer.android.com/studio/publish/app-signing) | Official Android platform documentation | Signing keys, upload keys, Play App Signing, and update continuity | Distribution channels and legacy apps can differ | 2026-10-21 |
 | [Google Play test tracks](https://support.google.com/googleplay/android-developer/answer/9845334) | Official Google Play Console help | Internal, closed, and open testing behavior and prerequisites | Account and policy requirements can change | 2026-10-21 |
 
@@ -669,6 +669,28 @@ These sources qualify documentation for comparison and implementation guidance. 
 | [WCAG 2.2 Understanding 4.1.3](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | W3C explanatory guidance for WCAG 2.2 status messages | Programmatically determinable progress, result, warning, and error status | Understanding material is informative and does not prescribe one live-region solution for every case | 2026-10-22 |
 | [Immutable HTTP Responses, RFC 8246](https://www.rfc-editor.org/rfc/rfc8246.html) | IETF Proposed Standard | `immutable` cache-control semantics for content-addressed resources | Use only when a URL truly never changes representation and retention covers supported clients | 2026-10-22 |
 | [The service worker lifecycle](https://web.dev/articles/service-worker-lifecycle) | Google-authored browser operations guidance | Install, waiting, activation, client control, cache naming, update, and mixed-version reasoning | Informative guidance does not replace the W3C specification or multi-browser product tests | 2026-10-22 |
+
+## Store Billing, EU Regulation, and Registry Hardening Sources
+
+| Source | Authority and scope | Appropriate use | Important boundary | Verified |
+|---|---|---|---|---|
+| [Apple Upcoming Requirements](https://developer.apple.com/news/upcoming-requirements/) | Official Apple developer announcements | Dated App Store Connect toolchain, SDK, deployment-target, age-rating, and DSA trader requirements | Dated list; confirm the current entry at submission | 2026-12-10 |
+| [Apple In-App Purchase documentation](https://developer.apple.com/documentation/storekit/in-app-purchase) | Official Apple StoreKit documentation | StoreKit 2 client behavior, signed transactions, entitlements, offers, and testing | Client API only; server verification and store rules are separate sources | 2026-12-10 |
+| [App Store Server Notifications](https://developer.apple.com/documentation/appstoreservernotifications) | Official Apple server documentation | V2 notification handling, test notifications, and external purchase token notifications | Does not define entitlement policy or regional program terms | 2026-12-10 |
+| [Google Play's billing system](https://developer.android.com/google/play/billing) | Official Android developer documentation | Play Billing architecture, entitlement concepts, and backend integration | Digital items only; read the integration and policy pages for details | 2026-12-10 |
+| [Play Billing Library release notes](https://developer.android.com/google/play/billing/release-notes) and [version deprecation](https://developer.android.com/google/play/billing/deprecation-faq) | Official Android developer documentation | Current library version and per-version deadlines | Dates and versions change; confirm before upgrading or shipping | 2026-12-10 |
+| [Google Play target API level requirement](https://developer.android.com/google/play/requirements/target-sdk) | Official Android developer documentation, updated 2026-12-04 UTC | Dated target-API deadlines by form factor | Dated requirement; confirm the Play Console notice for the account | 2026-12-10 |
+| [Play Console: enrolling in the billing choice program](https://support.google.com/googleplay/android-developer/answer/17161464) | Official Google Play policy help | Regional availability dates and program requirements | Eligibility, fees, and markets change; confirm in Play Console | 2026-12-10 |
+| [Cyber Resilience Act, Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng) | EU legislative text | Normative scope, recitals, annexes, and obligations | Recitals explain but do not create obligations; classification needs qualified review | 2026-12-10 |
+| [European Commission: CRA reporting obligations](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) | European Commission policy page | Reporting clocks and dates | Policy summary; the regulation text governs | 2026-12-10 |
+| [ENISA CRA Single Reporting Platform](https://www.enisa.europa.eu/topics/product-security/vulnerability-services/eu-incident-response-and-cyber-crisis-management/single-reporting-platform-srp) and [factsheet](https://www.enisa.europa.eu/media/57221) | EU cybersecurity agency | Reporting channel, definitions, and CSIRT routing | Platform capability evolves; confirm current features before a real submission | 2026-12-10 |
+| [AI Act Service Desk implementation timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline) | European Commission service | AI Act application dates including Digital Omnibus changes | Timeline summary; the regulation text governs | 2026-12-10 |
+| [Regulation (EU) 2026/1744 (Digital Omnibus on AI)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) | EU legislative text, Official Journal 2026-07-24 | Normative amendments to AI Act application dates | Read with the consolidated AI Act | 2026-12-10 |
+| [CISA alert on the npm ecosystem compromise](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem) | United States cybersecurity agency alert, 2025-09-23 | Incident facts and response recommendations for the Shai-Hulud worm | Point-in-time alert; does not describe later registry changes | 2026-12-10 |
+| [GitHub changelog: npm install-time security (2026-07-08)](https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation/) | Official npm and GitHub announcement | npm v12 install-time defaults and 2FA-bypass token deprecation | Vendor announcement for npm only; dates marked "expected" need re-checking | 2026-12-10 |
+| [npm Docs: Trusted publishing](https://docs.npmjs.com/trusted-publishers/) | Official npm documentation | OIDC publishing setup, supported providers, and hardening options | Provider list and version minimums change | 2026-12-10 |
+| [npm config reference (v11)](https://docs.npmjs.com/cli/v11/using-npm/config) | Official npm CLI documentation | `min-release-age`, `allow-git`, and `allow-scripts` semantics | Applies to the documented CLI version | 2026-12-10 |
+| [pnpm: Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) | Official pnpm documentation | `allowBuilds`, `minimumReleaseAge`, `blockExoticSubdeps`, and `trustPolicy` | pnpm only; defaults depend on the pnpm version | 2026-12-10 |
 
 ## Academic Sources
 
