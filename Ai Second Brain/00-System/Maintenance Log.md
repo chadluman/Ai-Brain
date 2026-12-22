@@ -221,3 +221,16 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Reconciled [Skills Map](../30-Skills/Skills%20Map.md) to all 216 skills with a grouped Quick Routing Index (direct `SKILL.md` links) at the top, and updated skill and playbook counts in `README.md` and [Vault Map](Vault%20Map.md).
 - Tightened all non-Bootstrap `SKILL.md` `description` fields over 300 characters to ~150–212 characters (including the four Batch 1–3 skills and `browser-security-policy` with Local Network Access) while keeping all 11 checksummed Bootstrap 6 prerelease skills untouched.
 - Archived 23 historical maintenance entries (2026-10-21 through 2026-10-25) to [Maintenance Log Archive 2026](../90-Archive/Maintenance%20Log%20Archive%202026.md).
+
+## 2026-12-22 - PGlite 0.6.3 Security Review
+
+### Outcome
+
+- Added the draft [Electric SQL PGlite 0.6.3 Security Review](../20-Catalog/Reviews/Electric%20SQL%20PGlite%200.6.3%20Security%20Review.md) for Streamcontrol [PR #17](https://github.com/chadluman/Streamcontrol/pull/17).
+- Linked the review from the [Catalog Map](../20-Catalog/Catalog%20Map.md).
+- Decision recorded as `approved-with-conditions` for exact version `0.6.3` as a test-only devDependency. This note does not approve merging PR #17 or applying migration `0005`.
+
+### Verification
+
+- Confirmed npm integrity `sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==` against the downloaded tarball and the Streamcontrol lockfile.
+- Inventoried the installed package, confirmed no install lifecycle scripts and no runtime dependencies, hashed the WASM and data blobs, and checked OSV and the GitHub advisory list on 2026-12-22.
