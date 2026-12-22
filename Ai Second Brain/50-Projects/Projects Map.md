@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
+last_verified: 2026-12-21
 review_by: 2027-02-02
 risk: R0
 tags: [projects, map]

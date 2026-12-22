@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: draft
 owner: Chad Luman
 created: 2026-12-21
 last_verified: 2026-12-21
@@ -15,9 +15,9 @@ sources:
 
 ## Status
 
-Accepted
+Proposed
 
-Baseline record of authentication already present on `chadluman/Streamcontrol` `main` at `0822ec4`. Clerk Production cutover is out of scope for this record and remains R3.
+Baseline record of existing `main` implementation, pending Chad's acceptance. Authentication is already present on `chadluman/Streamcontrol` `main` at `0822ec4`. Clerk Production cutover is out of scope for this record and remains R3.
 
 ## Context
 

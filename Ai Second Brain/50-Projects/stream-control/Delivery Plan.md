@@ -4,7 +4,7 @@ owner: Chad Luman
 created: 2026-12-21
 last_verified: 2026-12-21
 review_by: 2027-03-21
-risk: R2
+risk: R0
 tags: [project, delivery]
 sources:
   - https://github.com/chadluman/Streamcontrol
@@ -35,8 +35,8 @@ This note does not authorize R3 actions. Phase states use only `not-started`, `a
 | ID | Task | Owner | Risk | Status |
 |---|---|---|---|---|
 | SC-1 | Add GitHub Actions PR CI workflow (`lint`, `typecheck`, `test`, `build`) | QA & Release | R2 | assigned |
-| SC-2 | Fix signed-out protected route redirects in `apps/web/src/proxy.ts` (`/app/control-room`, `/account` -> `/sign-in` instead of 404) | Frontend | R2 | assigned |
-| SC-3 | Fix build/exports and open PR for `add/entitlements` (`dd27d3f`, Issue #2; overlaps `account/page.tsx` with draft PR #9) | Backend (review: QA & Release) | R2 | assigned |
+| SC-2 | Fix signed-out protected route redirects in `apps/web/src/proxy.ts` (`/app/control-room`, `/account` -> `/sign-in` instead of 404). PR: https://github.com/chadluman/Streamcontrol/pull/12 | Frontend | R2 | in-review |
+| SC-3 | Fix build/exports and open PR for `add/entitlements` (`dd27d3f`, Issue #2; overlaps `account/page.tsx` with draft PR #9). PR: https://github.com/chadluman/Streamcontrol/pull/11 | Backend (review: QA & Release) | R2 | in-review |
 | SC-4 | Ai-Brain project onboarding (Intake, Delivery Plan, baseline ADRs) | Architect | R2 | in-progress |
 
 Next R2 backlog items queued after SC-1–SC-4:

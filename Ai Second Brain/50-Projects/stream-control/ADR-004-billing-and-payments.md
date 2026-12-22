@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: draft
 owner: Chad Luman
 created: 2026-12-21
 last_verified: 2026-12-21
@@ -15,9 +15,9 @@ sources:
 
 ## Status
 
-Accepted
+Proposed
 
-Baseline record of the billing foundation already present on `chadluman/Streamcontrol` `main` at `0822ec4`. Live billing cutover is R3 under Issue #8 and is not authorized.
+Baseline record of existing `main` implementation, pending Chad's acceptance. The billing foundation is already present on `chadluman/Streamcontrol` `main` at `0822ec4`. Live billing cutover is R3 under Issue #8 and is not authorized.
 
 ## Context
 
