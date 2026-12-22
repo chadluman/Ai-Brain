@@ -64,6 +64,7 @@ From Streamcontrol PR #17 body, verified against GitHub 2026-12-21:
 - Merging to `main` auto-deploys the web app and does not apply `0005`
 - If the new routes deploy before `0005`, they fail closed with HTTP 503
 - Local throwaway-database migration tests are described in the PR; Neon was not used for those tests
+- Test-only `@electric-sql/pglite@0.6.3` is recorded in the draft [Electric SQL PGlite 0.6.3 Security Review](../../20-Catalog/Reviews/Electric%20SQL%20PGlite%200.6.3%20Security%20Review.md)
 
 See [Neon Postgres Integration](../../40-Playbooks/Neon%20Postgres%20Integration.md) and [Managed Database Security Baseline](../../40-Playbooks/Managed%20Database%20Security%20Baseline.md). Those notes do not authorize production migrations.
 

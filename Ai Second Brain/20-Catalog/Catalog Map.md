@@ -38,6 +38,7 @@ Start here when you need a dated, comparable shortlist or a review of what the v
 | [Obsidian Vault Practices Skill Review](Reviews/Obsidian%20Vault%20Practices%20Skill%20Review.md) | Review of Obsidian vault practices skills |
 | [Second Brain Context Access Skill Review](Reviews/Second%20Brain%20Context%20Access%20Skill%20Review.md) | Review of second-brain context access skills |
 | [Senior Web Development Teaching Skills Review](Reviews/Senior%20Web%20Development%20Teaching%20Skills%20Review.md) | Review of senior web development teaching skills |
+| [Electric SQL PGlite 0.6.3 Security Review](Reviews/Electric%20SQL%20PGlite%200.6.3%20Security%20Review.md) | Exact-version review of the Stream Control test-only PGlite devDependency |
 
 ## Sources
 
