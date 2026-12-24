@@ -1,0 +1,155 @@
+---
+status: draft
+owner: Chad Luman
+created: 2026-12-21
+last_verified: 2026-12-21
+review_by: 2027-03-21
+risk: R0
+tags: [project, delivery]
+sources:
+  - https://github.com/chadluman/Streamcontrol
+  - https://streamcontrol.studio
+---
+
+# Delivery Plan — Stream Control
+
+This plan tracks Stream Control against [Web Application Delivery](../../40-Playbooks/Web%20Application%20Delivery.md). Intake facts live in [Project Intake](Project%20Intake.md). Baseline stack records: [ADR-001](ADR-001-monorepo-and-web-stack.md), [ADR-002](ADR-002-identity-and-auth.md), [ADR-003](ADR-003-database-and-orm.md), [ADR-004](ADR-004-billing-and-payments.md). Goals and alerts persistence draft: [ADR-005](ADR-005-workspace-goals-and-alerts.md).
+
+This note does not authorize R3 actions. Phase states use only `not-started`, `active`, `blocked`, or `complete`. Tracker statuses recorded 2026-12-21 use `assigned`, `in-review`, and `verified`.
+
+## Delivery State
+
+| Phase | State | Owner | Evidence | Blocking decision |
+|---|---|---|---|---|
+| Discover | active | Chad Luman | Baseline intake drafted for existing repo: [Project Intake](Project%20Intake.md) | Awaiting Chad's sign-off |
+| Decide | active | Architect | Baseline ADRs 001–004 drafted for existing stack on `main` `0822ec4`; [ADR-005](ADR-005-workspace-goals-and-alerts.md) drafted from Streamcontrol [PR #17](https://github.com/chadluman/Streamcontrol/pull/17) | Chad acceptance of baseline ADRs and ADR-005 |
+| Prove | active | Architect | Core web/auth/DB foundation live at `https://streamcontrol.studio`; Batch-1 and Batch-2 code verified 2026-12-21; production `main` `2a9bb70` (`dpl_6fdeZvW87UZeP1BVewZEjDU2mLSs`) | Signed-in provisioning still untested |
+| Build | active | Frontend / Backend / QA & Release | Batch-1 `SC-1`–`SC-4` and Batch-2 `SC-5`–`SC-8` verified; Issues #1–#3 remain open; open PRs #16 and #17 | Issue #1 Clerk Production remains R3; Issue #3 migration `0005` remains R3 |
+| Qualify | not-started |  |  | Prove and Build exit evidence |
+| Release | not-started |  |  | Qualification plus explicit R3 authorization |
+| Operate | not-started |  |  | Release |
+| Handoff | not-started |  |  | Operate |
+
+## Batch-1 Task Tracker
+
+Verified 2026-12-21. All four Batch-1 items are `verified`.
+
+| ID | Task | Owner | Risk | Status |
+|---|---|---|---|---|
+| SC-1 | GitHub Actions PR CI (`lint`, `typecheck`, `test`, `build`). [PR #10](https://github.com/chadluman/Streamcontrol/pull/10) merged to `main` (`fa14445`); peer-reviewed by Backend (`e5fa573`), CI green, subsequently verified running automatically on PR #9 and PR #13. | QA & Release | R2 | verified |
+| SC-2 | Signed-out protected route redirects in `proxy.ts`. [PR #12](https://github.com/chadluman/Streamcontrol/pull/12) merged to `main` (`69dfa43`); QA & Release approved (`3865547`) and verified live on `https://streamcontrol.studio` (`dpl_6etBpLdg3ZHfk5kLnZfwdzTTXfQZ`: `GET /account` -> `307 /sign-in?redirect_url=...`, `GET /app/control-room` -> `307 /sign-in?redirect_url=...`, `GET /app/control-room?demo=true` -> `200`). | Frontend | R2 | verified |
+| SC-3 | Server-enforced entitlements, Issue #2 foundation. [PR #11](https://github.com/chadluman/Streamcontrol/pull/11) merged to `main` (`0322614`); QA & Release approved (`036cd95`) and verified live on `https://streamcontrol.studio` (`GET /api/account/entitlements` signed-out -> `401` JSON, `POST /api/billing/checkout` signed-out -> `401` JSON). Issue #2 remains open pending SC-8 follow-ups. | Backend (review: QA & Release) | R2 | verified |
+| SC-4 | Ai-Brain project onboarding (Intake, Delivery Plan, baseline ADRs). [Ai-Brain PR #39](https://github.com/chadluman/Ai-Brain/pull/39) merged to `main` (`8e9b558`) after QA & Release approval (`2e9df73`). | Architect | R2 | verified |
+
+## Batch-2 Task Tracker
+
+Verified 2026-12-21 (America/Chicago). GitHub states checked 2026-12-21 evening CT.
+
+| ID | Task | Owner | Risk | Status |
+|---|---|---|---|---|
+| SC-5 | Dev org/workspace provisioning, Issue #1. [PR #9](https://github.com/chadluman/Streamcontrol/pull/9) merged to `main` (`272f294`) 2026-12-21 ~9:48 PM CT by Chad Luman; Vercel production `dpl_F4T9ksUpASL2LCZyDGipEh9ik8M9` READY. Clerk Production remains R3. Signed-in provisioning is untested. | Backend | R2 (Clerk Production remains R3) | verified |
+| SC-6 | Live-site polish and README cleanup. [PR #13](https://github.com/chadluman/Streamcontrol/pull/13) merged to `main` (`b91801f`) 2026-12-21 ~11:24 PM CT by Chad Luman; Vercel production `dpl_2kccJ8CFphQ3AtbqGzvYwTzcbbtE` READY. | Frontend | R2 | verified |
+| SC-7 | Post-deploy live verification of Batch-1 on `streamcontrol.studio` | QA & Release | R0 | verified (all 5 HTTP probes passed on `dpl_6etBpLdg3ZHfk5kLnZfwdzTTXfQZ` / `69dfa43` at 2026-12-21 ~6:46 PM CT) |
+| SC-8 | Issue #2 follow-up: org-owner plan resolution in `entitlements.ts`, deterministic `ORDER BY`, loader/route tests. [PR #14](https://github.com/chadluman/Streamcontrol/pull/14) merged to `main` (`255c13c`) 2026-12-21 ~11:24 PM CT by Chad Luman; Vercel production `dpl_GeFyKkxJwS1SFQnpMXKCCXfay86e` READY. Issue #2 remains open. | Backend | R2 | verified |
+
+## 2026-12-21 evening production record
+
+Recorded 2026-12-21 (America/Chicago). Chad Luman approved and merged Streamcontrol PRs #9, #13, #14, and #15; each merge deployed to production.
+
+| PR | Merge | When (CT) | Production deploy |
+|---|---|---|---|
+| [#9](https://github.com/chadluman/Streamcontrol/pull/9) | `272f294` | 2026-12-21 ~9:48 PM | `dpl_F4T9ksUpASL2LCZyDGipEh9ik8M9` READY |
+| [#13](https://github.com/chadluman/Streamcontrol/pull/13) | `b91801f` | 2026-12-21 ~11:24 PM | `dpl_2kccJ8CFphQ3AtbqGzvYwTzcbbtE` READY |
+| [#14](https://github.com/chadluman/Streamcontrol/pull/14) | `255c13c` | 2026-12-21 ~11:24 PM | `dpl_GeFyKkxJwS1SFQnpMXKCCXfay86e` READY |
+| [#15](https://github.com/chadluman/Streamcontrol/pull/15) | `2a9bb70` | 2026-12-21 ~11:32 PM | `dpl_6fdeZvW87UZeP1BVewZEjDU2mLSs` READY; aliases include `streamcontrol.studio` |
+
+Current production `main` is `2a9bb70`. [PR #15](https://github.com/chadluman/Streamcontrol/pull/15) blanked `VOICEMOD_CLIENT_KEY` and `TIKTOK_CLIENT_ID` in `.env.example`. Secret values are not recorded here.
+
+### Signed-out production probes
+
+Re-run 2026-12-21 ~11:35 PM CT on `https://streamcontrol.studio` after `2a9bb70` / `dpl_6fdeZvW87UZeP1BVewZEjDU2mLSs`. All signed-out probes passed:
+
+- `GET /account` -> `307 /sign-in?redirect_url=...`
+- `GET /account/onboarding` -> `307 /sign-in?redirect_url=...`
+- `GET /app/control-room` -> `307 /sign-in?redirect_url=...`
+- `GET /app/control-room?demo=true` -> `200`
+- `GET /api/account/entitlements` signed-out -> `401` JSON
+- `POST /api/billing/checkout` signed-out -> `401` JSON
+- `POST /api/account/provision` signed-out -> `401` JSON
+- `GET /favicon.ico` -> `200`
+- unmatched route -> `404` with a single `<meta name="robots" content="noindex"/>`
+
+Signed-in provisioning is still untested.
+
+### Production Neon schema check
+
+A read-only schema check on 2026-12-21 found production Neon has one branch, `main`, shared by Production, Preview, and Development. That branch has everything migrations `0000`–`0004` need, plus drift that is not in the repo:
+
+- A 6th journal row, hash `d054e522...`, applied Nov 2
+- Tables `clerk_webhook_events` and `platform_staff_access`
+- Columns `users.identity_status`, `users.identity_synced_at`, `users.last_authenticated_at`, `users.deleted_at`
+- Origin unknown
+
+This vault update did not reconnect to Neon. See [ADR-003](ADR-003-database-and-orm.md) and [ADR-005](ADR-005-workspace-goals-and-alerts.md).
+
+### Open follow-up
+
+Chad needs to rotate the Voicemod client key. A value was committed in git history. The value is not recorded here. Blanking `.env.example` in PR #15 does not remove the historical value.
+
+## Open Issues and PRs Mapping
+
+Repository: `chadluman/Streamcontrol`. Issues #1–#8 were created 2026-11-02. Mapping verified 2026-12-21 evening CT.
+
+| Item | Title / ref | Maps to | Notes |
+|---|---|---|---|
+| Issue #1 | Production provisioning: Clerk Production + signup to organization, workspace, and membership | [PR #9](https://github.com/chadluman/Streamcontrol/pull/9) merged (`272f294`); SC-5; R3 for Clerk Production | Issue #1 remains open. Dev provisioning code is on production `main`. Clerk Production activation remains R3 and is not authorized. Signed-in provisioning is untested. |
+| Issue #2 | Entitlements: plans, seats, roles, and permissions that actually enforce | [PR #11](https://github.com/chadluman/Streamcontrol/pull/11) merged (`0322614`); [PR #14](https://github.com/chadluman/Streamcontrol/pull/14) merged (`255c13c`); SC-3; SC-8 | Issue #2 remains open. Org-owner plan resolution is on production `main`. Remaining enforcement follow-ups stay open. |
+| Issue #3 | Durable persistence: goals, alerts, widgets, automations, and audience data | [PR #17](https://github.com/chadluman/Streamcontrol/pull/17); [ADR-005](ADR-005-workspace-goals-and-alerts.md) | Issue #3 remains open. PR #17 is the first slice (goals and alerts). Merging PR #17 does not apply migration `0005`. Applying `0005` is R3 and not approved. |
+| Issue #4 | Authorized TikTok adapter (currently permanent mock adapter) | Later Build increment | Mock adapter remains in place |
+| Issue #5 | Twitch, Kick, and YouTube adapters (planned only) | Later Build increment | Planned only |
+| Issue #6 | Hosted overlay transport (currently signed URLs + in-memory SSE; `apps/overlay-renderer` reserved) | Later Build increment | Reserved app is not a hosted transport |
+| Issue #7 | Signed desktop distribution (Electron 45 packaging/updater exists; no production signing cert or release host) | Later Release / R3 | Signing certificate and release host not present |
+| Issue #8 | Live billing and production ops (Stripe disabled; Vercel/Neon free plans; no production backup policy; R3) | ADR-004; R3 log | Live billing and paid-plan changes are not authorized |
+| PR #9 | Dev org/workspace provisioning; merged `272f294` | Issue #1; SC-5 | Merged and deployed 2026-12-21 ~9:48 PM CT. Clerk Production cutover remains R3. |
+| PR #13 | Live-site polish and README cleanup; merged `b91801f` | SC-6 | Merged and deployed 2026-12-21 ~11:24 PM CT. |
+| PR #14 | Org-owner entitlements; merged `255c13c` | Issue #2; SC-8 | Merged and deployed 2026-12-21 ~11:24 PM CT. |
+| PR #15 | Blanked values in `.env.example`; merged `2a9bb70` | Secret hygiene | Merged and deployed 2026-12-21 ~11:32 PM CT. Voicemod client key rotation remains open. |
+| PR #16 | Keep `/account` and `/account/onboarding` noindex; open; head `c130f82` | Account robots | Open 2026-12-21. CI green. Not merged. |
+| PR #17 | Goals/alerts persistence; open; head `f6ae4ec` | Issue #3; ADR-005 | Open 2026-12-21. CI green. Merging does not apply migration `0005`, which is R3 and not approved. |
+
+## R3 Authorization Log
+
+Chad Luman's explicit production-deploy approvals on 2026-12-21 are recorded below. Remaining listed R3 items stay **not yet authorized**. This note does not authorize R3 actions.
+
+### Authorized 2026-12-21
+
+| When | Action | Evidence |
+|---|---|---|
+| 2026-12-21 ~6:10 PM CT | Approved merging Streamcontrol [PR #11](https://github.com/chadluman/Streamcontrol/pull/11) (`036cd95` -> `0322614`) to `main` (Vercel production deploy) | Chad Luman explicit R3 approval |
+| 2026-12-21 ~6:44 PM CT | Approved merging Streamcontrol [PR #10](https://github.com/chadluman/Streamcontrol/pull/10) (`e5fa573` -> `fa14445`) and [PR #12](https://github.com/chadluman/Streamcontrol/pull/12) (`3865547` -> `69dfa43`) to `main` (Vercel production deploy) | Chad Luman explicit R3 approval |
+| 2026-12-21 ~9:48 PM CT | Approved merging Streamcontrol [PR #9](https://github.com/chadluman/Streamcontrol/pull/9) (`272f294`) to `main` (Vercel production deploy) | Chad Luman merge; production `dpl_F4T9ksUpASL2LCZyDGipEh9ik8M9` |
+| 2026-12-21 ~11:24 PM CT | Approved merging Streamcontrol [PR #13](https://github.com/chadluman/Streamcontrol/pull/13) (`b91801f`) and [PR #14](https://github.com/chadluman/Streamcontrol/pull/14) (`255c13c`) to `main` (Vercel production deploy) | Chad Luman merge; production `dpl_2kccJ8CFphQ3AtbqGzvYwTzcbbtE` and `dpl_GeFyKkxJwS1SFQnpMXKCCXfay86e` |
+| 2026-12-21 ~11:32 PM CT | Approved merging Streamcontrol [PR #15](https://github.com/chadluman/Streamcontrol/pull/15) (`2a9bb70`) to `main` (Vercel production deploy) | Chad Luman merge; production `dpl_6fdeZvW87UZeP1BVewZEjDU2mLSs` |
+
+### Not yet authorized
+
+| Item | Related record | Status |
+|---|---|---|
+| Clerk Production cutover | Issue #1; ADR-002 | Not yet authorized |
+| Production security-header deploy to `main` | Live production change | Not yet authorized |
+| Stripe live mode and paid billing | Issue #8; ADR-004 | Not yet authorized |
+| Vercel/Neon paid plans or domain changes | Issue #8 | Not yet authorized |
+| Real data migrations, including applying `0005` | Issue #3; PR #17; ADR-005 | Not yet authorized |
+| Deleting stale branches | Repository cleanup | Not yet authorized |
+| Voicemod client key rotation | PR #15 follow-up | Open; owner action |
+
+## Links
+
+- [Project Intake](Project%20Intake.md)
+- [ADR-001 — Monorepo and web stack](ADR-001-monorepo-and-web-stack.md)
+- [ADR-002 — Identity and auth](ADR-002-identity-and-auth.md)
+- [ADR-003 — Database and ORM](ADR-003-database-and-orm.md)
+- [ADR-004 — Billing and payments](ADR-004-billing-and-payments.md)
+- [ADR-005 — Workspace-scoped durable goals and alerts](ADR-005-workspace-goals-and-alerts.md)
+- [Projects Map](../Projects%20Map.md)
+- [Web Application Delivery](../../40-Playbooks/Web%20Application%20Delivery.md)

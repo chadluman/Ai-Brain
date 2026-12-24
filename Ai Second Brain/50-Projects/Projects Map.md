@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
+last_verified: 2026-12-21
 review_by: 2027-02-02
 risk: R0
 tags: [projects, map]
@@ -41,7 +41,13 @@ For a user-facing product, copy the [Interface Design Brief](../60-Templates/Int
 
 ## Projects
 
-No project folders exist yet in this snapshot. Add one when a real project starts; do not create placeholder project folders in advance.
+- stream-control
+  - [Project Intake](stream-control/Project%20Intake.md)
+  - [Delivery Plan](stream-control/Delivery%20Plan.md)
+  - [ADR-001 — Monorepo and web stack](stream-control/ADR-001-monorepo-and-web-stack.md)
+  - [ADR-002 — Identity and auth](stream-control/ADR-002-identity-and-auth.md)
+  - [ADR-003 — Database and ORM](stream-control/ADR-003-database-and-orm.md)
+  - [ADR-004 — Billing and payments](stream-control/ADR-004-billing-and-payments.md)
 
 ## Navigation
 

@@ -2,16 +2,20 @@
 status: draft
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-21
-review_by: 2027-01-21
+last_verified: 2026-12-22
+review_by: 2027-03-22
 risk: R3
 tags: [playbook, backend, database, aws, aurora, postgres, security]
 sources:
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Security.html
+  - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html
   - https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.html
+  - https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html
   - https://aws.amazon.com/rds/aurora/pricing/
 ---
 
@@ -23,7 +27,22 @@ This playbook covers Amazon Aurora PostgreSQL-Compatible Edition using provision
 
 Use Aurora PostgreSQL when PostgreSQL compatibility, AWS VPC/IAM integration, configurable high availability, replicas, backup controls, and mature operations justify the additional infrastructure and cost. Avoid it for a small application that cannot operate AWS networking, identity, monitoring, failover, and recovery safely.
 
-Recheck [Serverless behavior and limitations](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html), [security](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Security.html), [IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html), [backups](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html), [RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.html), engine/region support, and [pricing](https://aws.amazon.com/rds/aurora/pricing/) before selection.
+Recheck [Serverless behavior and limitations](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html), [auto-pause to 0 ACUs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html), the [Aurora PostgreSQL release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html), [security](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Security.html), [SSL/TLS CA bundles](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html), [IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html), [backups](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html), [RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.html), [CloudWatch Database Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html), engine/region support, and [pricing](https://aws.amazon.com/rds/aurora/pricing/) before selection.
+
+## Engine Version Currency (Verified 2026-12-22)
+
+Verified from the [Aurora PostgreSQL release calendar](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html):
+
+| Major | Aurora LTS | Aurora standard support ends | RDS Extended Support Y1 starts | Notes |
+|---|---|---|---|---|
+| PostgreSQL 18 | None yet | 2031-02-28 | 2031-03-01 | Aurora 18.3 released 2026-06-11 |
+| PostgreSQL 17 | 17.7 | 2030-02-28 | 2030-03-01 | Default choice for new LTS-oriented clusters |
+| PostgreSQL 16 | 16.8 | 2029-02-28 | 2029-03-01 | Supported LTS baseline |
+| PostgreSQL 15 | 15.10 | 2028-02-29 | 2028-03-01 | Plan major upgrades before 2028 |
+| PostgreSQL 14 | 14.6 | **2027-02-28** | **2027-03-01** | Approaching end of standard support; plan upgrade or budget for Extended Support |
+| PostgreSQL 13 | 13.9 | 2026-02-28 (ended) | Active since 2026-03 | Legacy only; incurs Extended Support fees |
+
+Do not start new clusters on PostgreSQL 13 or 14. Re-check exact eligible minor versions and regional availability before provisioning.
 
 ## Trust Boundary
 
@@ -46,7 +65,7 @@ IAM control-plane permission, database login, and end-user authorization are thr
 
 - Place the cluster in the intended VPC and private subnets by default. Set public accessibility off unless a reviewed requirement and compensating controls justify it.
 - Allow the database port only from named workload security groups or approved private paths. Avoid broad CIDRs.
-- Require TLS and validate the current AWS RDS CA and hostname through the driver.
+- Require TLS and validate the current AWS RDS CA and hostname through the driver. Verified 2026-12-22 ([Using SSL/TLS](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html)): RDS offers three CAs — `rds-ca-rsa2048-g1` (default), `rds-ca-rsa4096-g1`, and `rds-ca-ecc384-g1` — all included in the regional and global CA bundles. Confirm regional availability before selecting `rds-ca-rsa4096-g1` or `rds-ca-ecc384-g1` (not available in all Regions, e.g. Mumbai and Calgary).
 - Use separate IAM roles for infrastructure administration, deployment, migration, backup/recovery, monitoring, and application runtime.
 - Inside PostgreSQL, separate schema owner/migration, runtime, read-only, job, and emergency roles. The master/admin identity is not an application credential.
 - Prefer Secrets Manager rotation or IAM database authentication where its constraints fit. IAM database auth tokens last 15 minutes, require TLS, consume database resources, and are not a substitute for database grants.
@@ -135,7 +154,7 @@ The production TLS configuration must trust the current AWS RDS CA rather than r
 
 ## Capacity, Connections, and Failure
 
-- For Serverless v2, set minimum and maximum Aurora Capacity Units from measured workload and cost limits. Test scaling and, if enabled and supported, pause/scale-to-zero wake behavior.
+- For Serverless v2, set minimum and maximum Aurora Capacity Units from measured workload and cost limits. Verified 2026-12-22 ([auto-pause to 0 ACUs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)): auto-pause requires `MinCapacity=0` and a supported engine version (at least Aurora PostgreSQL 16.3, 15.7, 14.12, or 13.15; configure `SecondsUntilAutoPause` on the cluster). **Silent gotcha:** combining auto-pause with an incompatible feature does **not** raise an error — the instance simply will not auto-pause. Check AWS's current "Situations where Aurora serverless doesn't auto-pause" list before relying on idle savings, and note that resume capacity may be lower than pre-pause capacity. Avoid auto-pause on clusters with strict cold-start SLOs.
 - Bound application pools across the full fleet. Use RDS Proxy when connection churn, Lambda/serverless fan-out, or faster failover handling justifies its cost and limitations.
 - Configure statement, lock, idle-transaction, request, and job timeouts appropriate to the workload.
 - Retry transient connection/failover or serialization errors with jitter and a strict attempt/deadline bound. Retry whole transactions, not partial external effects.
@@ -148,12 +167,12 @@ The production TLS configuration must trust the current AWS RDS CA rather than r
 - Wrong-user/tenant direct IDs, lists, bulk work, exports, jobs, replicas, and admin paths are denied.
 - Parameter binding, input bounds, constraints, isolation, deadlock/serialization retry, and idempotency preserve invariants under concurrency.
 - Fleet connection count, proxy behavior, failover, DNS/connection recovery, Serverless scaling, max-capacity overload, and maintenance are tested.
-- Logs, Performance Insights/Database Insights as selected, Enhanced Monitoring, CloudWatch alarms, audit needs, and redaction are verified without recording secrets or sensitive query values.
+- Logs, **CloudWatch Database Insights** (Standard or Advanced mode), Enhanced Monitoring, CloudWatch alarms, audit needs, and redaction are verified without recording secrets or sensitive query values. Verified 2026-12-22 ([CloudWatch Database Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html)): **Performance Insights reached end-of-life on 2026-07-31** and users were migrated to Database Insights (Standard mode: flexible retention of 1–24 months at prior Performance Insights pricing; Advanced mode: 1–24 months retention at no extra cost).
 - Automated backup retention and snapshot policy meet requirements. Aurora continuous backups currently support point-in-time restore within a configured 1–35 day retention period; restore to a new isolated cluster and verify roles, parameters, extensions, data, permissions, and journeys.
 
 ## Cost and Exit
 
-Model instance or ACU capacity, I/O mode/requests, storage, backup and retained snapshots, replicas, Global Database if any, RDS Proxy, data transfer, KMS, Secrets Manager, logs/metrics, support, and idle non-production resources. Set budgets and alarms before provisioning.
+Model instance or ACU capacity, **Aurora Standard vs I/O-Optimized** cluster storage/I/O mode, storage, backup and retained snapshots, RDS Extended Support fees if running a past-standard-support major version, replicas, Global Database if any, RDS Proxy, data transfer, KMS, Secrets Manager, logs/metrics, support, and idle non-production resources. Set budgets and alarms before provisioning.
 
 For exit, use native PostgreSQL logical export/replication as qualified for the data size and downtime window. Inventory Aurora extensions/features, parameter groups, IAM auth, Secrets Manager, RDS Proxy, VPC/private DNS, replicas, snapshots, KMS, monitoring, IaC state, and AWS event integrations. Revoke and delete only after the target, rollback retention, and required exports are verified.
 

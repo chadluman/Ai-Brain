@@ -43,7 +43,7 @@ This vault contains **219 skills** (`Ai Second Brain/30-Skills/<slug>/SKILL.md`)
 
 ### Teaching, Coaching & Vault Operations (22)
 [coding-agent-rebuild-operations](coding-agent-rebuild-operations/SKILL.md), [documentation-handoff](documentation-handoff/SKILL.md), [evidence-led-software-study-design](evidence-led-software-study-design/SKILL.md), [multi-llm-vault-efficiency](multi-llm-vault-efficiency/SKILL.md), [obsidian-vault-practices](obsidian-vault-practices/SKILL.md), [second-brain-context-access](second-brain-context-access/SKILL.md), [teach-backend-api-engineering](teach-backend-api-engineering/SKILL.md), [teach-coitb-certification-pathway](teach-coitb-certification-pathway/SKILL.md), [teach-coitb-gpt-professional](teach-coitb-gpt-professional/SKILL.md), [teach-coitb-html-css](teach-coitb-html-css/SKILL.md), [teach-coitb-javascript](teach-coitb-javascript/SKILL.md), [teach-coitb-mysql](teach-coitb-mysql/SKILL.md), [teach-coitb-python](teach-coitb-python/SKILL.md), [teach-coitb-react](teach-coitb-react/SKILL.md), [teach-coitb-technical-sales](teach-coitb-technical-sales/SKILL.md), [teach-frontend-engineering](teach-frontend-engineering/SKILL.md), [teach-senior-web-development](teach-senior-web-development/SKILL.md), [teach-web-architecture-leadership](teach-web-architecture-leadership/SKILL.md), [teach-web-data-engineering](teach-web-data-engineering/SKILL.md), [teach-web-foundations](teach-web-foundations/SKILL.md), [teach-web-quality-delivery](teach-web-quality-delivery/SKILL.md), [teach-web-security](teach-web-security/SKILL.md)
-## Full Skill Status Table (216 Skills)
+## Full Skill Status Table (219 Skills)
 
 | Skill | Use it for | State |
 |---|---|---|
