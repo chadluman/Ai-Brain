@@ -1,6 +1,6 @@
 # Accessibility Standards and Evidence
 
-Verified 2026-10-21; regulation dates and measurement sources verified 2026-12-13. Recheck before a new compliance baseline or major release.
+Verified 2026-10-21; regulation dates and measurement sources verified 2026-12-13; ARIA rules and keyboard-interface references verified 2026-12-24. Recheck before a new compliance baseline or major release.
 
 ## Source Roles
 
@@ -10,6 +10,8 @@ Verified 2026-10-21; regulation dates and measurement sources verified 2026-12-1
 - [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) provides patterns, keyboard interaction, accessible-name guidance, and examples.
 - [APG introduction](https://www.w3.org/WAI/ARIA/apg/about/introduction/) explicitly distinguishes WCAG and ARIA as normative standards from APG as informative guidance.
 - [W3C `aria-practices` repository](https://github.com/w3c/aria-practices) is the official source repository linked from the APG publication. Treat examples as illustrative, not as automatically production-ready components.
+- [W3C Using ARIA](https://www.w3.org/TR/using-aria/) (W3C Discontinued Draft, 2026-02-24) retains the classic rules of ARIA (including the First Rule of ARIA: prefer native HTML elements) for historical reference while pointing authors to HTML-AAM, WAI-ARIA, and APG.
+- [APG Developing a Keyboard Interface](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) documents keyboard focus management and roving `tabindex` patterns for composite widgets.
 
 ## Regulation Dates (verified 2026-12-13, not legal advice)
 

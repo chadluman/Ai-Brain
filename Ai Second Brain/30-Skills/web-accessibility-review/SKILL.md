@@ -1,6 +1,6 @@
 ---
 name: web-accessibility-review
-description: "Use when planning or reviewing web accessibility against current W3C/WCAG standards and platform semantics: acceptance criteria, implementation review, remediation, and release evidence."
+description: "Use when planning or reviewing web accessibility and screen reader access against WCAG 2.2/ARIA: semantic HTML, ARIA rules, focus/roving tabindex, live regions, VoiceOver/NVDA/JAWS testing, and release evidence."
 ---
 
 # Web Accessibility Review
@@ -9,7 +9,7 @@ description: "Use when planning or reviewing web accessibility against current W
 
 Produce an evidence-backed accessibility plan or review that connects user impact and observable behavior to versioned W3C requirements, then defines fixes and verification.
 
-Read [standards and evidence](references/standards-and-evidence.md) when establishing the conformance target, reviewing custom widgets, or citing requirements.
+Read [standards and evidence](references/standards-and-evidence.md) when establishing the conformance target, reviewing custom widgets, or citing requirements. Use [screen reader testing checklist](references/screen-reader-testing-checklist.md) when verifying VoiceOver, NVDA, JAWS, or TalkBack journeys.
 
 ## Establish Scope
 
@@ -24,11 +24,19 @@ Read [standards and evidence](references/standards-and-evidence.md) when establi
 1. Use semantic HTML and built-in control behavior before adding ARIA or custom interaction.
 2. Verify keyboard access, logical order, visible and unobscured focus, escape/close behavior, and absence of keyboard traps.
 3. Verify names, roles, values, states, relationships, headings, landmarks, page titles, language, and status/error announcements.
-4. Verify text alternatives, captions/transcripts where required, form instructions, labels, validation, recovery, and authentication usability.
+4. Verify text alternatives (pair with [accessible-performant-images](../accessible-performant-images/SKILL.md)), captions/transcripts where required, form instructions, labels, validation, recovery, and authentication usability.
 5. Verify contrast, non-color cues, zoom, reflow, text spacing, orientation, target size, motion, flashing, time limits, and reduced-motion behavior as applicable.
 6. Exercise every critical journey and important component state, not only the initial page render.
 
 Automated checks are useful for repeatable detectable rules but are not sufficient. Combine them with keyboard review, visual inspection at relevant zoom/reflow settings, assistive-technology testing appropriate to the support matrix, and task-based human evaluation when risk warrants it.
+
+## Screen Reader, ARIA & Focus Rules
+
+- **First Rule of ARIA:** Use native HTML elements (`<button>`, `<a href>`, `<dialog>`, `<nav>`, `<main>`, `<details>`, `<input>`) before adding ARIA roles or custom keyboard handlers—native controls provide built-in semantics, focusability, and screen-reader announcements.
+- **Focus management & roving tabindex:** Trap focus safely inside modal dialogs (`<dialog>` / `aria-modal="true"`) and return focus to the invoking trigger on close; use **roving `tabindex`** (`0` on the active item, `-1` on siblings, arrow-key navigation) for composite widgets like menus, tablists, toolbars, and radio groups; on SPA route transitions, update `document.title` and move focus to the new view's `<h1>` or `<main tabindex="-1">` (or announce the route change).
+- **Live regions:** Render the live-region container in the DOM *before* injecting text updates. Use `aria-live="polite"` or `role="status"` for non-blocking toasts, save confirmations, and async search counts; reserve `aria-live="assertive"` or `role="alert"` strictly for urgent blocking errors or session-expiry warnings.
+- **Skip links:** Provide a "Skip to main content" link as the first focusable element on the page, visually revealed on keyboard focus and targeting `<main id="main-content" tabindex="-1">`.
+- Run the screen-reader smoke test in [screen reader testing checklist](references/screen-reader-testing-checklist.md) on critical flows before release.
 
 ## Automated Tools and Their Limits
 
@@ -53,4 +61,3 @@ Do not recommend ARIA solely to satisfy a checker. For custom widgets, compare b
 ## Completion
 
 Report tested scope, tools and versions, manual methods, passed and failed criteria, untested areas, limitations, and residual risk. Never state that a product is accessible or legally compliant when only a partial review was performed.
-
