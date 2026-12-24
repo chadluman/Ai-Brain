@@ -2,16 +2,19 @@
 status: draft
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-11-02
-review_by: 2027-02-02
+last_verified: 2026-12-24
+review_by: 2027-03-24
 risk: R3
 tags: [playbook, soc2, compliance, audit, security]
 sources:
   - https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
-  - https://secureframe.com/hub/soc-2/common-criteria
+  - https://www.aicpa-cima.com/news/article/aicpa-proposes-update-of-soc-2-r-trust-services-criteria-to-enhance-the-relevance-usability-and-value-of-cpas-reports
+  - https://www.aicpa-cima.com/resources/article/aicpa-exposure-drafts-proposed-2027-soc-2-trust-services-criteria-and-description-criteria
+  - https://www.aicpa-cima.com/news/article/aicpa-seeks-feedback-on-proposed-updates-to-soc-2-r-description-criteria
+  - https://vercel.com/docs/security/compliance
+  - https://neon.com/docs/security/compliance
   - https://clerk.com/security
-  - https://docs.stripe.com/security?locale=en-GB
-  - https://neon.com/guides/hipaa-compliant-applications
+  - https://docs.stripe.com/security
 ---
 
 # SOC 2 Readiness
@@ -22,7 +25,9 @@ This playbook orders the vault's SOC 2 skills into a delivery path for a solo or
 
 Use this playbook when a SOC 2 effort is being planned, when a customer asks for a report or a completed questionnaire, or when the team wants to know what "ready" actually means before spending money. Do not use it to claim a report, certification, or compliance status the organisation does not hold, and do not start an observation period before the readiness stages below are complete.
 
-Verify the current Trust Services Criteria reading, vendor report access, and cost quotes with the engaged auditor and the vendors' own pages at engagement time. The 2026-11-02 research run behind this playbook used index fetches for official vendor pages, not a live browser window, and did not fetch Vercel's current official compliance page at all — so Vercel report status, plan gates, and retention limits in this playbook are flagged for re-verification, not treated as primary-source verified.
+Verify the current Trust Services Criteria reading, vendor report access, and cost quotes with the engaged auditor and the vendors' own pages at engagement time. On 2026-12-24, official compliance pages for Vercel (`vercel.com/docs/security/compliance`), Neon (`neon.com/docs/security/compliance`), Clerk (`clerk.com/security`), and Stripe (`docs.stripe.com/security`) were re-verified; exact log-retention tiers and plan-gated report-access limits remain console-verified at engagement time.
+
+> **Standards watch (verified 2026-12-24):** AICPA issued exposure drafts for **Proposed 2027 SOC 2 Trust Services Criteria** (announced 2026-10-28, downloadable 2026-11-16) and **Proposed 2027 Description Criteria** (2026-11-17). Public comment is open through **2027-01-15**. If approved, the proposed TSC would be effective for engagements beginning on or after **2027-12-31** (early adoption permitted) and adds points of focus for AI governance, model monitoring, prompt manipulation, data poisoning, AI output transparency, training data management, and automated decision-making.
 
 ## Trust Boundary
 
