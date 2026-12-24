@@ -2,7 +2,7 @@
 status: draft
 owner: vault-owner
 created: 2026-11-02
-last_verified: 2026-12-18
+last_verified: 2026-12-23
 review_by: 2027-03-18
 risk: R3
 tags: [playbook, auth, identity, clerk, nextjs, security]
@@ -10,6 +10,7 @@ sources:
   - https://clerk.com/docs/nextjs/getting-started/quickstart
   - https://clerk.com/changelog/2026-12-15-switch-to-rsa-3072-signing-keys
   - https://clerk.com/changelog/2026-12-10-social-connection-email-controls
+  - https://nextjs.org/blog/december-2026-security-release
 ---
 
 # Clerk Integration
@@ -29,7 +30,7 @@ untrusted client -> Clerk hosted sign-in / session -> Next.js proxy/middleware (
 server action / route handler -> await auth() -> verified userId -> application authorization -> tenant-scoped data
 ```
 
-The proxy/middleware file is not the sole authorization boundary. Re-check authorization in every Server Action and Route Handler that reads or changes data, even when the route is already protected by middleware. A protected route proves a session exists; it does not prove the user may access that record, tenant, or operation.
+The proxy/middleware file is **not** an authorization boundary—treat it as defense-in-depth routing convenience only. Starting with the [Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release) (2026-12-15), Next.js no longer classifies Proxy (middleware) bypasses as security vulnerabilities and treats them as ordinary bugs. Always call `await auth()` and verify resource/tenant authorization close to the data in every Server Component, Server Action, Route Handler, and data-access layer function, even when the route is matched by `proxy.ts` or `middleware.ts`. A protected route proves a session check ran in proxy; it does not prove the user may access that record, tenant, or operation.
 
 ## Prerequisites and Approval Boundaries
 

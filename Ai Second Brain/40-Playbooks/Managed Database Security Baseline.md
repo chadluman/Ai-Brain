@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-10-21
+last_verified: 2026-12-23
 review_by: 2027-01-21
 risk: R3
 tags: [playbook, backend, database, security]
@@ -11,6 +11,7 @@ sources:
   - https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
   - https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
   - https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+  - https://www.postgresql.org/support/versioning/
 ---
 
 # Managed Database Security Baseline
@@ -86,6 +87,15 @@ Use distinct identities for control-plane administration, migrations/schema owne
 - Backups must cover every system of record, including file/object data that a database backup omits.
 - Test restoration into an isolated destination, then verify schema, permissions, tenant isolation, counts, invariants, representative journeys, and achieved RPO/RTO.
 - Treat replicas and synchronization as availability tools, not independent backups.
+
+### Supported Engine & Patch Currency (PostgreSQL checked 2026-12-23)
+
+Keep the managed database engine on a vendor-supported major version and current minor patch release; end-of-life majors stop receiving security fixes and must be scheduled for upgrade. Per the [PostgreSQL versioning policy](https://www.postgresql.org/support/versioning/) (checked 2026-12-23):
+
+- **End of life:** PostgreSQL **14** reached end of life on **2026-11-12** (final minor `14.25`). Do not select 14 for new work; schedule upgrades for existing 14 deployments.
+- **Supported majors and current minors:** `19.0` (released 2026-11-19, EOL 2031-11-19), `18.7` (EOL 2030-11-14), `17.12` (EOL 2029-11-08), `16.16` (EOL 2028-11-09), and `15.20` (EOL 2027-11-11). Verify extension compatibility and provider-supported versions before upgrading to a new major release.
+
+This check refreshes the PostgreSQL lifecycle facts only; the broader baseline review remains scheduled for `review_by: 2027-01-21`.
 
 ## 8. Observe Abuse, Failure, and Cost
 

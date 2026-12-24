@@ -1,6 +1,6 @@
 # Backend Runtime and Framework Evidence
 
-Verified: 2026-10-21. The Node.js snapshot below was checked 2026-12-14. The other lifecycle links were not re-fetched on that date.
+Verified: 2026-10-21. The Node.js snapshot and security advisory currency below were checked 2026-12-23 (prior check 2026-12-14). The other lifecycle links were not re-fetched on that date.
 
 ## Runtime Lifecycle Sources
 
@@ -21,6 +21,12 @@ The [Node.js releases page](https://nodejs.org/en/about/previous-releases) says 
 - Node.js 27 is Alpha. It is not a production line.
 
 [Evolving the Node.js release schedule](https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule) (2026-03-10) says that, starting with Node.js 27, there is one major per year and every major becomes LTS after its Current phase. Node.js 26 is the last line under the previous odd/even model. The post says the schedule can still change and points at `schedule.json` as the current support record.
+
+### Node.js Security Advisory Currency (checked 2026-12-23)
+
+- **Critical `JSON.parse()` memory corruption (`CVE-2026-143945`).** Per the [Node.js 26.15.1 security notice](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability), V8 14.6 in Node.js 26.x up to `26.15.0` (and Node.js 27 alpha up to `27.0.0-alpha.0.3.0`) leaves internal state corrupted on certain deeply nested, malformed JSON documents even when `JSON.parse()` throws `SyntaxError`. Wrapping calls in `try`/`catch` or relying on a framework JSON parser does not prevent it; upgrade to `26.15.1` or later (Node.js 27 alpha: `27.0.0-alpha.0.4.0`). The fix shipped in `26.15.1` on 2026-12-17. Node.js 24 and 22 are **not** affected.
+- **2026-12-09 security releases.** Per [Node.js December 9, 2026 Security Releases](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases), updates `v26.15.0`, `v24.24.0`, and `v22.24.0` fixed high-severity issues across 26.x, 24.x, and 22.x—HTTP/2 `respondWithFD()` use-after-free crash (`CVE-2026-143941`), TLS 1.2 renegotiation leaving `socket.authorized` true (`CVE-2026-143942`), bracketed IPv6 literal skipping IP SAN matching (`CVE-2026-143943`), and PEM public key `Proc-Type`/`DEK-Info` headers blocking the event loop on OpenSSL pass-phrase input (`CVE-2026-143948`)—plus medium-severity fixes and dependency updates (`llhttp`, `openssl`, `undici`, `zstd`).
+- **Minimum patched LTS floors (2026-12-23):** Node.js `26.15.1`, `24.24.0`, and `22.24.0`. Re-check the [Node.js vulnerability blog](https://nodejs.org/en/blog/vulnerability) before pinning or upgrading.
 
 ## Interpretation Boundaries
 
