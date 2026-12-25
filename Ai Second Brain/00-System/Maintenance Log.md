@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-12-24
+last_verified: 2026-12-25
 review_by: 2027-03-24
 risk: R0
 tags: [system, maintenance]
@@ -258,3 +258,15 @@ Record material additions, updates, reviews, deprecations, and archive actions h
   - [Web Form Design](../30-Skills/web-form-design/Web%20Form%20Design.md) — added explicit `aria-describedby` + `aria-invalid="true"` wiring, multi-step form patterns, and accessible CAPTCHA alternatives (rate limiting, honeypots, Cloudflare Turnstile, passkeys/WebAuthn).
   - [Web Accessibility Review](../30-Skills/web-accessibility-review/Web%20Accessibility%20Review.md) — added First Rule of ARIA, focus management & roving `tabindex`, live regions, skip links, and a dedicated [Screen Reader Testing Checklist](../30-Skills/web-accessibility-review/references/screen-reader-testing-checklist.md) covering VoiceOver, NVDA, JAWS, and TalkBack.
 - Updated `Skills Map.md`, `README.md`, and `Vault Map.md` counts to 222 skills and ran `python3 scripts/validate_vault.py` with zero errors.
+
+## 2026-12-25 - Web Lifecycle Gaps: Landing Page CRO, Pre-Launch Cutover, Growth/Retention Loops & Structured Data Reference
+
+### Outcome
+
+- Added 3 new draft skills closing the remaining gaps identified in the 2026-12-25 End-to-End Web Development Best Practices review (bringing the vault from 222 to 225 skills):
+  - [Landing Page, CRO, and Copywriting](../30-Skills/landing-page-cro-copywriting/Landing%20Page,%20CRO,%20and%20Copywriting.md) — value-proposition hierarchy, 5-second clarity test, trust-signal placement, accessible CTAs, objection handling, FTC Dark Patterns / 16 CFR Part 465 / EU UCPD & Omnibus dark-pattern audits, and hypothesis-driven CRO.
+  - [Pre-Launch Cutover Readiness](../30-Skills/pre-launch-cutover-readiness/Pre-Launch%20Cutover%20Readiness.md) — phased T-7d to T+7d go-live runbook covering 301 redirect maps, DNS TTL lowering, live-vs-sandbox key checks, `noindex`/canonical flip, legal/consent verification, rollback drills, and clean-session smoke tests.
+  - [Web Growth and Retention Loops](../30-Skills/web-growth-retention-loops/Web%20Growth%20and%20Retention%20Loops.md) — cohort retention curves, habit loops, consent-aware lifecycle triggers (linking to `email-deliverability-operations` for RFC 8058/SPF/DKIM/DMARC), qualitative feedback, honest cancellation flows (noting the 2026-02-12 FTC Negative Option Rule status), and monthly experimentation cadence.
+- Enriched [Web Discoverability and SEO](../30-Skills/web-discoverability-seo/SKILL.md) with a conditional reference [Structured Data, Social Cards, and Hreflang](../30-Skills/web-discoverability-seo/references/structured-data-and-social-cards.md) covering JSON-LD best practices and XSS-safe escaping, 2023 HowTo/FAQPage and 2025 Google Search simplification deprecations, Open Graph / X Card metadata, and `hreflang`/`x-default`/self-referencing canonical rules.
+- Updated `Skills Map.md`, `Vault Map.md`, and `README.md` counts to 225 skills.
+- Risk classification: `R0` (static Markdown reference material only; `R2`/`R3` operational boundaries noted inside each skill).

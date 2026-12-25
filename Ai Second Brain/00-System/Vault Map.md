@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-12-24
+last_verified: 2026-12-25
 review_by: 2027-03-24
 risk: R0
 tags: [system, map]
@@ -68,7 +68,7 @@ Review a note when its `review_by` date arrives or when a security, compatibilit
 | Vault map and glossary | Approved |
 | Starter templates | Core templates approved for first use; interface design brief is draft pending representative project use |
 | Architecture Selection | Draft pending realistic project validation |
-| Research waves | Focused skills drafted or maintained; 222 skills currently present (including PRs #18–#45 plus Legal Policy, Cookie Consent, and Accessible Images skills through 2026-12-24) and 23 playbooks (including the Expo Build, Submit, and Update Integration playbook). Full frontmatter, Bootstrap 6 checksum-preservation, and relative-link validation run 2026-12-24 |
+| Research waves | Focused skills drafted or maintained; 225 skills currently present (including PRs #18–#46 plus Landing Page CRO, Pre-Launch Cutover, and Web Growth/Retention skills through 2026-12-25) and 23 playbooks (including the Expo Build, Submit, and Update Integration playbook). Full frontmatter, Bootstrap 6 checksum-preservation, and relative-link validation run 2026-12-25 |
 | Technology catalog | Source registry, design-reference catalog, and six-service backend/database shortlist reviewed; exact provider/plan/asset decisions remain project-driven |
 | End-to-end web application playbook | Drafted and link-validated; pending representative project exercise |
 | Intentional interface design playbook | Drafted and link-validated; pending representative design-to-implementation exercise |
