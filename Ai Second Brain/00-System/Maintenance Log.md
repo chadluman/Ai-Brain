@@ -2,8 +2,8 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-12-21
-review_by: 2027-03-21
+last_verified: 2026-12-24
+review_by: 2027-03-24
 risk: R0
 tags: [system, maintenance]
 sources: []
@@ -245,3 +245,16 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 
 - Confirmed npm integrity `sha512-iTCYXXUbH81ZxLZ2A79/pOSpVfPlP2lzxmWSCKTfvI6C6MoXuouHPl/PJwSPbvdq9YzJX+Vqp0SmsmykrUAYOQ==` against the downloaded tarball and the Streamcontrol lockfile.
 - Inventoried the installed package, confirmed no install lifecycle scripts and no runtime dependencies, hashed the WASM and data blobs, and checked OSV and the GitHub advisory list on 2026-12-22.
+
+## 2026-12-24 - Legal Policy Pages, Cookie Consent, Accessible Images & Form/Screen-Reader Enrichments
+
+### Outcome
+
+- Added 3 new draft skills (bringing the vault from 219 to 222 skills):
+  - [Legal Policy Pages Design](../30-Skills/legal-policy-pages-design/Legal%20Policy%20Pages%20Design.md) — GDPR Art. 13–14, CCPA/CPRA Notice at Collection, clickwrap assent & audit logging, auto-renewal disclosures, policy-to-telemetry parity, and R3 legal sign-off gates.
+  - [Cookie Consent Management](../30-Skills/cookie-consent-management/Cookie%20Consent%20Management.md) — prior opt-in blocking, equal-prominence Reject All / Accept All parity, Google Consent Mode v2, Global Privacy Control (`Sec-GPC: 1` / `navigator.globalPrivacyControl`), preference center & withdrawal, and privacy-preserving consent logging.
+  - [Accessible Performant Images](../30-Skills/accessible-performant-images/Accessible%20Performant%20Images.md) — W3C WAI `alt` decision tree, decorative/functional/complex images, inline SVG/icon accessibility, responsive `srcset`/`sizes`/`<picture>` AVIF/WebP delivery, and LCP/CLS Core Web Vitals optimization.
+- Enriched 2 existing skills with verified 2026-12-24 primary sources:
+  - [Web Form Design](../30-Skills/web-form-design/Web%20Form%20Design.md) — added explicit `aria-describedby` + `aria-invalid="true"` wiring, multi-step form patterns, and accessible CAPTCHA alternatives (rate limiting, honeypots, Cloudflare Turnstile, passkeys/WebAuthn).
+  - [Web Accessibility Review](../30-Skills/web-accessibility-review/Web%20Accessibility%20Review.md) — added First Rule of ARIA, focus management & roving `tabindex`, live regions, skip links, and a dedicated [Screen Reader Testing Checklist](../30-Skills/web-accessibility-review/references/screen-reader-testing-checklist.md) covering VoiceOver, NVDA, JAWS, and TalkBack.
+- Updated `Skills Map.md`, `README.md`, and `Vault Map.md` counts to 222 skills and ran `python3 scripts/validate_vault.py` with zero errors.

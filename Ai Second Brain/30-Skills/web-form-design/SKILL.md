@@ -1,6 +1,6 @@
 ---
 name: web-form-design
-description: Design or review an accessible, secure, resilient web form from data collection through server processing and user feedback. Use for sign-up, checkout, search, settings, uploads, or multi-step flows; do not treat client-side validation as a security boundary.
+description: "Design or review accessible, secure, resilient web forms: native semantics, aria-describedby/aria-invalid error wiring, multi-step flows, accessible CAPTCHA alternatives, and authoritative server validation."
 ---
 
 # Web Form Design
@@ -21,10 +21,12 @@ Identify the user goal, data fields and sensitivity, legal or retention constrai
 2. Use the correct native form, label, input, button, fieldset, legend, autocomplete, inputmode, and type semantics. Add custom controls only when native behavior cannot meet a real requirement.
 3. Make instructions, required state, format expectations, and privacy consequences available before input. Do not rely on placeholder text as the only label or instruction.
 4. Use client-side validation for timely assistance. Apply the same authoritative business and security validation on the server, independent of client code and static types.
-5. On failure, preserve safe user input, identify errors in text, associate each message with its control, provide a summary when useful, move focus deliberately, and avoid erasing progress.
-6. Protect state-changing requests according to the session and request model. Address CSRF, authorization, replay and duplicate submission, rate limits, idempotency, mass assignment, injection, and sensitive values in URLs or logs.
-7. Define loading, success, partial success, timeout, retry, interruption, expired-session, conflict, and server-failure states. Confirm consequential submissions and make reversals available where possible.
-8. Test the critical flow with keyboard, screen reader, zoom, touch, autofill, password managers where relevant, client JavaScript unavailable or failed, slow and duplicate requests, invalid server responses, and supported browsers.
+5. **Wire errors and hints explicitly for assistive tech:** On failure, preserve safe user input, identify errors in text, associate hints and inline error messages via `aria-describedby` (referencing both hint and error IDs when present), set `aria-invalid="true"` on invalid controls, provide a top error summary when multiple fields fail, move focus deliberately (to the summary or first invalid field), and avoid erasing progress.
+6. **Structure multi-step forms cleanly:** Show a clear progress indicator (e.g., "Step 2 of 4 — Shipping"), move focus to the new step heading or main container on transition, preserve entered state across Back/Next navigation and reloads, validate each step incrementally (and the full payload on the server), and include a review step before irreversible submissions.
+7. Protect state-changing requests according to the session and request model. Address CSRF, authorization, replay and duplicate submission, rate limits, idempotency, mass assignment, injection, and sensitive values in URLs or logs.
+8. **Use accessible abuse-prevention instead of puzzle CAPTCHAs:** Prefer server-side rate limiting, behavioral/risk scoring, honeypot fields (hidden from both visual users and screen readers via `aria-hidden="true"` and `tabindex="-1"`), invisible/managed challenges (such as Cloudflare Turnstile), or passkeys/WebAuthn for authentication (aligning with WCAG 2.2 SC 3.3.8 Accessible Authentication) rather than distorted-text or visual/audio puzzle CAPTCHAs that block assistive-technology users.
+9. Define loading, success, partial success, timeout, retry, interruption, expired-session, conflict, and server-failure states. Confirm consequential submissions and make reversals available where possible.
+10. Test the critical flow with keyboard, screen reader, zoom, touch, autofill, password managers where relevant, client JavaScript unavailable or failed, slow and duplicate requests, invalid server responses, and supported browsers.
 
 ## Safety Boundaries
 
@@ -35,4 +37,4 @@ Identify the user goal, data fields and sensitivity, legal or retention constrai
 
 ## Completion
 
-Deliver the field and data inventory, semantic structure, client and server validation contract, error and status behavior, security controls, idempotency and recovery rules, accessibility and failure tests, retention and telemetry boundaries, evidence dates, and known risks.
+Deliver the field and data inventory, semantic structure, client and server validation contract, ARIA error and multi-step behavior, security and accessible anti-abuse controls, idempotency and recovery rules, accessibility and failure tests, retention and telemetry boundaries, evidence dates, and known risks.
