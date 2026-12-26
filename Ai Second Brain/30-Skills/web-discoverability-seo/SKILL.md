@@ -9,7 +9,7 @@ description: "Use when improving organic search discoverability for public web c
 
 Produce a prioritized, evidence-led plan for qualified organic visibility that connects audience needs and original content value to sound crawl, index, rendering, and measurement behavior. Treat ranking as an uncertain outcome to improve and observe, never a guaranteed deliverable.
 
-Read [discoverability evidence](references/discoverability-evidence.md) before asserting crawler or ranking behavior, collecting search evidence, or adding vendor-specific markup. Follow the vault's [Research Standard](../../00-System/Research%20Standard.md), especially its access and collection boundary.
+Read [discoverability evidence](references/discoverability-evidence.md) before asserting crawler or ranking behavior, collecting search evidence, or adding vendor-specific markup. Read [structured data, social cards, and hreflang](references/structured-data-and-social-cards.md) when implementing JSON-LD (including deprecated/restricted types such as HowTo, FAQPage, and 2025 Search simplification phase-outs), Open Graph / X Cards, or multilingual `hreflang` and canonical rules. Follow the vault's [Research Standard](../../00-System/Research%20Standard.md), especially its access and collection boundary.
 
 ## Inputs
 

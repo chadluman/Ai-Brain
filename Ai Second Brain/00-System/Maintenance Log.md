@@ -2,7 +2,7 @@
 status: approved
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-12-24
+last_verified: 2026-12-25
 review_by: 2027-03-24
 risk: R0
 tags: [system, maintenance]
@@ -269,3 +269,24 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Enriched 6 existing skills with concise, cross-linked heuristics: [Web Form Design](../30-Skills/web-form-design/Web%20Form%20Design.md), [Information Architecture and Routing](../30-Skills/information-architecture-routing/Information%20Architecture%20and%20Routing.md), [Mobile Web Experience Design](../30-Skills/mobile-web-experience-design/Mobile%20Web%20Experience%20Design.md), [Web Performance Plan](../30-Skills/web-performance-plan/Web%20Performance%20Plan.md), [AI Chat and Copilot UI Design](../30-Skills/ai-chat-copilot-ui-design/AI%20Chat%20and%20Copilot%20UI%20Design.md), and [Interface Quality Review](../30-Skills/interface-quality-review/Interface%20Quality%20Review.md).
 - Paraphrased the copyrighted book in original wording; cited primary research origins in each evidence note. Kept all checksummed Bootstrap 6 prerelease files untouched.
 - Updated Skills Map (Quick Routing Index group 41 to 43, status table), README, and Vault Map counts to 224.
+
+## 2026-12-25 - Web Lifecycle Gaps: Landing Page CRO, Pre-Launch Cutover, Growth/Retention Loops & Structured Data Reference
+
+### Outcome
+
+- Added 3 new draft skills closing the remaining gaps identified in the 2026-12-25 End-to-End Web Development Best Practices review (bringing the vault from 222 to 225 skills):
+  - [Landing Page, CRO, and Copywriting](../30-Skills/landing-page-cro-copywriting/Landing%20Page,%20CRO,%20and%20Copywriting.md) — value-proposition hierarchy, 5-second clarity test, trust-signal placement, accessible CTAs, objection handling, FTC Dark Patterns / 16 CFR Part 465 / EU UCPD & Omnibus dark-pattern audits, and hypothesis-driven CRO.
+  - [Pre-Launch Cutover Readiness](../30-Skills/pre-launch-cutover-readiness/Pre-Launch%20Cutover%20Readiness.md) — phased T-7d to T+7d go-live runbook covering 301 redirect maps, DNS TTL lowering, live-vs-sandbox key checks, `noindex`/canonical flip, legal/consent verification, rollback drills, and clean-session smoke tests.
+  - [Web Growth and Retention Loops](../30-Skills/web-growth-retention-loops/Web%20Growth%20and%20Retention%20Loops.md) — cohort retention curves, habit loops, consent-aware lifecycle triggers (linking to `email-deliverability-operations` for RFC 8058/SPF/DKIM/DMARC), qualitative feedback, honest cancellation flows (noting the 2026-02-12 FTC Negative Option Rule status), and monthly experimentation cadence.
+- Enriched [Web Discoverability and SEO](../30-Skills/web-discoverability-seo/SKILL.md) with a conditional reference [Structured Data, Social Cards, and Hreflang](../30-Skills/web-discoverability-seo/references/structured-data-and-social-cards.md) covering JSON-LD best practices and XSS-safe escaping, 2023 HowTo/FAQPage and 2025 Google Search simplification deprecations, Open Graph / X Card metadata, and `hreflang`/`x-default`/self-referencing canonical rules.
+- Updated `Skills Map.md`, `Vault Map.md`, and `README.md` counts to 225 skills.
+- Risk classification: `R0` (static Markdown reference material only; `R2`/`R3` operational boundaries noted inside each skill).
+
+## 2026-12-25 - Synced PR #47 with main after PR #48
+
+### Outcome
+
+- Merged `origin/main` into `brain-researcher/web-lifecycle-gaps-2026-12-25` and kept both sides: the two Laws of UX skills from PR #48 and the three web-lifecycle skills from PR #47.
+- Updated Skills Map, README, and Vault Map counts to 227 skills. Quick Routing Index group counts already summed to 227 after the automatic merge.
+- Checksummed Bootstrap 6 prerelease files were not modified.
+
