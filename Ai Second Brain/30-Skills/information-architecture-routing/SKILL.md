@@ -36,6 +36,16 @@ Create a task-centered, accessible information architecture with durable resourc
 8. Plan route change as a data migration: map old to new, choose status and method semantics, preserve query data safely, update internal links and sitemaps, retain redirects, and monitor unresolved traffic.
 9. Test keyboard and screen-reader navigation, focus after route change, zoom, small viewport, no JavaScript, expired session, unauthorized deep link, missing record, stale bookmark, locale switch, and offline recovery.
 
+## Psychology-Informed Navigation Heuristics
+
+See [UX Psychology Principles](../ux-psychology-principles/SKILL.md) for sources and limits.
+
+- **Match familiar conventions (Jakob's Law):** Put global navigation, search, logo-to-home, cart, and account entry where the audience expects them. Record and test any deliberate departure.
+- **Do not cap menus at seven items (Miller's Law):** Visible navigation is scanned, not memorized. Group related links with headings, spacing, or dividers instead of removing useful destinations to meet a number.
+- **Control choice load (Hick's Law):** Offer filters and secondary options when they become relevant, split complex selection tasks into steps, and surface popular or recommended destinations without hiding the rest.
+- **Label icons:** Pair navigation icons with text labels, because icon meanings vary across products and users.
+- **Support orientation after change:** When restructuring navigation, consider letting users preview or temporarily keep the familiar version, and keep redirects so learned paths still work.
+
 ## Required Output
 
 - task and content model

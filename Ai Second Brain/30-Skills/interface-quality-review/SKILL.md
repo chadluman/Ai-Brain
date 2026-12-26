@@ -31,6 +31,17 @@ If no design thesis or acceptance criteria exist, report that as the first proce
 7. **Performance and resilience:** Route measurement to [Web Performance Plan](../web-performance-plan/SKILL.md); still flag design choices that create obvious loading, layout-shift, battery, GPU, bandwidth, or low-end-device risk.
 8. **Distinctiveness and restraint:** Verify that signature choices support the product, borrowed ideas have provenance, and decoration does not overwhelm task or content.
 
+## Psychology and Ethics Checks
+
+Use these checks with the review order above; see [UX Psychology Principles](../ux-psychology-principles/SKILL.md) and [Ethical UX Design](../ethical-ux-design/SKILL.md).
+
+- **Emphasis (Von Restorff Effect):** Is there one clear primary action per view, with emphasis that does not rely on color alone and does not resemble advertising?
+- **Polish versus usability (Aesthetic-Usability Effect):** Does the visual quality hide task problems? Weigh observed task performance above subjective impressions.
+- **Familiarity (Jakob's Law):** Do navigation, controls, and flows follow conventions the audience knows, and are departures justified and tested?
+- **Choice and grouping (Hick's and Miller's Laws):** Are choices manageable at each step, and is dense content chunked and scannable without arbitrary item limits?
+- **Peaks, endings, and waits (Peak-End Rule and Doherty Threshold):** Are errors, confirmations, final steps, and loading states handled well and given timely feedback?
+- **Manipulation:** Are consent, pricing, subscription, and cancellation choices presented symmetrically and without pressure or obstruction?
+
 ## Findings
 
 For every finding, include location and state, expected behavior or design rule, observed result, user or product impact, reproducible evidence, severity, smallest durable correction, and verification method.

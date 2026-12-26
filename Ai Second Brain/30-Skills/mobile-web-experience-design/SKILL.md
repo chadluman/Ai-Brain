@@ -28,6 +28,15 @@ Use [Web Platform Compatibility](../web-platform-compatibility/SKILL.md) to set 
 6. Optimize for mobile networks and devices: bundle size, image and media sizes, font loading, and startup time, measured on a real mid-range device on a slow network, not only on a desktop with throttling. Use [Web Performance Plan](../web-performance-plan/SKILL.md) for budgets.
 7. Verify on real devices: iOS Safari, Android Chrome, and at least one major in-app browser, across the supported OS versions, for every critical journey, including install, push, offline, deep link, and payment flows where they apply.
 
+## Touch Target and Reach Heuristics
+
+See [UX Psychology Principles](../ux-psychology-principles/SKILL.md) for the Fitts's Law background.
+
+- Treat platform minimums as floors, not goals: Apple recommends 44 × 44 pt for touch, Material Design 48 × 48 dp, and WCAG 2.2 SC 2.5.8 sets a 24 × 24 CSS px minimum with exceptions. Larger targets reduce precision demands and feel easier to use.
+- Keep adequate spacing between adjacent targets (Material Design suggests at least 8 dp) so near-misses do not activate the wrong control, especially for opposing actions such as accept and decline.
+- Place frequent and primary actions where they are easy to reach; on phones, people tend to view and touch most accurately near the center of the screen, and one-handed thumb reach varies by grip and device size.
+- Prefer buttons over gesture-only actions for critical tasks, and always provide a visible alternative to a gesture.
+
 ## Safety and Permission Boundaries
 
 - Do not request device permissions, push permission, or install prompts before the user understands the value. Explain each request in context and handle denial gracefully.
