@@ -34,6 +34,17 @@ Produce a trustworthy, accessible, and secure conversational or copilot UI where
    - Visually separate untrusted model/retrieved content from trusted system chrome and approval controls so prompt-injected text cannot spoof system banners, buttons, or authorization prompts.
    - Ensure keyboard navigation, focus management, and ARIA live-region announcements keep streaming updates, tool cards, and approval dialogs accessible without hijacking scroll or focus.
 
+## Mental Models, Expectations, and Trust
+
+See [UX Psychology Principles](../ux-psychology-principles/SKILL.md) for the underlying principles.
+
+- **Familiar conventions (Jakob's Law):** Keep recognizable chat patterns such as a message composer, send and stop controls, message history, and clear speaker distinction, so users can focus on their task.
+- **Intent-based interaction (Tesler's Law):** Natural language moves complexity into the system but hides available actions. Show example prompts, suggested next actions, or capability hints, and keep direct controls for frequent tasks.
+- **Response time (Doherty Threshold):** Acknowledge a submitted prompt immediately and show streaming text or step progress; long tool runs should show what is happening rather than an idle screen.
+- **Calibrated trust:** Do not present generated output as more certain than it is; pair confidence cues with citations and verification paths, and make AI-generated content identifiable.
+- **Peaks and endings:** Errors, refusals, cancellations, and completed actions shape how users remember the assistant; make them clear, recoverable, and specific.
+- **Ethical boundaries:** Avoid engagement loops, guilt-based prompts, or designs that encourage emotional dependence; see [Ethical UX Design](../ethical-ux-design/SKILL.md).
+
 ## Safety and Scope
 
 - Never render unsanitized HTML, arbitrary Markdown image URLs to untrusted third-party origins (which can exfiltrate conversation data via query strings), or model-generated executable code.

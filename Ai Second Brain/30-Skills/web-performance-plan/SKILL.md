@@ -46,6 +46,16 @@ Treat them as budgets to defend, not guarantees: confirm the thresholds and the 
 
 If real-user monitoring or analytics is proposed, perform privacy, consent, data-minimization, retention, telemetry, and dependency review before adding a library or endpoint.
 
+## Perceived Responsiveness
+
+Core Web Vitals remain the measurement basis. Use these interaction-feedback heuristics from the Doherty Threshold (see [UX Psychology Principles](../ux-psychology-principles/SKILL.md)) when planning loading and response states:
+
+- Aim for visible feedback to user actions within about 400 ms, even when the underlying work takes longer.
+- When content takes longer, show skeleton screens or low-resolution image placeholders that reserve space, which also helps avoid layout shift.
+- Progress indicators make waits feel more tolerable; for waits beyond about 10 seconds, add an estimate of remaining time and a description of the current step.
+- Optimistic UI can confirm reversible actions immediately, but it must reconcile clearly and visibly if the action later fails.
+- Do not make automatic changes so fast that users miss them, and do not add artificial delay to imply thoroughness in a misleading way.
+
 ## Completion
 
 Deliver the baseline, budgets, field/lab distinction, bottleneck evidence, prioritized actions, regression gates, monitoring plan, data limitations, and re-evaluation triggers. A Lighthouse score may support diagnosis but must not be the sole performance acceptance criterion.
