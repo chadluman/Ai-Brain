@@ -259,6 +259,17 @@ Record material additions, updates, reviews, deprecations, and archive actions h
   - [Web Accessibility Review](../30-Skills/web-accessibility-review/Web%20Accessibility%20Review.md) — added First Rule of ARIA, focus management & roving `tabindex`, live regions, skip links, and a dedicated [Screen Reader Testing Checklist](../30-Skills/web-accessibility-review/references/screen-reader-testing-checklist.md) covering VoiceOver, NVDA, JAWS, and TalkBack.
 - Updated `Skills Map.md`, `README.md`, and `Vault Map.md` counts to 222 skills and ran `python3 scripts/validate_vault.py` with zero errors.
 
+## 2026-12-25 - Laws of UX Distillation: UX Psychology Principles, Ethical UX Design, and UX/UI Enrichments
+
+### Outcome
+
+- Distilled the user-supplied *Laws of UX, Second Edition* (Jon Yablonski, O'Reilly Media, 2024) into 2 new draft skills, bringing the vault from 222 to 224 skills:
+  - [UX Psychology Principles](../30-Skills/ux-psychology-principles/UX%20Psychology%20Principles.md) — ten psychology-based heuristics (Jakob's, Fitts's, Miller's, Hick's, Postel's, and Tesler's laws, Peak-End Rule, Aesthetic-Usability Effect, Von Restorff Effect, Doherty Threshold) as decision guidance with common misuses, a review workflow, AI and spatial-interface considerations, and a method for turning principles into team design principles.
+  - [Ethical UX Design](../30-Skills/ethical-ux-design/Ethical%20UX%20Design.md) — behavior-shaping mechanisms (variable rewards, infinite loops, social affirmation, personalization, defaults, removed friction, reciprocity, deceptive patterns), a review workflow, deliberate friction, and FTC, OECD, and EU DSA scoping sources.
+- Enriched 6 existing skills with concise, cross-linked heuristics: [Web Form Design](../30-Skills/web-form-design/Web%20Form%20Design.md), [Information Architecture and Routing](../30-Skills/information-architecture-routing/Information%20Architecture%20and%20Routing.md), [Mobile Web Experience Design](../30-Skills/mobile-web-experience-design/Mobile%20Web%20Experience%20Design.md), [Web Performance Plan](../30-Skills/web-performance-plan/Web%20Performance%20Plan.md), [AI Chat and Copilot UI Design](../30-Skills/ai-chat-copilot-ui-design/AI%20Chat%20and%20Copilot%20UI%20Design.md), and [Interface Quality Review](../30-Skills/interface-quality-review/Interface%20Quality%20Review.md).
+- Paraphrased the copyrighted book in original wording; cited primary research origins in each evidence note. Kept all checksummed Bootstrap 6 prerelease files untouched.
+- Updated Skills Map (Quick Routing Index group 41 to 43, status table), README, and Vault Map counts to 224.
+
 ## 2026-12-25 - Web Lifecycle Gaps: Landing Page CRO, Pre-Launch Cutover, Growth/Retention Loops & Structured Data Reference
 
 ### Outcome
@@ -270,3 +281,12 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Enriched [Web Discoverability and SEO](../30-Skills/web-discoverability-seo/SKILL.md) with a conditional reference [Structured Data, Social Cards, and Hreflang](../30-Skills/web-discoverability-seo/references/structured-data-and-social-cards.md) covering JSON-LD best practices and XSS-safe escaping, 2023 HowTo/FAQPage and 2025 Google Search simplification deprecations, Open Graph / X Card metadata, and `hreflang`/`x-default`/self-referencing canonical rules.
 - Updated `Skills Map.md`, `Vault Map.md`, and `README.md` counts to 225 skills.
 - Risk classification: `R0` (static Markdown reference material only; `R2`/`R3` operational boundaries noted inside each skill).
+
+## 2026-12-25 - Synced PR #47 with main after PR #48
+
+### Outcome
+
+- Merged `origin/main` into `brain-researcher/web-lifecycle-gaps-2026-12-25` and kept both sides: the two Laws of UX skills from PR #48 and the three web-lifecycle skills from PR #47.
+- Updated Skills Map, README, and Vault Map counts to 227 skills. Quick Routing Index group counts already summed to 227 after the automatic merge.
+- Checksummed Bootstrap 6 prerelease files were not modified.
+

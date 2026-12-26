@@ -28,6 +28,16 @@ Identify the user goal, data fields and sensitivity, legal or retention constrai
 9. Define loading, success, partial success, timeout, retry, interruption, expired-session, conflict, and server-failure states. Confirm consequential submissions and make reversals available where possible.
 10. Test the critical flow with keyboard, screen reader, zoom, touch, autofill, password managers where relevant, client JavaScript unavailable or failed, slow and duplicate requests, invalid server responses, and supported browsers.
 
+## Psychology-Informed Form Heuristics
+
+Apply these alongside the workflow above; see [UX Psychology Principles](../ux-psychology-principles/SKILL.md) for the underlying principles.
+
+- **Tolerate human input (Postel's Law):** Accept common variations such as spaces, hyphens, or punctuation in phone numbers, names with spaces, hyphens, apostrophes, or very short lengths, and pasted values with surrounding whitespace. Normalize on the server, and never tell a user their name is "wrong" or "not accepted" when the format is merely unexpected.
+- **Let the system carry complexity (Tesler's Law):** Prefill known data, reuse a billing address for shipping when the user chooses, support autofill and password managers, and avoid asking again for information the system already has.
+- **Enlarge and place targets (Fitts's Law):** Associate each label with its control so clicking or tapping the label activates it, keep the submit action close to the last field, and separate destructive or opposing actions from the primary action.
+- **Design the ending (Peak-End Rule):** Make confirmation and success states clear and reassuring, show password or format requirements live before failure, and make error recovery preserve progress, because people remember frustrating peaks and final moments strongly.
+- **Keep consent honest:** Do not preselect marketing opt-ins or hide decline options; see [Ethical UX Design](../ethical-ux-design/SKILL.md).
+
 ## Safety Boundaries
 
 - Never trust hidden fields, disabled controls, client validation, client-generated identifiers, prices, roles, or authorization claims.
