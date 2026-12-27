@@ -1,6 +1,6 @@
 # Accessibility Standards and Evidence
 
-Verified 2026-10-21; regulation dates and measurement sources verified 2026-12-13; ARIA rules and keyboard-interface references verified 2026-12-24. Recheck before a new compliance baseline or major release.
+Verified 2026-10-21; regulation dates and measurement sources verified 2026-12-13; European Accessibility Act scoping verified 2026-12-27; ARIA rules and keyboard-interface references verified 2026-12-24. Recheck before a new compliance baseline or major release.
 
 ## Source Roles
 
@@ -18,7 +18,7 @@ Verified 2026-10-21; regulation dates and measurement sources verified 2026-12-1
 - [ADA.gov fact sheet on the Title II web and mobile app rule](https://www.ada.gov/resources/2024-03-08-web-rule/) says state and local governments must meet WCAG 2.1 Level AA for web content and mobile apps by 2027-04-26 (total population 50,000 or more) or 2028-04-26 (under 50,000, and special district governments).
 - [Federal Register 91 FR 20902, 2026-04-20](https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web) is the interim final rule that moved those dates from 2026-04-24 and 2027-04-26. It changed no other provision and says the ongoing Title II duty applies regardless of compliance dates. DOJ says it may publish a proposed rule to reconsider the substance of the 2024 rule.
 - Not verified from a primary source: a [secondary tracker](https://digitalaccessibilityindex.com/ada-title-ii-web-rule/) (checked 2026-11-27) reports that the National Federation of the Blind sued DOJ and HHS on 2026-05-21 (D. Md., No. 1:26-cv-02007) to restore the original dates, with no ruling on the merits yet. It also reports that HHS moved its Section 504 web rule dates to 2027-05-11 and 2028-05-10. Check the court docket and the Federal Register before relying on either.
-- The European Accessibility Act has applied since June 2025, as recorded in the skill. Its national transposition details were not rechecked in this pass.
+- The European Accessibility Act (Directive (EU) 2019/882) has applied to covered products and consumer services since 28 June 2025. Directive-level scope, microenterprise exemption, transitional measures, and EN 301 549 V4.1.1 status were checked on 2026-12-27 in [European Accessibility Act Scoping](european-accessibility-act-scoping.md). National transposition details were not reviewed.
 
 ## Automated-Testing Evidence (verified 2026-12-13)
 
