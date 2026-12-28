@@ -290,3 +290,19 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Updated Skills Map, README, and Vault Map counts to 227 skills. Quick Routing Index group counts already summed to 227 after the automatic merge.
 - Checksummed Bootstrap 6 prerelease files were not modified.
 
+## 2026-12-28 - Daily Batch: Age Assurance Primary-Source Verification and DSA, NIS2, and Data Act Scoping
+
+### Outcome
+
+- Verified the open age-assurance items listed in the [Research Queue](Research%20Queue.md) from primary sources and updated [Age Assurance Evidence](../30-Skills/age-assurance-minor-protection/references/age-assurance-evidence.md):
+  - Louisiana: Acts 2026, No. 185 provides that Act 481 of 2025 shall not become effective; the new R.S. 51:1771-1775 take effect 2027-07-01. Recorded developer duties, age categories, the "significant change" definition, and attorney-general enforcement from the Louisiana Legislature text.
+  - Ofcom: read the Part 3 guidance on highly effective age assurance (published 24 April 2025), which confirms the four criteria (technically accurate, robust, reliable, fair) and that self-declaration without other methods is not regarded as age assurance. Updated the matching sentence in [Age Assurance and Minor Protection](../30-Skills/age-assurance-minor-protection/SKILL.md).
+  - Australia: recorded the social media minimum age obligation (section 63D, from 10 December 2025), eSafety's position on self-declaration, and the 26 March 2026 compilation of the platform rules, including exclusions.
+  - Brazil: recorded Lei 15.211/2025 (Digital ECA, in force 17 March 2026) and Decreto 12.880/2026 duties for app stores, operating systems, and in-scope app and web providers.
+- Added three draft R0 scoping references under [EU Product Regulation Readiness](../30-Skills/eu-product-regulation-readiness/SKILL.md), closing the DSA, NIS2, and Data Act items listed as remaining in the Research Queue:
+  - [Digital Services Act Scoping](../30-Skills/eu-product-regulation-readiness/references/digital-services-act-scoping.md)
+  - [NIS2 Directive Scoping](../30-Skills/eu-product-regulation-readiness/references/nis2-scoping.md)
+  - [EU Data Act Scoping](../30-Skills/eu-product-regulation-readiness/references/data-act-scoping.md)
+- Linked the DSA note from [Content Moderation Evidence](../30-Skills/content-moderation-operations/references/content-moderation-evidence.md).
+- No skills or playbooks were added, so counts stay at 227 skills and 23 playbooks on main. Open PRs #49 and #50 were checked and are not duplicated.
+- Risk classification: R0 (static Markdown reference material only). Not legal advice.
