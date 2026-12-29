@@ -56,6 +56,19 @@ Core Web Vitals remain the measurement basis. Use these interaction-feedback heu
 - Optimistic UI can confirm reversible actions immediately, but it must reconcile clearly and visibly if the action later fails.
 - Do not make automatic changes so fast that users miss them, and do not add artificial delay to imply thoroughness in a misleading way.
 
+## React Compiler (React and React Native)
+
+For React or React Native apps with measured responsiveness problems caused by unnecessary re-renders, consider React Compiler before adding manual memoization. Verified 2026-12-27:
+
+- React Compiler 1.0 was released as stable on 2025-10-07. It is a build-time tool that memoizes components, hooks, and values automatically, and it works on React and React Native. It works best with React 19 and also supports React 17 and 18. npm `latest` for `babel-plugin-react-compiler` was `1.0.0` on 2026-12-27.
+- Diagnose first. Confirm with profiling that re-rendering, not network, data loading, or bundle size, drives the INP or interaction problem. It optimizes re-render work; it is not a loading or bundle-size optimization, so do not expect it to fix LCP.
+- Components or hooks that break the Rules of React are skipped, not broken: the compiler leaves them unoptimized and compiles the rest. Compiler diagnostics surface through `eslint-plugin-react-hooks` (`recommended` / `recommended-latest`), which can be run before adopting the compiler.
+- Adopt incrementally in existing apps: directory-based Babel `overrides`, opt-in `compilationMode: 'annotation'` with the `"use memo"` directive, `"use no memo"` to exclude code, or runtime gating. Compare field or lab interaction metrics before and after on representative journeys.
+- Keep existing manual `memo`, `useMemo`, and `useCallback` until compiled output is verified; the lint rule `preserve-manual-memoization` flags cases where the compiler cannot preserve existing manual memoization.
+- The compiler and its build-tool integration are executable build dependencies: pin exact versions and review them under the R2 rules before enabling. Setup differs by toolchain (Babel, Vite, Next.js, React Router, Expo/Metro, Rspack); follow the official installation guide for the project's toolchain, and place the compiler first in the Babel plugin pipeline.
+
+Sources: [React Compiler v1.0](https://react.dev/blog/2025/10/07/react-compiler-1) (2025-10-07), [Introduction](https://react.dev/learn/react-compiler/introduction), [Installation](https://react.dev/learn/react-compiler/installation), [Incremental Adoption](https://react.dev/learn/react-compiler/incremental-adoption), [eslint-plugin-react-hooks](https://react.dev/reference/eslint-plugin-react-hooks), and the npm registry for `babel-plugin-react-compiler`.
+
 ## Completion
 
 Deliver the baseline, budgets, field/lab distinction, bottleneck evidence, prioritized actions, regression gates, monitoring plan, data limitations, and re-evaluation triggers. A Lighthouse score may support diagnosis but must not be the sole performance acceptance criterion.
