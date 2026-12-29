@@ -20,7 +20,7 @@ Use [Product Discovery and Scope](../product-discovery-scope/SKILL.md) to define
 
 ## Workflow
 
-1. **Match entry intent and message:** Mirror the promise, audience, and terminology from the referring search query, ad, or link in the headline (`<h1>») and opening sentence. Split landing pages by distinct intent rather than stuffing conflicting audiences onto one page.
+1. **Match entry intent and message:** Mirror the promise, audience, and terminology from the referring search query, ad, or link in the headline (`<h1>`) and opening sentence. Split landing pages by distinct intent rather than stuffing conflicting audiences onto one page.
 2. **Pass the 5-second clarity test above the fold:** Show (a) what the product is, (b) who it is for, (c) the concrete outcome, (d) one crisp primary call to action (CTA), and (e) a realistic visual or preview—without forcing visitors to scroll or decode jargon.
 3. **Structure a scannable proof sequence:** Use concrete subheadings, short paragraphs, and bullet lists that map directly to the buyer's decision path: Problem & Stakes -> How It Works -> Specific Benefits & Differentiation -> Verified Proof -> Pricing / Risk Reversal -> Objection-Handling FAQ -> Final CTA.
 4. **Place specific, honest trust signals near friction points:** Anchor verifiable social proof, security facts, refund or cancellation terms, response times, and transparent pricing directly beside signup, pricing, and checkout CTAs. Never fabricate reviews, viewer counts, or logos.

@@ -39,7 +39,7 @@ See [UX Psychology Principles](../ux-psychology-principles/SKILL.md) for the Fit
 
 ## Safety and Permission Boundaries
 
-- Do not request device permissions, push permission, or install prompts before the user understands the value. Explain each request in context and handle denial gracefully.
+- Do not request device permissions, push permission, or install prompts before the user understands the value. Explain each request in context and handle denial gracefully. For location, see [Location Permissions and Location Data](../mobile-security-privacy/references/location-permissions-and-data.md).
 - Do not store sensitive data in mobile browser storage by default, and clear it on logout, account switch, and shared-device use.
 - In-app browsers may share cookies, state, or network behavior with their host app. Do not assume an in-app browser is a private, isolated browser, and do not pass credentials through deep links or URLs.
 - Store submission, push credentials, and production configuration are R3 where they apply and require immediate authorization.

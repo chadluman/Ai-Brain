@@ -327,3 +327,15 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Linked the DSA note from [Content Moderation Evidence](../30-Skills/content-moderation-operations/references/content-moderation-evidence.md).
 - No skills or playbooks were added, so counts stay at 228 skills and 24 playbooks. PRs #49 and #50 were checked and are not duplicated.
 - Risk classification: R0 (static Markdown reference material only). Not legal advice.
+
+## 2026-12-29 - Daily Batch: Mobile Release Deadlines, Location Permissions, npm Publishing, and Vault Integrity
+
+### Outcome
+
+- Updated [Mobile Release Operations](../30-Skills/mobile-release-operations/SKILL.md) and [Mobile Release Evidence](../30-Skills/mobile-release-operations/references/mobile-release-evidence.md) with Google's 2026-11-19 announcement that global Android developer verification begins in January 2027.
+- Added Apple's April 2027 upload requirements (27 SDKs; iOS and iPadOS deployment target iOS 15 or later) to [Mobile Release Operations](../30-Skills/mobile-release-operations/SKILL.md), [App Store Policy Readiness](../30-Skills/app-store-policy-readiness/SKILL.md), and [App Store Policy Evidence](../30-Skills/app-store-policy-readiness/references/app-store-policy-evidence.md).
+- Added the draft R0 reference [Location Permissions and Location Data](../30-Skills/mobile-security-privacy/references/location-permissions-and-data.md), including Google Play's minimum-scope location policy mandatory from 2027-01-27.
+- Replaced the earlier January 2027 estimate for npm's end of direct publishing with 2FA-bypass tokens by the 2027-02-28 target in [Software Supply Chain Review](../30-Skills/software-supply-chain-review/SKILL.md) and its [evidence](../30-Skills/software-supply-chain-review/references/supply-chain-evidence.md), recording conflicting npm statements about whether affected tokens expire.
+- Restored 83 closing backticks that had been written as `»` in five notes from the 2026-12-25 web lifecycle batch, and added the missing Stream Control ADR-005 link to [Projects Map](../50-Projects/Projects%20Map.md).
+- No skills or playbooks were added, so counts stay at 228 skills and 24 playbooks. Existing skill statuses are unchanged. Checksummed Bootstrap 6 prerelease files were not modified. PRs #49, #50, and #51 were checked and are not duplicated.
+- Risk classification: R0 (static Markdown reference material only). Sources were read on 2026-12-29; no migration or device test was run. Only the specified items were rechecked, so earlier verification dates for other content were preserved.

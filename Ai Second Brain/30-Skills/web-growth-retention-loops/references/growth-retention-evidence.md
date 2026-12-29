@@ -5,7 +5,7 @@ Verified 2026-12-25. Regulatory notes are engineering scoping inputs, **not lega
 ## Lifecycle Email & Unsubscribe Requirements
 
 - **FTC CAN-SPAM Act Compliance Guide:** [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) (implementing 16 CFR Part 316) covers commercial email obligations: accurate header/subject lines, physical postal address, conspicuous opt-out mechanism, and timely honoring of opt-outs.
-- **RFC 8058 One-Click Unsubscribe:** [RFC 8058 (January 2017)](https://www.rfc-editor.org/info/rfc8058/) standardizes `List-Unsubscribe» and `List-Unsubscribe-Post» headers for one-click opt-out without login walls.
+- **RFC 8058 One-Click Unsubscribe:** [RFC 8058 (January 2017)](https://www.rfc-editor.org/info/rfc8058/) standardizes `List-Unsubscribe` and `List-Unsubscribe-Post` headers for one-click opt-out without login walls.
 - **Gmail Email Sender Guidelines:** [Gmail Help — Email sender guidelines](https://support.google.com/mail/answer/81126?hl=en) requires SPF or DKIM for all senders and spam rates below 0.3% in Postmaster Tools; for bulk senders (5,000+ messages/day to Gmail accounts), requires SPF + DKIM + DMARC alignment, one-click unsubscribe, and a visible unsubscribe link in marketing/subscribed messages. Full transport/DNS setup lives in [Email Deliverability Operations](../../email-deliverability-operations/SKILL.md).
 
 ## Subscription Cancellation & Privacy
