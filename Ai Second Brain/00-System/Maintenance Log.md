@@ -290,6 +290,27 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Updated Skills Map, README, and Vault Map counts to 227 skills. Quick Routing Index group counts already summed to 227 after the automatic merge.
 - Checksummed Bootstrap 6 prerelease files were not modified.
 
+## 2026-12-26 - Daily Improvement Batch: GraphQL API Design, Better Auth Playbook, AI Crawler/Agent Discovery & Bootstrap 6 Re-Check
+
+### Outcome
+
+- Added 1 new draft skill (bringing the vault from 227 to 228 skills):
+  - [GraphQL API Design](../30-Skills/graphql-api-design/GraphQL%20API%20Design.md) plus conditional reference [GraphQL Security, Standards, and Performance](../30-Skills/graphql-api-design/references/graphql-security-and-performance.md) — covers September 2026 GraphQL Spec and September 2026 GraphQL over HTTP Spec (both released 2026-11-12), OWASP GraphQL Cheat Sheet controls (depth/cost/alias/batching limits, field/object authz, persisted documents, introspection/error masking), Relay cursor pagination, typed domain errors, and N+1 DataLoader batching.
+- Added 1 new draft provider playbook (bringing playbooks from 23 to 24):
+  - [Better Auth Integration](../40-Playbooks/Better%20Auth%20Integration.md) — self-hosted MIT-licensed TypeScript authentication (`v1.7.32`, 2026-12-23) covering env var names (`BETTER_AUTH_SECRET`, `BETTER_AUTH_SECRETS`, `BETTER_AUTH_URL`), DB adapter setup & CLI migrations, `toNextJsHandler` mounting, `scrypt`/CSRF/Origin/`trustedOrigins`/Fetch Metadata/rate-limit hardening, secret rotation, and export/rollback. Added corresponding entry to [Auth, Payments, and Hosting Services](../20-Catalog/Auth%20Payments%20Hosting%20Services.md) and [Playbooks Map](../40-Playbooks/Playbooks%20Map.md).
+- Enriched [Web Discoverability and SEO](../30-Skills/web-discoverability-seo/SKILL.md) with a conditional reference [AI Crawler Governance and Agent Discovery](../30-Skills/web-discoverability-seo/references/ai-crawler-and-agent-discovery.md) covering verified vendor crawler tokens (OpenAI `GPTBot`/`OAI-SearchBot`/`ChatGPT-User`/`OAI-AdsBot`, Anthropic `ClaudeBot`/`Claude-SearchBot`/`Claude-User`, Google `Google-Extended`, Apple `Applebot-Extended`, Perplexity `PerplexityBot`/`Perplexity-User`), Cloudflare AI Crawl Control / Managed `robots.txt` / Content Signals / Markdown for Agents, `/llms.txt` v2.1 proposal stance, and prompt-injection safety rules.
+- Re-checked Bootstrap 6 release/advisory status ahead of the `2027-01-12` review date: `v6.0.0-alpha.2` (2026-11-23, commit `03f96ca`) remains the latest release and `GHSA-hhp5-vh47-5858` / `GHSA-pj28-6c95-2682` remain the only two GitHub Security Advisories listed. Recorded in [Research Queue](Research%20Queue.md); all 23 checksummed Bootstrap 6 files (including [Bootstrap 6 Prerelease Skill Boundary](../20-Catalog/Bootstrap%206%20Prerelease%20Skill%20Boundary.md)) remain untouched.
+- Reconciled `Skills Map.md`, `Playbooks Map.md`, `Vault Map.md`, and `README.md` to 228 skills and 24 playbooks. Risk level: `R0` (static Markdown documentation only; R2/R3 boundaries noted inside operational playbooks).
+
+## 2026-12-27 - Daily Improvement Batch: Trusted Types, European Accessibility Act Scoping, and React Compiler
+
+### Outcome
+
+- Enriched [Browser Security Policy](../30-Skills/browser-security-policy/SKILL.md) with a workflow step and conditional reference [Trusted Types and HTML Sanitization](../30-Skills/browser-security-policy/references/trusted-types-and-html-sanitization.md). The vault previously had no Trusted Types or HTML Sanitizer API guidance. The reference records Trusted Types as Baseline Newly available since 2026-02-24 (Firefox 148, Safari 26), report-only rollout, policy allow-lists, the rule that policies must sanitize, and the HTML Sanitizer API as not Baseline (no Safari implementation), including safe versus unsafe methods and mutation XSS.
+- Enriched [Web Accessibility Review](../30-Skills/web-accessibility-review/SKILL.md) with conditional reference [European Accessibility Act Scoping](../30-Skills/web-accessibility-review/references/european-accessibility-act-scoping.md), addressing the directive-level part of the European Accessibility Act item left open in the [Research Queue](Research%20Queue.md). It covers consumer-service scope including e-commerce, content exclusions, Annex I website, mobile app, e-commerce, and banking requirements, Article 13 provider duties, the Article 4(5) microenterprise exemption, Article 14 disproportionate burden, Article 32 transitional measures, and EN 301 549 V4.1.1 (2026-09, aligned with WCAG 2.2), which was reported as not yet cited in the Official Journal. National transposition was not reviewed. Not legal advice.
+- Enriched [Web Performance Plan](../30-Skills/web-performance-plan/SKILL.md) with a React Compiler section: stable 1.0 (2025-10-07; npm `latest` 1.0.0), diagnose re-render cost first, skipped non-conforming components, incremental adoption, keeping manual memoization until verified, and R2 review of the build dependency.
+- No skills or playbooks were added; counts stay at 228 skills and 24 playbooks. Checksummed Bootstrap 6 prerelease files were not modified. Risk level: `R0`.
+
 ## 2026-12-28 - Daily Batch: Age Assurance Primary-Source Verification and DSA, NIS2, and Data Act Scoping
 
 ### Outcome
@@ -304,5 +325,5 @@ Record material additions, updates, reviews, deprecations, and archive actions h
   - [NIS2 Directive Scoping](../30-Skills/eu-product-regulation-readiness/references/nis2-scoping.md)
   - [EU Data Act Scoping](../30-Skills/eu-product-regulation-readiness/references/data-act-scoping.md)
 - Linked the DSA note from [Content Moderation Evidence](../30-Skills/content-moderation-operations/references/content-moderation-evidence.md).
-- No skills or playbooks were added, so counts stay at 227 skills and 23 playbooks on main. Open PRs #49 and #50 were checked and are not duplicated.
+- No skills or playbooks were added, so counts stay at 228 skills and 24 playbooks. PRs #49 and #50 were checked and are not duplicated.
 - Risk classification: R0 (static Markdown reference material only). Not legal advice.

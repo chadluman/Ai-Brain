@@ -1,7 +1,7 @@
 ---
 aliases:
   - web-accessibility-review
-last_verified: 2026-12-24
+last_verified: 2026-12-27
 review_by: 2027-03-24
 ---
 

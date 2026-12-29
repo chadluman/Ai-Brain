@@ -12,6 +12,7 @@ Verified: 2026-10-21; Local Network Access section verified 2026-12-13
 - [Fetch Metadata Request Headers](https://www.w3.org/TR/fetch-metadata/) is a W3C Working Draft defining request-context signals such as site, mode, destination, and user activation.
 - [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) describes Fetch Metadata policy with mandatory fallback behavior and places it alongside token and origin defenses.
 - [Subresource Integrity](https://www.w3.org/TR/SRI/) is a W3C Working Draft defining browser verification of fetched resource integrity. Exact algorithm and browser support must be checked.
+- [Trusted Types and HTML Sanitization](trusted-types-and-html-sanitization.md) records Trusted Types (Baseline Newly available since 2026-02-24) and HTML Sanitizer API support and limits, verified 2026-12-27.
 - [OWASP HTTP Headers Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html) summarizes security-relevant response headers and their common boundaries. It is practical guidance rather than a copy-ready universal configuration.
 
 ## Local Network Access (verified 2026-12-13)

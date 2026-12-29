@@ -51,8 +51,9 @@ Chrome (since 142, October 2025) and Firefox (since 153, desktop) ask the user b
 9. Add server-side Fetch Metadata policy for applicable cross-site request filtering with Origin or Referer and token fallbacks for supported legacy clients. Never use it as the only CSRF defense.
 10. Apply `X-Content-Type-Options: nosniff`, correct media types, safe download disposition, and subresource integrity where externally hosted immutable resources and browser support make it effective.
 11. Test critical routes, authentication, payments, editors, uploads, downloads, workers, offline behavior, embeds, extensions, and third-party failure across supported browsers and webviews.
-12. If any page reaches a local device or localhost service, apply the Local Network and Loopback Access rules above and test prompt, grant, and denial paths in each supported browser.
-13. Record every directive, owner, exception, compatibility fallback, report destination, data handling rule, staged deployment, rollback, and re-review trigger.
+12. For DOM-based XSS defense in depth, evaluate Trusted Types (`require-trusted-types-for 'script'` plus a `trusted-types` policy allow-list), starting in report-only mode, and prefer safe DOM APIs or the HTML Sanitizer API's safe methods such as `setHTML()` where supported. See [Trusted Types and HTML Sanitization](references/trusted-types-and-html-sanitization.md).
+13. If any page reaches a local device or localhost service, apply the Local Network and Loopback Access rules above and test prompt, grant, and denial paths in each supported browser.
+14. Record every directive, owner, exception, compatibility fallback, report destination, data handling rule, staged deployment, rollback, and re-review trigger.
 
 ## Required Output
 
@@ -69,4 +70,4 @@ Do not call the policy complete until enforced headers are verified on every rel
 
 ## Conditional Reference
 
-Read [Browser Security Policy Evidence](references/browser-security-policy-evidence.md) before selecting directives or copying a header set. Use [Web Application Security Review](../web-app-security-review/SKILL.md) for the wider application and [Session and Cookie Security](../session-cookie-security/SKILL.md) for sessions and CSRF.
+Read [Browser Security Policy Evidence](references/browser-security-policy-evidence.md) before selecting directives or copying a header set. Read [Trusted Types and HTML Sanitization](references/trusted-types-and-html-sanitization.md) before adopting Trusted Types or native HTML sanitization. Use [Web Application Security Review](../web-app-security-review/SKILL.md) for the wider application and [Session and Cookie Security](../session-cookie-security/SKILL.md) for sessions and CSRF.
