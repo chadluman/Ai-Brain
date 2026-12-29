@@ -48,6 +48,7 @@ For a user-facing product, copy the [Interface Design Brief](../60-Templates/Int
   - [ADR-002 — Identity and auth](stream-control/ADR-002-identity-and-auth.md)
   - [ADR-003 — Database and ORM](stream-control/ADR-003-database-and-orm.md)
   - [ADR-004 — Billing and payments](stream-control/ADR-004-billing-and-payments.md)
+  - [ADR-005 — Workspace-scoped durable goals and alerts](stream-control/ADR-005-workspace-goals-and-alerts.md)
 
 ## Navigation
 

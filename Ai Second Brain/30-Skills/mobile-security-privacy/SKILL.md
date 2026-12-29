@@ -58,3 +58,5 @@ Do not call the app secure or privacy-compliant. Release readiness requires scop
 ## Conditional Reference
 
 Read [Mobile Security and Privacy Evidence](references/mobile-security-privacy-evidence.md) before selecting controls or tests, preparing store privacy declarations, or designing app attestation. Use [Application Threat Modeling](../application-threat-modeling/SKILL.md), [Privacy and Data Governance](../privacy-data-governance/SKILL.md), and [Software Supply Chain Review](../software-supply-chain-review/SKILL.md) for their respective boundaries.
+
+Read [Location Permissions and Location Data](references/location-permissions-and-data.md) when an Android, Apple, or web feature collects device location.

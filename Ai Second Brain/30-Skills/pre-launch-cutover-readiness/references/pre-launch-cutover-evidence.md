@@ -5,8 +5,8 @@ Verified 2026-12-25.
 ## Site Moves, Redirects, and Crawler Controls
 
 - **Site moves and URL changes:** [Google Search Central — Site Moves and Migrations](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) documents the canonical sequence: prepare the new site, map old-to-new URLs, update internal links, deploy redirects, keep the old site accessible during processing, and monitor Search Console traffic and crawl errors.
-- **Redirects:** [Google Search Central — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) recommends permanent server-side redirects (`301»/`308») for permanent URL moves, avoiding chains, and keeping redirects active as long as feasible (minimum ~1 year is standard practice).
-- **Robots Exclusion Protocol:** [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) specifies `robots.txt» parsing/caching behavior and confirms it is a crawler directive—not access control or authentication.
+- **Redirects:** [Google Search Central — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects) recommends permanent server-side redirects (`301`/`308`) for permanent URL moves, avoiding chains, and keeping redirects active as long as feasible (minimum ~1 year is standard practice).
+- **Robots Exclusion Protocol:** [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) specifies `robots.txt` parsing/caching behavior and confirms it is a crawler directive—not access control or authentication.
 
 ## Delivery Reliability Context
 
