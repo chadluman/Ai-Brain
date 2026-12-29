@@ -28,6 +28,7 @@ Verified 2026-12-10 from EU institution and ENISA pages (see [evidence](referenc
 - [Privacy and Data Governance](../privacy-data-governance/SKILL.md) — GDPR duties that apply alongside both acts.
 - [Web Accessibility Review](../web-accessibility-review/SKILL.md) — European Accessibility Act scoping and WCAG evidence.
 - [Marketplace Platform Design](../marketplace-platform-design/SKILL.md) — Digital Services Act duties for intermediaries and marketplaces.
+- [Digital Services Act Scoping](references/digital-services-act-scoping.md), [NIS2 Directive Scoping](references/nis2-scoping.md), and [EU Data Act Scoping](references/data-act-scoping.md) — draft scoping notes for the DSA, NIS2, and Data Act, added 2026-12-28.
 - [Open Source License Review](../open-source-license-review/SKILL.md) — CRA treatment depends on whether open-source activity is commercial.
 
 ## Required Inputs
@@ -80,3 +81,5 @@ Do not call a product EU-ready until the applicability record is reviewed by a q
 ## Conditional Reference
 
 Read [EU Product Regulation Evidence](references/eu-product-regulation-evidence.md) when citing CRA or AI Act dates, reporting clocks, or scope text.
+
+When the product stores or publicly disseminates user-supplied information, is a cloud, hosting, managed, marketplace, search, or social service, or is a hosted service or connected-device app offered in the EU, also read the matching scoping note: [Digital Services Act Scoping](references/digital-services-act-scoping.md), [NIS2 Directive Scoping](references/nis2-scoping.md), or [EU Data Act Scoping](references/data-act-scoping.md).

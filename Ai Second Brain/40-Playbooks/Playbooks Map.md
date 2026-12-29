@@ -2,7 +2,7 @@
 status: reviewed
 owner: vault-owner
 created: 2026-10-21
-last_verified: 2026-11-02
+last_verified: 2026-12-26
 review_by: 2027-01-21
 risk: R0
 tags: [playbooks, map]
@@ -25,6 +25,7 @@ Playbooks connect focused skills into an ordered delivery path. They route to on
 | [Cloudflare D1 Integration](Cloudflare%20D1%20Integration.md) | Integrating Worker-bound SQLite-compatible storage with tenant-scoped queries, limits, consistency, and Time Travel | Draft pending isolated Worker, limit, and restore exercise |
 | [Amazon Aurora PostgreSQL Integration](Amazon%20Aurora%20PostgreSQL%20Integration.md) | Integrating Aurora PostgreSQL with VPC/IAM controls, roles, pooling, capacity, failover, and recovery | Draft pending isolated infrastructure, failover, and restore exercise |
 | [Clerk Integration](Clerk%20Integration.md) | Integrating Clerk identity for Next.js, with proxy/middleware protection, server-side identity checks, and per-environment keys | Draft pending isolated sign-in, authorization, and key-rotation exercise |
+| [Better Auth Integration](Better%20Auth%20Integration.md) | Self-hosted MIT-licensed TypeScript authentication in your own database (Drizzle/Prisma/Kysely), with Next.js route mounting, CSRF/Origin checks, rate limits, and secret rotation | Draft pending isolated auth, rate-limit, and key-rotation exercise |
 | [Stripe Integration](Stripe%20Integration.md) | Integrating Stripe Checkout subscriptions, Customer Portal, webhook provisioning, and ledger entitlements | Draft pending isolated checkout, webhook, and reconciliation exercise |
 | [Vercel Integration](Vercel%20Integration.md) | Deploying Next.js to Vercel with Production, Preview, and Development environments, scoped variables, integrations, and rollback | Draft pending isolated deployment, variable-scoping, and rollback exercise |
 | [OBS WebSocket Integration](OBS%20WebSocket%20Integration.md) | Controlling a local OBS Studio instance via obs-websocket from a desktop app or local bridge, with localhost-only security and reconnect handling | Draft pending isolated connection, scene-control, and reconnect exercise |
