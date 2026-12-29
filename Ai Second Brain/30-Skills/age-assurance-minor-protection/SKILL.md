@@ -15,7 +15,7 @@ Read [Age Assurance Evidence](references/age-assurance-evidence.md) before relyi
 
 ## Snapshot and re-check
 
-Dated 2026-12-11. App-store age laws are changing quickly and some have been enjoined and reinstated. At this date: Texas SB 2420 applies to new Apple Accounts from 2026-06-04 after an injunction was lifted, and Google Play verifies eligible Texas users; Google Play returns age ranges on a mandatory basis in California and Brazil from January 2027; Utah's developer duties start 2027-05-06; Alabama awaits Attorney General rules. The amended US COPPA Rule has applied in full since 2026-04-22. Re-check every one of these before a decision.
+Dated 2026-12-11; Louisiana, Brazil, and Australia added 2026-12-28. App-store age laws are changing quickly and some have been enjoined and reinstated. At this date: Texas SB 2420 applies to new Apple Accounts from 2026-06-04 after an injunction was lifted, and Google Play verifies eligible Texas users; Google Play returns age ranges on a mandatory basis in California and Brazil from January 2027; Utah's developer duties start 2027-05-06; Alabama awaits Attorney General rules. Louisiana's app-store age law (Acts 2026, No. 185) takes effect 2027-07-01. Brazil's Digital ECA has been in force since 2026-03-17. Australia's social media minimum age obligation has applied since 2025-12-10 to age-restricted social media platforms. The amended US COPPA Rule has applied in full since 2026-04-22. Re-check every one of these before a decision.
 
 ## Required Inputs
 
@@ -27,7 +27,7 @@ Dated 2026-12-11. App-store age laws are changing quickly and some have been enj
 
 ## Decisions That Are Hard to Reverse
 
-1. **Age signal per journey.** Choose, per journey, between self-declaration, a store or operating-system signal, age estimation, or verification. Self-declaration does not satisfy laws that require store-verified categories, and Ofcom's guidance is reported not to treat it as "highly effective" age assurance (re-check; see the evidence note). Record which signal each feature trusts and what happens when the signal is missing, declined, or conflicts with what the product already knows.
+1. **Age signal per journey.** Choose, per journey, between self-declaration, a store or operating-system signal, age estimation, or verification. Self-declaration does not satisfy laws that require store-verified categories, and Ofcom's guidance states that self-declaration without other methods is not regarded as age assurance (see the evidence note). Record which signal each feature trusts and what happens when the signal is missing, declined, or conflicts with what the product already knows.
 2. **Age bands, not birth dates.** Request the minimum bands the product's age gates need (Apple age gates in `requestAgeRange(ageGates:)`; Google Play custom age ranges, up to three minimum ages, changeable once a year). Do not store a birth date or ID document when a band answers the question.
 3. **Significant-change definition.** Where laws require renewed parental consent for a significant change, the developer decides what counts. Define it before shipping (for example: new data categories, new contact or sharing features, a new monetization model, a changed age rating) and record each decision.
 

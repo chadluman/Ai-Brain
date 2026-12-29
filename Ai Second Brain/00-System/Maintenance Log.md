@@ -310,3 +310,20 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Enriched [Web Accessibility Review](../30-Skills/web-accessibility-review/SKILL.md) with conditional reference [European Accessibility Act Scoping](../30-Skills/web-accessibility-review/references/european-accessibility-act-scoping.md), addressing the directive-level part of the European Accessibility Act item left open in the [Research Queue](Research%20Queue.md). It covers consumer-service scope including e-commerce, content exclusions, Annex I website, mobile app, e-commerce, and banking requirements, Article 13 provider duties, the Article 4(5) microenterprise exemption, Article 14 disproportionate burden, Article 32 transitional measures, and EN 301 549 V4.1.1 (2026-09, aligned with WCAG 2.2), which was reported as not yet cited in the Official Journal. National transposition was not reviewed. Not legal advice.
 - Enriched [Web Performance Plan](../30-Skills/web-performance-plan/SKILL.md) with a React Compiler section: stable 1.0 (2025-10-07; npm `latest` 1.0.0), diagnose re-render cost first, skipped non-conforming components, incremental adoption, keeping manual memoization until verified, and R2 review of the build dependency.
 - No skills or playbooks were added; counts stay at 228 skills and 24 playbooks. Checksummed Bootstrap 6 prerelease files were not modified. Risk level: `R0`.
+
+## 2026-12-28 - Daily Batch: Age Assurance Primary-Source Verification and DSA, NIS2, and Data Act Scoping
+
+### Outcome
+
+- Verified the open age-assurance items listed in the [Research Queue](Research%20Queue.md) from primary sources and updated [Age Assurance Evidence](../30-Skills/age-assurance-minor-protection/references/age-assurance-evidence.md):
+  - Louisiana: Acts 2026, No. 185 provides that Act 481 of 2025 shall not become effective; the new R.S. 51:1771-1775 take effect 2027-07-01. Recorded developer duties, age categories, the "significant change" definition, and attorney-general enforcement from the Louisiana Legislature text.
+  - Ofcom: read the Part 3 guidance on highly effective age assurance (published 24 April 2025), which confirms the four criteria (technically accurate, robust, reliable, fair) and that self-declaration without other methods is not regarded as age assurance. Updated the matching sentence in [Age Assurance and Minor Protection](../30-Skills/age-assurance-minor-protection/SKILL.md).
+  - Australia: recorded the social media minimum age obligation (section 63D, from 10 December 2025), eSafety's position on self-declaration, and the 26 March 2026 compilation of the platform rules, including exclusions.
+  - Brazil: recorded Lei 15.211/2025 (Digital ECA, in force 17 March 2026) and Decreto 12.880/2026 duties for app stores, operating systems, and in-scope app and web providers.
+- Added three draft R0 scoping references under [EU Product Regulation Readiness](../30-Skills/eu-product-regulation-readiness/SKILL.md), closing the DSA, NIS2, and Data Act items listed as remaining in the Research Queue:
+  - [Digital Services Act Scoping](../30-Skills/eu-product-regulation-readiness/references/digital-services-act-scoping.md)
+  - [NIS2 Directive Scoping](../30-Skills/eu-product-regulation-readiness/references/nis2-scoping.md)
+  - [EU Data Act Scoping](../30-Skills/eu-product-regulation-readiness/references/data-act-scoping.md)
+- Linked the DSA note from [Content Moderation Evidence](../30-Skills/content-moderation-operations/references/content-moderation-evidence.md).
+- No skills or playbooks were added, so counts stay at 228 skills and 24 playbooks. PRs #49 and #50 were checked and are not duplicated.
+- Risk classification: R0 (static Markdown reference material only). Not legal advice.
