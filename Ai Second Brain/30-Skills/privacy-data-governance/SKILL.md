@@ -59,3 +59,5 @@ Do not call the design complete until every data category has a necessary purpos
 ## Conditional Reference
 
 Read [Privacy Evidence](references/privacy-evidence.md) when creating the data map, minimization rules, user controls, or review boundary.
+
+For personal data in scope of the EU GDPR, read [EU GDPR Engineering Scoping](references/eu-gdpr-engineering-scoping.md).
