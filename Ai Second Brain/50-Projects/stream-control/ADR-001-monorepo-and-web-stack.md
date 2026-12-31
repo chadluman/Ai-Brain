@@ -71,6 +71,8 @@ Not re-verified in this onboarding: current vendor pricing, quotas, or "latest v
 
 Unmerged Streamcontrol [PR #20](https://github.com/chadluman/Streamcontrol/pull/20) proposes `next` `16.4.3` -> `16.5.2`. That bump would add transitive `@next/safe-image-optimization@0.0.5` and 11 optional platform packages. Those packages are recorded in the draft [Next Safe Image Optimization 0.0.5 Security Review](../../20-Catalog/Reviews/Next%20Safe%20Image%20Optimization%200.0.5%20Security%20Review.md). This ADR still records the `main` baseline at Next.js 16.4.3.
 
+Unmerged Streamcontrol [PR #22](https://github.com/chadluman/Streamcontrol/pull/22) proposes `@clerk/nextjs` `7.9.23` -> `7.9.26`. That bump would add transitive `@clerk/mosaic@0.24.0`, five `@floating-ui/*` packages, and `tabbable@6.5.3`. Those packages are recorded in the draft [Clerk Mosaic 0.24.0 and Floating UI Security Review](../../20-Catalog/Reviews/Clerk%20Mosaic%200.24.0%20and%20Floating%20UI%20Security%20Review.md). This ADR still records the `main` baseline at `@clerk/nextjs` 7.9.23.
+
 ## Decision
 
 Keep the existing monorepo and web stack as the Stream Control baseline:
@@ -138,3 +140,4 @@ Scope: Stream Control only. This is not a vault-wide default stack.
 - [ADR-004](ADR-004-billing-and-payments.md)
 - [Vercel Integration](../../40-Playbooks/Vercel%20Integration.md)
 - [Next Safe Image Optimization 0.0.5 Security Review](../../20-Catalog/Reviews/Next%20Safe%20Image%20Optimization%200.0.5%20Security%20Review.md)
+- [Clerk Mosaic 0.24.0 and Floating UI Security Review](../../20-Catalog/Reviews/Clerk%20Mosaic%200.24.0%20and%20Floating%20UI%20Security%20Review.md)

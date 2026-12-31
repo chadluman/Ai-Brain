@@ -31,6 +31,8 @@ Verified 2026-12-21:
 - `/app/control-room?demo=true` returns HTTP 200
 - Draft PR #9 (`add/production-provisioning`, `7582b95`) addresses the development provisioning flow; automated checks were not run by the author; Clerk Production cutover was left as R3
 
+Unmerged Streamcontrol [PR #22](https://github.com/chadluman/Streamcontrol/pull/22) proposes `@clerk/nextjs` `7.9.23` -> `7.9.26` for GHSA-wpqf-h9rq-rg73. The new transitive UI packages from that bump are recorded in the draft [Clerk Mosaic 0.24.0 and Floating UI Security Review](../../20-Catalog/Reviews/Clerk%20Mosaic%200.24.0%20and%20Floating%20UI%20Security%20Review.md). This ADR still records the `main` baseline at `@clerk/nextjs` 7.9.23.
+
 Secret names used by the app include `CLERK_SECRET_KEY` and `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`. Values are not recorded here.
 
 ## Decision Drivers
@@ -128,3 +130,4 @@ Scope: Stream Control authentication baseline only. Entitlements enforcement is 
 - [ADR-001](ADR-001-monorepo-and-web-stack.md)
 - [ADR-003](ADR-003-database-and-orm.md)
 - [Clerk Integration](../../40-Playbooks/Clerk%20Integration.md)
+- [Clerk Mosaic 0.24.0 and Floating UI Security Review](../../20-Catalog/Reviews/Clerk%20Mosaic%200.24.0%20and%20Floating%20UI%20Security%20Review.md)
