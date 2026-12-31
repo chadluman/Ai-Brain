@@ -64,6 +64,8 @@ Verified facts, 2026-12-21:
 
 See [Clerk Integration](../../40-Playbooks/Clerk%20Integration.md) for provider procedure. That playbook does not authorize Production cutover.
 
+Unmerged Streamcontrol [PR #22](https://github.com/chadluman/Streamcontrol/pull/22) proposes `@clerk/nextjs` `7.9.23` -> `7.9.26`. That bump would add seven new transitive packages recorded in the draft [Clerk Mosaic Floating UI Tabbable Security Review](../../20-Catalog/Reviews/Clerk%20Mosaic%20Floating%20UI%20Tabbable%20Security%20Review.md). This ADR still records the `main` baseline at `@clerk/nextjs` 7.9.23.
+
 ## Decision
 
 Keep Clerk as the Stream Control identity provider:
@@ -128,3 +130,4 @@ Scope: Stream Control authentication baseline only. Entitlements enforcement is 
 - [ADR-001](ADR-001-monorepo-and-web-stack.md)
 - [ADR-003](ADR-003-database-and-orm.md)
 - [Clerk Integration](../../40-Playbooks/Clerk%20Integration.md)
+- [Clerk Mosaic Floating UI Tabbable Security Review](../../20-Catalog/Reviews/Clerk%20Mosaic%20Floating%20UI%20Tabbable%20Security%20Review.md)

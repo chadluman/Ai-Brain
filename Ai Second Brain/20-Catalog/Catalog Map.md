@@ -39,6 +39,7 @@ Start here when you need a dated, comparable shortlist or a review of what the v
 | [Second Brain Context Access Skill Review](Reviews/Second%20Brain%20Context%20Access%20Skill%20Review.md) | Review of second-brain context access skills |
 | [Senior Web Development Teaching Skills Review](Reviews/Senior%20Web%20Development%20Teaching%20Skills%20Review.md) | Review of senior web development teaching skills |
 | [Electric SQL PGlite 0.6.3 Security Review](Reviews/Electric%20SQL%20PGlite%200.6.3%20Security%20Review.md) | Exact-version review of the Stream Control test-only PGlite devDependency |
+| [Clerk Mosaic Floating UI Tabbable Security Review](Reviews/Clerk%20Mosaic%20Floating%20UI%20Tabbable%20Security%20Review.md) | Exact-version review of seven Stream Control transitive Clerk UI packages |
 
 ## Sources
 

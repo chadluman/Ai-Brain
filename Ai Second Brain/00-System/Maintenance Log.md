@@ -361,3 +361,16 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Replaced the unverified Python SDK rename note in [MCP Server Build and Connect](../30-Skills/mcp-server-build-and-connect/SKILL.md) with verified official documentation: version 2 renamed `FastMCP` to `MCPServer`, while FastMCP remains a separate project.
 - Updated the [Research Queue](Research%20Queue.md). No skills or playbooks were added; counts stay at 228 skills and 24 playbooks. Existing statuses and earlier verification dates are unchanged. Checksummed Bootstrap 6 prerelease files were not modified. Open PR #53 and merged PRs #46–#52 were checked and are not duplicated.
 - Risk classification: R0 (static Markdown reference material only). Sources were read on 2026-12-31. No dependency installation, application migration, or device test was run.
+
+## 2026-12-31 - Clerk Mosaic Floating UI Tabbable Security Review
+
+### Outcome
+
+- Added the draft [Clerk Mosaic Floating UI Tabbable Security Review](../20-Catalog/Reviews/Clerk%20Mosaic%20Floating%20UI%20Tabbable%20Security%20Review.md) for Streamcontrol [PR #22](https://github.com/chadluman/Streamcontrol/pull/22).
+- Linked the review from the [Catalog Map](../20-Catalog/Catalog%20Map.md) and [ADR-002](../50-Projects/stream-control/ADR-002-identity-and-auth.md).
+- Decision recorded as `approved-with-conditions` for the seven exact new transitive versions. This note does not approve merging PR #22.
+
+### Verification
+
+- Confirmed the dependency chain from `@clerk/react@6.22.4` to mosaic, Floating UI, and tabbable; confirmed Stream Control source does not import those packages directly.
+- Downloaded the seven registry tarballs, matched integrity hashes to the registry and the Streamcontrol lockfile, confirmed registry installs do not run `tabbable` `prepare`, and checked OSV and GHSA on 2026-12-31.
