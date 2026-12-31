@@ -374,3 +374,16 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 
 - Confirmed `next@16.5.2` requires `@next/safe-image-optimization@0.0.5` and `next@16.4.3` does not; confirmed Stream Control `apps/web/next.config.ts` does not set `experimental.imgOptSafeMode`.
 - Downloaded all 12 registry tarballs, matched integrity hashes to the registry and the Streamcontrol lockfile, inventoried native and WASM artifacts, confirmed no install lifecycle scripts, and checked OSV and GHSA on 2026-12-31.
+
+## 2026-12-31 - Clerk Mosaic 0.24.0 and Floating UI Security Review
+
+### Outcome
+
+- Added the draft [Clerk Mosaic 0.24.0 and Floating UI Security Review](../20-Catalog/Reviews/Clerk%20Mosaic%200.24.0%20and%20Floating%20UI%20Security%20Review.md) for Streamcontrol [PR #22](https://github.com/chadluman/Streamcontrol/pull/22).
+- Linked the review from the [Catalog Map](../20-Catalog/Catalog%20Map.md), [ADR-001](../50-Projects/stream-control/ADR-001-monorepo-and-web-stack.md), and [ADR-002](../50-Projects/stream-control/ADR-002-identity-and-auth.md).
+- Decision recorded as `approved-with-conditions` for the seven exact versions `@clerk/mosaic@0.24.0`, `@floating-ui/core@1.8.1`, `@floating-ui/dom@1.8.1`, `@floating-ui/react@0.27.20`, `@floating-ui/react-dom@2.1.10`, `@floating-ui/utils@0.2.13`, and `tabbable@6.5.3`. This note does not approve merging PR #22.
+
+### Verification
+
+- Confirmed the Streamcontrol PR #22 lockfile adds those seven required transitive packages through `@clerk/nextjs@7.9.26` and `@clerk/react@6.22.4`.
+- Downloaded all seven registry tarballs, matched integrity hashes to the registry and the Streamcontrol lockfile, inventoried package contents, confirmed no `preinstall`/`install`/`postinstall` scripts, and checked OSV and GHSA on 2026-12-31.

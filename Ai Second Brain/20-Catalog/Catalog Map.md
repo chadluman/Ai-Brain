@@ -40,6 +40,7 @@ Start here when you need a dated, comparable shortlist or a review of what the v
 | [Senior Web Development Teaching Skills Review](Reviews/Senior%20Web%20Development%20Teaching%20Skills%20Review.md) | Review of senior web development teaching skills |
 | [Electric SQL PGlite 0.6.3 Security Review](Reviews/Electric%20SQL%20PGlite%200.6.3%20Security%20Review.md) | Exact-version review of the Stream Control test-only PGlite devDependency |
 | [Next Safe Image Optimization 0.0.5 Security Review](Reviews/Next%20Safe%20Image%20Optimization%200.0.5%20Security%20Review.md) | Exact-version review of the Stream Control transitive Next.js image-optimization packages |
+| [Clerk Mosaic 0.24.0 and Floating UI Security Review](Reviews/Clerk%20Mosaic%200.24.0%20and%20Floating%20UI%20Security%20Review.md) | Exact-version review of the Stream Control transitive Clerk Mosaic and Floating UI packages |
 
 ## Sources
 
