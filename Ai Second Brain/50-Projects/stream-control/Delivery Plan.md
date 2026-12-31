@@ -105,17 +105,19 @@ Repository: `chadluman/Streamcontrol`. Issues #1–#8 were created 2026-11-02. M
 | Issue #1 | Production provisioning: Clerk Production + signup to organization, workspace, and membership | [PR #9](https://github.com/chadluman/Streamcontrol/pull/9) merged (`272f294`); SC-5; R3 for Clerk Production | Issue #1 remains open. Dev provisioning code is on production `main`. Clerk Production activation remains R3 and is not authorized. Signed-in provisioning is untested. |
 | Issue #2 | Entitlements: plans, seats, roles, and permissions that actually enforce | [PR #11](https://github.com/chadluman/Streamcontrol/pull/11) merged (`0322614`); [PR #14](https://github.com/chadluman/Streamcontrol/pull/14) merged (`255c13c`); SC-3; SC-8 | Issue #2 remains open. Org-owner plan resolution is on production `main`. Remaining enforcement follow-ups stay open. |
 | Issue #3 | Durable persistence: goals, alerts, widgets, automations, and audience data | [PR #17](https://github.com/chadluman/Streamcontrol/pull/17); [ADR-005](ADR-005-workspace-goals-and-alerts.md) | Issue #3 remains open. PR #17 is the first slice (goals and alerts). Merging PR #17 does not apply migration `0005`. Applying `0005` is R3 and not approved. |
-| Issue #4 | Authorized TikTok adapter (currently permanent mock adapter) | Later Build increment | Mock adapter remains in place |
+| Issue #4 | Authorized TikTok adapter (currently permanent mock adapter) | [ADR-007](ADR-007-tiktok-live-adapter.md) | Status: Proposed, awaiting Chad's decision. Mock adapter remains in place. |
 | Issue #5 | Twitch, Kick, and YouTube adapters (planned only) | Later Build increment | Planned only |
-| Issue #6 | Hosted overlay transport (currently signed URLs + in-memory SSE; `apps/overlay-renderer` reserved) | Later Build increment | Reserved app is not a hosted transport |
+| Issue #6 | Hosted overlay transport (currently signed URLs + in-memory SSE; `apps/overlay-renderer` reserved) | [ADR-006](ADR-006-hosted-overlay-transport.md) | Status: Proposed, awaiting Chad's decision. Reserved app is not a hosted transport. |
 | Issue #7 | Signed desktop distribution (Electron 45 packaging/updater exists; no production signing cert or release host) | Later Release / R3 | Signing certificate and release host not present |
 | Issue #8 | Live billing and production ops (Stripe disabled; Vercel/Neon free plans; no production backup policy; R3) | ADR-004; R3 log | Live billing and paid-plan changes are not authorized |
 | PR #9 | Dev org/workspace provisioning; merged `272f294` | Issue #1; SC-5 | Merged and deployed 2026-12-21 ~9:48 PM CT. Clerk Production cutover remains R3. |
 | PR #13 | Live-site polish and README cleanup; merged `b91801f` | SC-6 | Merged and deployed 2026-12-21 ~11:24 PM CT. |
 | PR #14 | Org-owner entitlements; merged `255c13c` | Issue #2; SC-8 | Merged and deployed 2026-12-21 ~11:24 PM CT. |
 | PR #15 | Blanked values in `.env.example`; merged `2a9bb70` | Secret hygiene | Merged and deployed 2026-12-21 ~11:32 PM CT. Voicemod client key rotation remains open. |
-| PR #16 | Keep `/account` and `/account/onboarding` noindex; open; head `c130f82` | Account robots | Open 2026-12-21. CI green. Not merged. |
-| PR #17 | Goals/alerts persistence; open; head `f6ae4ec` | Issue #3; ADR-005 | Open 2026-12-21. CI green. Merging does not apply migration `0005`, which is R3 and not approved. |
+| PR #16 | Keep `/account` and `/account/onboarding` noindex; merged `6512e3f` | Account robots | Merged and deployed 2026-12-22. |
+| PR #17 | Goals/alerts persistence; open; head `5ef5f9b` | Issue #3; ADR-005 | QA approved 2026-12-31. Held by Chad 2026-12-31. Not merged. Merging does not apply migration `0005`, which is R3 and not approved. |
+| PR #18 | Skip abandoned checkout rows in entitlement subscription lookup; merged `b4cfd68` | Issue #2 follow-up | Merged and deployed 2026-12-22. |
+| PR #19 | Goals/Alerts UI; open; stacked on #17 | Issue #3 | QA changes requested 2026-12-31. |
 
 ## R3 Authorization Log
 
@@ -130,6 +132,8 @@ Chad Luman's explicit production-deploy approvals on 2026-12-21 are recorded bel
 | 2026-12-21 ~9:48 PM CT | Approved merging Streamcontrol [PR #9](https://github.com/chadluman/Streamcontrol/pull/9) (`272f294`) to `main` (Vercel production deploy) | Chad Luman merge; production `dpl_F4T9ksUpASL2LCZyDGipEh9ik8M9` |
 | 2026-12-21 ~11:24 PM CT | Approved merging Streamcontrol [PR #13](https://github.com/chadluman/Streamcontrol/pull/13) (`b91801f`) and [PR #14](https://github.com/chadluman/Streamcontrol/pull/14) (`255c13c`) to `main` (Vercel production deploy) | Chad Luman merge; production `dpl_2kccJ8CFphQ3AtbqGzvYwTzcbbtE` and `dpl_GeFyKkxJwS1SFQnpMXKCCXfay86e` |
 | 2026-12-21 ~11:32 PM CT | Approved merging Streamcontrol [PR #15](https://github.com/chadluman/Streamcontrol/pull/15) (`2a9bb70`) to `main` (Vercel production deploy) | Chad Luman merge; production `dpl_6fdeZvW87UZeP1BVewZEjDU2mLSs` |
+| 2026-12-21 ~11:58 PM CT | Approved merging Streamcontrol [PR #16](https://github.com/chadluman/Streamcontrol/pull/16) (`6512e3f`) and [PR #18](https://github.com/chadluman/Streamcontrol/pull/18) (`b4cfd68`) to `main` (Vercel production deploy) | Chad Luman explicit R3 approval; deployed 2026-12-22 |
+| 2026-12-21 ~11:58 PM CT | Accepted Ai-Brain [PR #42](https://github.com/chadluman/Ai-Brain/pull/42) PGlite security review | Chad Luman explicit R3 approval |
 
 ### Not yet authorized
 
@@ -151,5 +155,7 @@ Chad Luman's explicit production-deploy approvals on 2026-12-21 are recorded bel
 - [ADR-003 — Database and ORM](ADR-003-database-and-orm.md)
 - [ADR-004 — Billing and payments](ADR-004-billing-and-payments.md)
 - [ADR-005 — Workspace-scoped durable goals and alerts](ADR-005-workspace-goals-and-alerts.md)
+- [ADR-006 — Hosted overlay transport for production browser sources](ADR-006-hosted-overlay-transport.md)
+- [ADR-007 — Authorized TikTok LIVE adapter](ADR-007-tiktok-live-adapter.md)
 - [Projects Map](../Projects%20Map.md)
 - [Web Application Delivery](../../40-Playbooks/Web%20Application%20Delivery.md)
