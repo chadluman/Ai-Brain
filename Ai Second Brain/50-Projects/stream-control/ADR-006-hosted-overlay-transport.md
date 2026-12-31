@@ -1,5 +1,5 @@
 ---
-status: draft
+status: accepted
 owner: Chad Luman
 created: 2026-12-31
 last_verified: 2026-12-31
@@ -27,9 +27,11 @@ sources:
 
 ## Status
 
-Proposed
+Accepted (2026-12-31, Chad Luman)
 
-Draft for Chad's review. This ADR does not authorize any implementation merge to `main`, production migration, new environment secret, new provider account, or paid plan. Every merge to `chadluman/Streamcontrol` `main` auto-deploys to `https://streamcontrol.studio`, which is an R3 effect and needs Chad's explicit OK right before merging.
+Chad Luman accepted this ADR on 2026-12-31 at about 11:17 AM CT. The chosen option is the built-in Neon-backed snapshot plus short SSE from `apps/web` with a polling fallback. About 1–2 s latency is accepted. No push vendor.
+
+This ADR does not authorize any implementation merge to `main`, production migration, new environment secret, new provider account, or paid plan. Every merge to `chadluman/Streamcontrol` `main` auto-deploys to `https://streamcontrol.studio`, which is an R3 effect and needs Chad's explicit OK right before merging.
 
 ## Context
 
@@ -193,8 +195,13 @@ Merging any of these to `main` deploys to production, so each merge is R3 and ne
 
 ## Owner Decisions for Chad
 
-1. Accept or revise Option A (Postgres-backed bounded SSE with polling fallback, renderer stays in `apps/web`).
-2. Whether about 1–2 s overlay latency is acceptable, or whether a push vendor (new account, R3) is wanted.
+Recorded 2026-12-31 at about 11:17 AM CT:
+
+1. Accepted Option A: the built-in Neon-backed snapshot plus short SSE from `apps/web` with a polling fallback. The renderer stays in `apps/web`.
+2. About 1–2 s overlay latency is accepted. No push vendor.
+
+Still open:
+
 3. Approve each merge to `main`, the production migration, and any production secret change right before it happens.
 4. Whether preview testing may touch the shared Neon branch, or must stay on local throwaway databases.
 

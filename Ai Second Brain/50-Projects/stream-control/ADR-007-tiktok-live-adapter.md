@@ -1,5 +1,5 @@
 ---
-status: draft
+status: accepted
 owner: Chad Luman
 created: 2026-12-31
 last_verified: 2026-12-31
@@ -27,9 +27,11 @@ sources:
 
 ## Status
 
-Proposed
+Accepted (2026-12-31, Chad Luman)
 
-Draft for Chad's review. This ADR does not authorize registering a TikTok developer app, submitting it for review, creating or storing TikTok credentials, adding production secrets, running production migrations, or merging to `main` (which auto-deploys to production). Those are R3 or owner actions for Chad.
+Chad Luman accepted this ADR on 2026-12-31 at about 11:17 AM CT. The chosen option is official TikTok Login Kit account linking plus a capability list, with the mock kept as a clearly labeled demo feed. Unofficial or reverse-engineered clients stay rejected.
+
+This ADR does not authorize registering a TikTok developer app, submitting it for review, creating or storing TikTok credentials, adding the encryption key, adding production secrets, running production migrations, or merging to `main` (which auto-deploys to production). TikTok app registration, credentials, the encryption key and the production migration remain R3 owner actions and are not authorized.
 
 ## Context
 
@@ -182,11 +184,16 @@ Merging any of these to `main` deploys to production, so each merge is R3 and ne
 
 ## Owner Decisions for Chad
 
-1. Accept Option A: authorized account linking plus an honest "LIVE events unavailable" state, with the mock kept as labeled demo. Or decide Issue #4 should stay mock-only for now.
-2. Whether to ask TikTok, through an official partner or support channel, whether any authorized LIVE events access exists for creator tools.
-3. Whether to register and submit a TikTok developer app for review (owner action), and who prepares the website, privacy/terms links and demo video.
-4. Approve new TikTok secrets, the production migration and each merge to `main` right before they happen.
-5. Confirm unofficial LIVE clients remain rejected.
+Recorded 2026-12-31 at about 11:17 AM CT:
+
+1. Accepted Option A: official TikTok Login Kit account linking plus a capability list, with the mock kept as a clearly labeled demo feed.
+2. Unofficial or reverse-engineered clients stay rejected.
+
+Still open:
+
+3. Whether to ask TikTok, through an official partner or support channel, whether any authorized LIVE events access exists for creator tools.
+4. Whether to register and submit a TikTok developer app for review (owner action), and who prepares the website, privacy/terms links and demo video. Not authorized.
+5. Approve new TikTok secrets, the encryption key, the production migration and each merge to `main` right before they happen. TikTok app registration, credentials, the encryption key and the production migration remain R3 owner actions and are not authorized.
 
 ## Links
 
