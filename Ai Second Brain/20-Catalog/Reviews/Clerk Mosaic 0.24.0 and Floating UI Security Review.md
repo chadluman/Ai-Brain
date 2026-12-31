@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 owner: Chad Luman
 created: 2026-12-31
 last_verified: 2026-12-31
@@ -80,7 +80,7 @@ Verified 2026-12-31 from the GitHub repository API:
   - Do not import Mosaic or Clerk preview entry points from Stream Control application code unless a later review covers that use. Restricted imports include `@clerk/mosaic`, `@clerk/mosaic/ui`, `@clerk/react/preview`, `@clerk/react/preview/styles.css`, `@clerk/nextjs/preview`, and `@clerk/nextjs/preview/styles.css`.
   - Rely on the Stream Control lockfile integrity hashes plus npm registry signatures and attestations. Do not replace the lockfile entries with unverified copies.
   - Keep `pnpm-workspace.yaml` `allowBuilds` unchanged.
-- Decision owner: Chad Luman. This draft does not itself approve merging Streamcontrol PR #22.
+- Decision owner: Chad Luman. Chad Luman accepted this review on 2026-12-31. Acceptance of this review is recorded separately from the Streamcontrol PR #22 merge approval in the [Delivery Plan](../../50-Projects/stream-control/Delivery%20Plan.md) R3 log.
 - Next review date or trigger: 2027-03-31, or sooner on a version change, advisory, install-script change, provenance mismatch, or proposal to import Mosaic or Clerk preview entry points (`@clerk/mosaic`, `@clerk/mosaic/ui`, `@clerk/react/preview`, `@clerk/nextjs/preview`) from application code.
 
 ## Complete Inventory
@@ -200,7 +200,8 @@ Production Next.js 16.5.2 build of Streamcontrol PR #22 at `f125ac54576c68262206
 
 ## Approval Record
 
-- Reviewer: Cursor agent, draft for vault-owner review
+- Reviewer: Cursor agent; accepted by Chad Luman
 - Review date: 2026-12-31
-- Approved scope and version: the seven exact versions listed in this note, as transitive installs of Stream Control `@clerk/nextjs@7.9.26`, pending Chad Luman's acceptance
+- Acceptance: Chad Luman accepted this Security Review on 2026-12-31 at about 11:40 AM CT. Ai-Brain [PR #57](https://github.com/chadluman/Ai-Brain/pull/57) recorded the review and merged as `dc1e342`.
+- Approved scope and version: the seven exact versions listed in this note, as transitive installs of Stream Control `@clerk/nextjs@7.9.26`
 - Re-review triggers: any version other than the seven listed; addition of install scripts; a published advisory; provenance or publisher change; importing `@clerk/mosaic`, `@clerk/mosaic/ui`, `@clerk/react/preview`, `@clerk/react/preview/styles.css`, `@clerk/nextjs/preview`, or `@clerk/nextjs/preview/styles.css` from Stream Control application code

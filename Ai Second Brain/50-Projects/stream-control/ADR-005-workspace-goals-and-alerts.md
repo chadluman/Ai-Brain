@@ -2,13 +2,14 @@
 status: draft
 owner: Chad Luman
 created: 2026-12-21
-last_verified: 2026-12-21
+last_verified: 2026-12-31
 review_by: 2027-03-21
 risk: R0
 tags: [architecture, adr]
 sources:
   - https://github.com/chadluman/Streamcontrol/pull/17
   - https://github.com/chadluman/Streamcontrol/issues/3
+  - https://github.com/chadluman/Streamcontrol/issues/8
   - https://github.com/chadluman/Streamcontrol
 ---
 
@@ -122,6 +123,18 @@ Scope: Stream Control Issue #3 first slice only. This decision does not cover wi
 - Review date: 2027-03-21
 - Triggering events: PR #17 merge or close, `0005` apply request, Neon drift reconciliation, later Issue #3 slices
 - Supersedes or is superseded by: none; extends [ADR-003](ADR-003-database-and-orm.md)
+
+## Amendment — 2026-12-31 (Architect decision)
+
+Goals, alerts, widgets, automations, and hosted overlays are available on every plan. Access is enforced only by workspace role permissions and per-workspace caps:
+
+- Reads require `workspaces.read`
+- Writes require `workspaces.manage`
+- Caps: 50 records per type; 64 overlay sources
+
+Reason: billing is disabled (`STRIPE_BILLING_MODE=disabled`), so every workspace is effectively Free. Plan gating would make these features unusable.
+
+Revisit gating per plan with [Issue #8](https://github.com/chadluman/Streamcontrol/issues/8) (live billing). This amendment does not authorize merging persistence PRs, applying migrations `0005`–`0008`, or enabling live billing.
 
 ## Links
 
