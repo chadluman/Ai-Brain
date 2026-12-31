@@ -200,12 +200,12 @@ Still open:
 Account linking rule:
 
 - A workspace has at most one active TikTok link.
-- A TikTok account (`open_id`) has at most one active link per organization. Relinking that account in another workspace of the same organization revokes the old link.
+- A TikTok account (`open_id`) has at most one active link per organization. Moving that account to another workspace in the same organization requires unlinking it first. A link attempt while an active link exists in that organization is rejected; it does not auto-revoke the existing link.
 - The same TikTok account may be linked in different organizations. Each organization keeps its own grant and tokens. Tokens are never shared across organizations.
 - Enforce with partial unique indexes on `(organization_id, tiktok_open_id)` and on `(workspace_id)`, `WHERE state in ('linked','expired')`.
-- Keep revoked and unlinked rows for audit.
+- Keep revoked and unlinked rows for audit, but delete their access and refresh tokens.
 
-TikTok's `authorization.removed` webhook means the user revoked StreamControl's whole app authorization. That revocation is per app and user, not per organization. Revoking every active connection for that `open_id` across all organizations is intended. Each organization must relink with a new grant.
+TikTok's `authorization.removed` webhook means the user revoked StreamControl's whole app authorization. That revocation is per app and user, not per organization. Revoking every active connection for that `open_id` across all organizations is intended. Delete the access and refresh tokens on those revoked rows, including rows revoked by `authorization.removed`. Each organization must relink with a new grant.
 
 This amendment does not authorize TikTok app registration, credentials, the encryption key, a production migration, or a merge to `main`.
 
