@@ -69,6 +69,8 @@ Verified facts, 2026-12-21, from `chadluman/Streamcontrol` `main` `0822ec4` and 
 
 Not re-verified in this onboarding: current vendor pricing, quotas, or "latest version" claims.
 
+Unmerged Streamcontrol [PR #20](https://github.com/chadluman/Streamcontrol/pull/20) proposes `next` `16.4.3` -> `16.5.2`. That bump would add transitive `@next/safe-image-optimization@0.0.5` and 11 optional platform packages. Those packages are recorded in the draft [Next Safe Image Optimization 0.0.5 Security Review](../../20-Catalog/Reviews/Next%20Safe%20Image%20Optimization%200.0.5%20Security%20Review.md). This ADR still records the `main` baseline at Next.js 16.4.3.
+
 ## Decision
 
 Keep the existing monorepo and web stack as the Stream Control baseline:
@@ -135,3 +137,4 @@ Scope: Stream Control only. This is not a vault-wide default stack.
 - [ADR-003](ADR-003-database-and-orm.md)
 - [ADR-004](ADR-004-billing-and-payments.md)
 - [Vercel Integration](../../40-Playbooks/Vercel%20Integration.md)
+- [Next Safe Image Optimization 0.0.5 Security Review](../../20-Catalog/Reviews/Next%20Safe%20Image%20Optimization%200.0.5%20Security%20Review.md)

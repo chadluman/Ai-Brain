@@ -361,3 +361,16 @@ Record material additions, updates, reviews, deprecations, and archive actions h
 - Replaced the unverified Python SDK rename note in [MCP Server Build and Connect](../30-Skills/mcp-server-build-and-connect/SKILL.md) with verified official documentation: version 2 renamed `FastMCP` to `MCPServer`, while FastMCP remains a separate project.
 - Updated the [Research Queue](Research%20Queue.md). No skills or playbooks were added; counts stay at 228 skills and 24 playbooks. Existing statuses and earlier verification dates are unchanged. Checksummed Bootstrap 6 prerelease files were not modified. Open PR #53 and merged PRs #46–#52 were checked and are not duplicated.
 - Risk classification: R0 (static Markdown reference material only). Sources were read on 2026-12-31. No dependency installation, application migration, or device test was run.
+
+## 2026-12-31 - Next Safe Image Optimization 0.0.5 Security Review
+
+### Outcome
+
+- Added the draft [Next Safe Image Optimization 0.0.5 Security Review](../20-Catalog/Reviews/Next%20Safe%20Image%20Optimization%200.0.5%20Security%20Review.md) for Streamcontrol [PR #20](https://github.com/chadluman/Streamcontrol/pull/20).
+- Linked the review from the [Catalog Map](../20-Catalog/Catalog%20Map.md) and [ADR-001](../50-Projects/stream-control/ADR-001-monorepo-and-web-stack.md).
+- Decision recorded as `approved-with-conditions` for exact version `0.0.5` of the wrapper and 11 optional platform packages. This note does not approve merging PR #20.
+
+### Verification
+
+- Confirmed `next@16.5.2` requires `@next/safe-image-optimization@0.0.5` and `next@16.4.3` does not; confirmed Stream Control `apps/web/next.config.ts` does not set `experimental.imgOptSafeMode`.
+- Downloaded all 12 registry tarballs, matched integrity hashes to the registry and the Streamcontrol lockfile, inventoried native and WASM artifacts, confirmed no install lifecycle scripts, and checked OSV and GHSA on 2026-12-31.
