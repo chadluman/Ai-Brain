@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 owner: Chad Luman
 created: 2026-12-22
 last_verified: 2026-12-22
@@ -38,7 +38,7 @@ sources:
   - Use in-memory databases only (`new PGlite()` with no filesystem path) and dummy tenant rows.
   - Do not point tests at Neon or any shared database.
   - Re-review before any runtime, browser, or persisted-data use.
-- Decision owner: Chad Luman. This draft does not itself approve merging Streamcontrol PR #17.
+- Decision owner: Chad Luman. Chad Luman accepted this review on 2026-12-21 at about 11:58 PM CT, in the same message that approved merging Ai-Brain PR #42. This review does not approve merging Streamcontrol PR #17.
 - Next review date or trigger: 2027-03-22, or sooner on a version change, advisory, install-script change, or proposal to use PGlite outside tests.
 
 ## Complete Inventory
@@ -142,7 +142,8 @@ README and badge URLs in package text point at GitHub, pglite.dev, and social si
 
 ## Approval Record
 
-- Reviewer: Cursor agent, draft for vault-owner review
+- Reviewer: Cursor agent; accepted by Chad Luman
 - Review date: 2026-12-22
-- Approved scope and version: `@electric-sql/pglite@0.6.3`, Stream Control database tests only, pending Chad Luman's acceptance
+- Acceptance: Chad Luman accepted this Security Review on 2026-12-21 at about 11:58 PM CT, in the same message that approved merging [Ai-Brain PR #42](https://github.com/chadluman/Ai-Brain/pull/42).
+- Approved scope and version: `@electric-sql/pglite@0.6.3`, Stream Control database tests only
 - Re-review triggers: any version other than `0.6.3`, addition of install scripts or runtime dependencies, a published advisory, runtime or browser use, filesystem persistence, or loading packaged extensions

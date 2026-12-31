@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: approved
 owner: Chad Luman
 created: 2026-12-31
 last_verified: 2026-12-31
