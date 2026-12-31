@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 owner: Chad Luman
 created: 2026-12-31
 last_verified: 2026-12-31
@@ -61,7 +61,7 @@ This is a young, low-star Vercel Labs library with 0.0.x versioning. Provenance 
   - Rely on the Stream Control lockfile integrity hashes plus npm registry signatures and attestations. Do not replace the lockfile entries with unverified copies.
   - Do not set `NEXT_SAFE_IMAGE_OPTIMIZATION_WORKER_PATH`, `NEXT_SAFE_IMAGE_OPTIMIZATION_BACKEND`, or `NEXT_SAFE_IMAGE_OPTIMIZATION_DANGEROUSLY_IGNORE_SECCOMP_FAILURES`.
   - Do not add `@next/safe-image-optimization-wasm32` unless that package is reviewed.
-- Decision owner: Chad Luman. This draft does not itself approve merging Streamcontrol PR #20.
+- Decision owner: Chad Luman. Chad Luman accepted this review on 2026-12-31. Acceptance of this review is recorded separately from the Streamcontrol PR #20 merge approval in the [Delivery Plan](../../50-Projects/stream-control/Delivery%20Plan.md) R3 log.
 - Next review date or trigger: 2027-03-31, or sooner on a version change, advisory, install-script change, provenance mismatch, or proposal to enable `imgOptSafeMode`.
 
 ## Complete Inventory
@@ -200,7 +200,8 @@ README and homepage URLs point at GitHub. Those are documentation links, not run
 
 ## Approval Record
 
-- Reviewer: Cursor agent, draft for vault-owner review
+- Reviewer: Cursor agent; accepted by Chad Luman
 - Review date: 2026-12-31
-- Approved scope and version: `@next/safe-image-optimization@0.0.5` and the 11 optional platform packages at `0.0.5`, as transitive installs of Stream Control `next@16.5.2`, with `imgOptSafeMode` left off, pending Chad Luman's acceptance
+- Acceptance: Chad Luman accepted this Security Review on 2026-12-31. Ai-Brain [PR #56](https://github.com/chadluman/Ai-Brain/pull/56) recorded the review and merged as `2584ecb`.
+- Approved scope and version: `@next/safe-image-optimization@0.0.5` and the 11 optional platform packages at `0.0.5`, as transitive installs of Stream Control `next@16.5.2`, with `imgOptSafeMode` left off
 - Re-review triggers: any version other than `0.0.5`; addition of install scripts; a published advisory; provenance or publisher change; enabling `experimental.imgOptSafeMode` or `imgOptSafeMode.nextImage`; installing `@next/safe-image-optimization-wasm32`; setting `NEXT_SAFE_IMAGE_OPTIMIZATION_*` overrides

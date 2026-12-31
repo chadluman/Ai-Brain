@@ -195,6 +195,20 @@ Still open:
 4. Whether to register and submit a TikTok developer app for review (owner action), and who prepares the website, privacy/terms links and demo video. Not authorized.
 5. Approve new TikTok secrets, the encryption key, the production migration and each merge to `main` right before they happen. TikTok app registration, credentials, the encryption key and the production migration remain R3 owner actions and are not authorized.
 
+## Amendment — 2026-12-31 (Architect decision)
+
+Account linking rule:
+
+- A workspace has at most one active TikTok link.
+- A TikTok account (`open_id`) has at most one active link per organization. Relinking that account in another workspace of the same organization revokes the old link.
+- The same TikTok account may be linked in different organizations. Each organization keeps its own grant and tokens. Tokens are never shared across organizations.
+- Enforce with partial unique indexes on `(organization_id, tiktok_open_id)` and on `(workspace_id)`, `WHERE state in ('linked','expired')`.
+- Keep revoked and unlinked rows for audit.
+
+TikTok's `authorization.removed` webhook means the user revoked StreamControl's whole app authorization. That revocation is per app and user, not per organization. Revoking every active connection for that `open_id` across all organizations is intended. Each organization must relink with a new grant.
+
+This amendment does not authorize TikTok app registration, credentials, the encryption key, a production migration, or a merge to `main`.
+
 ## Links
 
 - [Issue #4](https://github.com/chadluman/Streamcontrol/issues/4)
