@@ -55,3 +55,5 @@ Do not claim an improvement until a release-equivalent build shows repeatable di
 ## Conditional Reference
 
 Read [Mobile Performance Evidence](references/mobile-performance-evidence.md) when selecting Apple or Android metrics, interpreting store health, or considering build-time optimization.
+
+For Android release thresholds on Google Play from 2027-02-15, read [Google Play 2027 Policy and Quality Deadlines](../app-store-policy-readiness/references/google-play-2027-deadlines.md).

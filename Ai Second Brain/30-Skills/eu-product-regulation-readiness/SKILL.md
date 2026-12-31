@@ -25,7 +25,7 @@ Verified 2026-12-10 from EU institution and ENISA pages (see [evidence](referenc
 - [Application Threat Modeling](../application-threat-modeling/SKILL.md) and [Web Application Security Review](../web-app-security-review/SKILL.md) — risk assessment and security-requirement evidence.
 - [Deprecation and Sunset Design](../deprecation-and-sunset-design/SKILL.md) — the security-update support period and end-of-support communication.
 - [AI Runtime Governance](../ai-runtime-governance/SKILL.md), [LLM Guardrail Design](../llm-guardrail-design/SKILL.md), [AI Evaluation Engineering](../ai-evaluation-engineering/SKILL.md), and [AI Feature Architecture](../ai-feature-architecture/SKILL.md) — AI inventory, controls, transparency, and evaluation evidence.
-- [Privacy and Data Governance](../privacy-data-governance/SKILL.md) — GDPR duties that apply alongside both acts.
+- [Privacy and Data Governance](../privacy-data-governance/SKILL.md) — GDPR duties that apply alongside both acts; see [EU GDPR Engineering Scoping](../privacy-data-governance/references/eu-gdpr-engineering-scoping.md).
 - [Web Accessibility Review](../web-accessibility-review/SKILL.md) — European Accessibility Act scoping and WCAG evidence.
 - [Marketplace Platform Design](../marketplace-platform-design/SKILL.md) — Digital Services Act duties for intermediaries and marketplaces.
 - [Digital Services Act Scoping](references/digital-services-act-scoping.md), [NIS2 Directive Scoping](references/nis2-scoping.md), and [EU Data Act Scoping](references/data-act-scoping.md) — draft scoping notes for the DSA, NIS2, and Data Act, added 2026-12-28.

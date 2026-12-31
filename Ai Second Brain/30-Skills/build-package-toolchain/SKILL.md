@@ -57,4 +57,6 @@ Do not call the toolchain ready until a reviewed clean install and production bu
 
 ## Conditional Reference
 
+For a Next.js project that uses webpack or is preparing for Next.js 17, read [Next.js Webpack to Turbopack Migration](references/nextjs-turbopack-migration.md).
+
 Read [Build Toolchain Evidence](references/build-toolchain-evidence.md) when defining lockfile, lifecycle-script, provenance, or reproducibility controls.
