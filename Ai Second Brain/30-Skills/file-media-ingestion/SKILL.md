@@ -54,3 +54,5 @@ Do not call ingestion ready until limits are enforced before expensive work, unt
 ## Conditional Reference
 
 Read [File and Media Evidence](references/file-media-evidence.md) when defining validation, remote imports, storage, or browser delivery behavior.
+
+Read [CSV and Spreadsheet Import and Export](references/csv-spreadsheet-import-export.md) when importing bulk records from CSV or spreadsheet files.

@@ -49,3 +49,7 @@ When the product itself is being retired, the export must be built and working b
 - An export schema and readme, with formats, field definitions, and timestamps.
 - An identity-verification, asynchronous-generation, expiring-delivery, and audit design.
 - Tests or a test report covering a synthetic account with shared objects, deleted items, and large volumes, verifying exactly the requester's data is included.
+
+## Conditional Reference
+
+Read [CSV and Spreadsheet Import and Export](../file-media-ingestion/references/csv-spreadsheet-import-export.md) when generating CSV files that users may open in a spreadsheet application.

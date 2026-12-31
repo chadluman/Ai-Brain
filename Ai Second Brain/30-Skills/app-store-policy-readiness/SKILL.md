@@ -72,3 +72,5 @@ Do not call the release store-ready until the exact candidate matches its declar
 ## Conditional Reference
 
 Read [App Store Policy Evidence](references/app-store-policy-evidence.md) when establishing current Apple or Google submission, privacy, testing, target-platform, and review boundaries.
+
+Read [Health and Fitness Data](../mobile-security-privacy/references/health-and-fitness-data.md) before submitting an app that accesses health or fitness data.

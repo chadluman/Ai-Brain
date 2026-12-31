@@ -67,3 +67,5 @@ Do not approve a service until required executable assets have version-specific 
 ## Conditional Reference
 
 Read [Service Evaluation Evidence](references/service-evaluation-evidence.md) when defining supplier-security questions, acquisition gates, or lifecycle review.
+
+Read [Maps and Geocoding Integration](references/maps-and-geocoding.md) when a web or mobile feature displays maps, searches addresses, or converts addresses and coordinates.
