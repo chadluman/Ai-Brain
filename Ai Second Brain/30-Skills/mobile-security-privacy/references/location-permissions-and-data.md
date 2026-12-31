@@ -70,6 +70,8 @@ The following are recommended engineering controls, not quoted platform requirem
 - Test with simulated locations before using real data: approximate access, precise access, denial, revocation while running, disabled location services, timeouts, ending a foreground task, background access only if declared, logout, and deletion. Inspect the release build's merged Android manifest or Apple information property list and compare it with store declarations.
 - Treat collection of real users' location, store declarations, and publishing as R3 actions requiring explicit authorization.
 
+For displaying maps or converting addresses to coordinates, read [Maps and Geocoding Integration](../../third-party-service-evaluation/references/maps-and-geocoding.md).
+
 ## Sources and Boundaries
 
 | Source | Publisher | Version or date | Use |

@@ -64,3 +64,5 @@ Do not call a migration complete until defined invariants reconcile, all intende
 ## Conditional Reference
 
 Read [Data Migration Evidence](references/data-migration-evidence.md) when choosing online or offline patterns, backup and restore behavior, replication, or reconciliation depth.
+
+Read [CSV and Spreadsheet Import and Export](../file-media-ingestion/references/csv-spreadsheet-import-export.md) when a migration accepts CSV or spreadsheet files supplied by users or partners.
