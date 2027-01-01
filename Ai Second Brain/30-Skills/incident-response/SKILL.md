@@ -67,3 +67,5 @@ Do not declare an incident resolved until the incident commander accepts the exi
 Read [Incident Response Evidence](references/incident-response-evidence.md) when defining the program, command roles, lifecycle, communications, or postmortem practice.
 
 When an incident may involve personal data under the EU GDPR, read the breach section of [EU GDPR Engineering Scoping](../privacy-data-governance/references/eu-gdpr-engineering-scoping.md).
+
+When a credential was committed to a Git repository, read [Committed Secret Prevention and Response](../secrets-config-management/references/committed-secret-prevention-and-response.md).

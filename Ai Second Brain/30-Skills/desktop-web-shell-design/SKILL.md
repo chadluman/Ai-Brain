@@ -38,6 +38,8 @@ If the feature list is "everything the web app does, plus desktop," narrow it fi
 - Never auto-run, auto-install, or auto-update a local service without the user's consent and a verified, signed update. Distribution and update integrity are covered by [Desktop App Distribution Design](../desktop-app-distribution-design/SKILL.md).
 - A new shell framework, native module, or bridge library still requires the root security-review gate at its exact version. This skill approves no provider or package.
 
+Before releasing a desktop shell, use [Desktop App Distribution Design](../desktop-app-distribution-design/SKILL.md). For macOS and Windows signing, including Electron's dependence on a consistent signature for secure storage and updates, read [Desktop Code Signing for macOS and Windows](../desktop-app-distribution-design/references/desktop-code-signing-macos-windows.md).
+
 ## Outputs and Evidence
 
 - A shell-shape decision with its size, engine, and update tradeoffs.

@@ -59,3 +59,5 @@ Define a repeatable, high-signal, security-aware engineering workflow for buildi
 - [Code Review Practice Design](../code-review-practice-design/Code%20Review%20Practice%20Design.md)
 - [Coding Agent Rebuild Operations](../coding-agent-rebuild-operations/Coding%20Agent%20Rebuild%20Operations.md)
 - [Secrets and Configuration Management](../secrets-config-management/Secrets%20and%20Configuration%20Management.md)
+
+- [Committed Secret Prevention and Response](../secrets-config-management/references/committed-secret-prevention-and-response.md) — read when preventing or responding to credentials committed by a coding agent or developer.

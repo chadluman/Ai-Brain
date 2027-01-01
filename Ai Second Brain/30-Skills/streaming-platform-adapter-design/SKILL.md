@@ -48,3 +48,7 @@ If a platform offers no authorized API for an event, do not build a workaround t
 - Per-platform authorization, scope, transport, rate-limit, and subscription-lifecycle notes.
 - A deduplication, reconnection, and health-reporting design, with the user-visible state for each failure mode.
 - Tests or a test report using simulated or recorded events, covering duplicate delivery, reconnect, token expiry, scope loss, and revocation.
+
+## Conditional Reference
+
+Read [YouTube and Kick Live Event Adapters](references/youtube-and-kick-live-events.md) when connecting YouTube live chat or Kick event webhooks.

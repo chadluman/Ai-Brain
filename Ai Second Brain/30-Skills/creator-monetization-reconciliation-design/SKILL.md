@@ -38,7 +38,7 @@ Load only what the gap requires:
 
 ## Guardrails
 
-- Do not promise a single monetization feed, a single payout, or parity across platforms. YouTube chat is polling plus quota, Kick's API coverage is thinner, and external platforms pay out separately — say so.
+- Do not promise a single monetization feed, a single payout, or parity across platforms. YouTube chat is quota-limited and offers server streaming or polling, Kick delivers webhook events, and external platforms pay out separately — say so. See [YouTube and Kick Live Event Adapters](../streaming-platform-adapter-design/references/youtube-and-kick-live-events.md).
 - Do not scrape SullyGnome, TwitchTracker, or Social Blade into a product feed without checking their terms of service. They are manual research tools in the catalog, not data feeds.
 - Do not build the product's own subscription billing on top of Bits, Subs, or tips without reading the platform's Affiliate and Partner terms first.
 - Do not present estimates (for example, a merch order's expected margin, or a sub's expected payout before the platform's revenue share and threshold) as actual earnings. Label estimates as estimates, with the assumption stated.
