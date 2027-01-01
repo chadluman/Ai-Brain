@@ -57,3 +57,5 @@ Do not call the design complete until repositories and artifacts contain no know
 ## Conditional Reference
 
 Read [Secrets and Configuration Evidence](references/secrets-config-evidence.md) when selecting workload identity, storage, injection, lifecycle, or detection controls.
+
+Read [Committed Secret Prevention and Response](references/committed-secret-prevention-and-response.md) when a credential was committed to Git or when configuring prevention and GitHub push protection.

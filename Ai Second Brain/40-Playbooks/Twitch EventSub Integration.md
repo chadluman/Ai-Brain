@@ -79,7 +79,7 @@ Request only the scopes each subscribed topic needs. For example, `channel.follo
 - Make every handler idempotent and ordered where order matters (for example, a subscription before its follow, or a hype train's levels in sequence).
 - Handle retries explicitly: a handler that fails must be safe to re-run, and a handler that succeeds must not be re-run as a new event.
 - Track subscription status per broadcaster and per topic (`enabled`, `webhook_callback_verification_pending`, `webhook_callback_verification_failed`, `notification_failures_exceeded`, `authorization_revoked`). A silently expired or revoked subscription is a silently dead alert feed; surface it.
-- Never promise parity across platforms. YouTube chat is polling plus quota, and Kick's API coverage is thinner — both are flagged in the catalog, not assumed equal to Twitch.
+- Never promise parity across platforms. YouTube chat is quota-limited and offers server streaming or polling; Kick uses signed webhooks. See [YouTube and Kick Live Event Adapters](../30-Skills/streaming-platform-adapter-design/references/youtube-and-kick-live-events.md); neither platform is assumed equal to Twitch.
 
 ## Verification
 

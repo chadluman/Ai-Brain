@@ -38,6 +38,8 @@ If there is no signing identity for an operating system, do not ship for that sy
 - The updater-key discipline in step 3 applies unchanged to a Tauri 2 updater keypair: the public key is baked into the app at build time, so losing or rotating the private key strands installed apps on the old key.
 
 
+For detailed macOS notarization requirements, Windows SmartScreen behavior, and signing-provider differences, read [Desktop Code Signing for macOS and Windows](references/desktop-code-signing-macos-windows.md).
+
 ## Safety and Permission Boundaries
 
 - Treat the release pipeline as a security boundary. Anyone who can push an unsigned or mis-signed update can push code to every user's machine.

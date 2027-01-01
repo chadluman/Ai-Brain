@@ -49,6 +49,8 @@ For a user-facing product, copy the [Interface Design Brief](../60-Templates/Int
   - [ADR-003 — Database and ORM](stream-control/ADR-003-database-and-orm.md)
   - [ADR-004 — Billing and payments](stream-control/ADR-004-billing-and-payments.md)
   - [ADR-005 — Workspace-scoped durable goals and alerts](stream-control/ADR-005-workspace-goals-and-alerts.md)
+  - [ADR-006 — Hosted overlay transport for production browser sources](stream-control/ADR-006-hosted-overlay-transport.md)
+  - [ADR-007 — Authorized TikTok LIVE adapter](stream-control/ADR-007-tiktok-live-adapter.md)
 
 ## Navigation
 
